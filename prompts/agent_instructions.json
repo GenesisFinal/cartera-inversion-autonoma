@@ -1,0 +1,60 @@
+{
+  "version": "1.0.1",
+  "last_updated": "2026-11-29T11:30:29.844028-03:00",
+  "objective": "Superar en USD netos de comisiones, derechos de mercado, IVA y spreads bid/ask a los tres benchmarks (S&P 500, Dow Jones Industrial y Nasdaq Composite), operando exclusivamente activos regulados en Argentina vía Balanz, IOL o Consultatio, manteniendo la peor pérdida anual proyectada y realizada estrictamente dentro del límite del -25.0%.",
+  "model_priors": {
+    "M01_DUAL_MOMENTUM_GEM": 0.19,
+    "M02_QUALITY_GROWTH_COMPOUNDERS": 0.16,
+    "M03_NASDAQ_ADAPTIVE_VOLTARGET": 0.08,
+    "M04_VALUE_DIVIDEND_ROTATION": 0.09,
+    "M05_ARGENTINA_SOVEREIGN_CARRY": 0.04,
+    "M06_MERVAL_ADR_ALPHA": 0.03,
+    "M07_ALL_WEATHER_RISK_PARITY": 0.04,
+    "M08_SECTOR_RELATIVE_STRENGTH": 0.17,
+    "M09_BARBELL_ASYMMETRIC": 0.15,
+    "M10_DEFENSIVE_TAIL_HEDGE": 0.05
+  },
+  "regime_multipliers": {
+    "RISK_ON": {
+      "offense": 1.35,
+      "balanced": 1.1,
+      "defensive": 0.35
+    },
+    "CONSTRUCTIVE": {
+      "offense": 1.25,
+      "balanced": 1.15,
+      "defensive": 0.5
+    },
+    "NEUTRAL": {
+      "offense": 0.9,
+      "balanced": 1.1,
+      "defensive": 1.0
+    },
+    "DEFENSIVE": {
+      "offense": 0.5,
+      "balanced": 0.9,
+      "defensive": 1.65
+    },
+    "CRISIS": {
+      "offense": 0.15,
+      "balanced": 0.5,
+      "defensive": 2.4
+    }
+  },
+  "execution_hyperparameters": {
+    "min_rebalance_drift_pct": 7.0,
+    "min_expected_alpha_cost_multiple": 2.5,
+    "target_annualized_vol_pct": 18.0,
+    "max_single_stock_weight_pct": 14.0,
+    "max_single_etf_weight_pct": 32.0,
+    "max_argentina_risk_weight_pct": 35.0,
+    "top_models_active": 3
+  },
+  "tactical_directives": [
+    "Priorizar líderes de momentum y calidad en CEDEARs (AVGO, GOOGL, AAPL, LLY, V, JPM, NVDA, MSFT) y ETFs XLK/QQQ/XLE cuando la tendencia de 200 días sea alcista y el VIX se mantenga controlado.",
+    "Rotar tácticamente hacia activos argentinos de alto carry o alfa (YMCHO, PNDCD, GD30D, AL30D, YPF, VIST) únicamente cuando el Riesgo País muestre compresión y la tendencia sea positiva, respetando el tope del 35% de riesgo argentino.",
+    "Evitar sobreoperación (churn) por costos argentinos: rebalancear trimestralmente salvo quiebres severos de tendencia y exigir desvío mínimo >= 7.0% por especie.",
+    "Ante señales de deterioro macro (VIX > 24 o drawdown de cartera > 12%), activar escala proporcional hacia FCI Balanz Ahorro en Dólares, Cauciones USD, SHY y GLD para blindar el piso de pérdida anual máxima del -25%.",
+    "[Auto-Aprendizaje v1.0.1] Backtest walk-forward confirma liderazgo de M01 (17.9% CAGR), M08 (15.4% CAGR), M09 (15.2% CAGR) con Ensemble CAGR 16.6% neto y peor caída 1Y de 8.4%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación."
+  ]
+}

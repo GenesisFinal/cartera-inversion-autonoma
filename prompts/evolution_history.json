@@ -1,0 +1,20 @@
+[
+  {
+    "version": "1.0.0",
+    "timestamp": "2026-11-29T11:15:00-03:00",
+    "trigger": "INITIAL_GENESIS",
+    "summary": "Inicialización del protocolo de instrucciones v1.0.0 con 10 modelos institucionales, presupuesto de riesgo -25% anual y enrutamiento multi-broker Balanz/IOL/Consultatio.",
+    "changes": []
+  },
+  {
+    "version": "1.0.1",
+    "timestamp": "2026-11-29T11:30:29.852866-03:00",
+    "trigger": "BOOTSTRAP",
+    "summary": "[Auto-Aprendizaje v1.0.1] Backtest walk-forward confirma liderazgo de M01 (17.9% CAGR), M08 (15.4% CAGR), M09 (15.2% CAGR) con Ensemble CAGR 16.6% neto y peor caída 1Y de 8.4%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
+    "ensemble_cagr_pct": 16.61,
+    "ensemble_worst_1y_pct": 8.4,
+    "changes": [
+      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 12.69% vs base 16.61%)."
+    ]
+  }
+]

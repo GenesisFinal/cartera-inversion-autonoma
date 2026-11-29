@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartera Autónoma USD · Monitor Multi-Agente Argentina</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="data/dashboard_data.js"></script>
+  <style>
+    body { background: #070b14; color: #e2e8f0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(51, 65, 85, 0.7); backdrop-filter: blur(10px); }
+    .tab-btn.active { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(14,165,233,0.3); }
+    .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .badge-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+    .badge-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- TOP HEADER -->
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg">A$</div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Cartera Autónoma USD · Argentina
+            <span id="hdr-version" class="text-xs px-2 py-0.5 rounded-full badge-blue font-mono">v1.0.0</span>
+          </h1>
+          <p class="text-xs text-slate-400">
+            Operación regulada BYMA / CAFCI · Balanz · IOL · Consultatio · Meta: Superar S&P 500, Dow & Nasdaq (Pérdida Máx. Anual ≤ 25%)
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="hdr-market" class="px-2.5 py-1 rounded-full font-medium">BYMA: --</span>
+        <span id="hdr-regime" class="px-2.5 py-1 rounded-full badge-blue font-medium">Régimen: --</span>
+        <span id="hdr-health" class="px-2.5 py-1 rounded-full badge-green font-medium">Salud: --</span>
+        <span id="hdr-updated" class="text-slate-400 font-mono ml-1">Act: --</span>
+      </div>
+    </div>
+
+    <!-- MACRO STRIP -->
+    <div class="border-t border-slate-800/80 bg-slate-900/60">
+      <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div class="flex flex-wrap items-center gap-4">
+          <span>Dólar MEP: <strong id="fx-mep" class="text-emerald-400 font-mono">--</strong></span>
+          <span>CCL: <strong id="fx-ccl" class="text-sky-400 font-mono">--</strong></span>
+          <span>Oficial: <strong id="fx-ofi" class="text-slate-200 font-mono">--</strong></span>
+          <span>Riesgo País: <strong id="fx-rp" class="text-amber-400 font-mono">--</strong></span>
+          <span>VIX: <strong id="fx-vix" class="text-rose-400 font-mono">--</strong></span>
+          <span>US 10Y: <strong id="fx-tnx" class="text-indigo-300 font-mono">--</strong></span>
+        </div>
+        <div class="text-slate-400">
+          Autonomía 24/7 vía GitHub Actions · Simulación realista Ask/Bid + Comisiones + Derechos BYMA + IVA
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto px-4 py-2 flex overflow-x-auto gap-1.5">
+      <button onclick="switchTab('resumen')" id="btn-resumen" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 whitespace-nowrap transition">Resumen & Rendimiento</button>
+      <button onclick="switchTab('cartera')" id="btn-cartera" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Cartera Actual</button>
+      <button onclick="switchTab('modelos')" id="btn-modelos" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Top 10 Modelos & Agentes</button>
+      <button onclick="switchTab('riesgo')" id="btn-riesgo" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Riesgo & Stress Test</button>
+      <button onclick="switchTab('transacciones')" id="btn-transacciones" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Transacciones y Notas</button>
+      <button onclick="switchTab('movimientos')" id="btn-movimientos" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Movimientos (Libro Mayor)</button>
+      <button onclick="switchTab('salud')" id="btn-salud" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 text-slate-300 hover:text-white whitespace-nowrap transition">Salud & Autonomía</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- TAB 1: RESUMEN & RENDIMIENTO -->
+    <section id="tab-resumen" class="tab-panel space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="kpi-grid"></div>
+
+      <!-- BENCHMARK ALPHA BAR -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Desempeño Walk-Forward Neto de Costos vs Benchmarks (USD)</h2>
+            <p id="bt-window-sub" class="text-xs text-slate-400">Ventana histórica verificada descontando comisiones, derechos BYMA, IVA y spreads Bid/Ask</p>
+          </div>
+          <span id="bt-fee-drag" class="text-xs px-2.5 py-1 rounded-full badge-amber font-mono">Arrastre costos: --</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3" id="alpha-cards"></div>
+      </div>
+
+      <!-- CHARTS: PAST & FUTURE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-1">Rendimiento Pasado · Curva Base $100,000 USD (Neta de Costos)</h3>
+          <p class="text-xs text-slate-400 mb-3">Ensemble Multi-Agente vs S&P 500, Dow Jones y Nasdaq Composite</p>
+          <div class="h-72"><canvas id="chart-equity"></canvas></div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-sm font-bold text-white">Rendimiento Estimado Futuro (12 Meses · 4,000 Simulaciones)</h3>
+            <span id="mc-prob-beat" class="text-xs px-2 py-0.5 rounded badge-green font-mono">--</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">Bootstrap por bloques correlacionados: Banda P10–P90, Mediana P50 vs S&P 500 y Nasdaq</p>
+          <div class="h-72"><canvas id="chart-montecarlo"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ALLOCATIONS + MACRO BRIEF -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-3">Composición por Clase de Activo</h3>
+          <div class="h-56"><canvas id="chart-asset-class"></canvas></div>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-3">Distribución por Plataforma (Best-Execution)</h3>
+          <div class="h-56"><canvas id="chart-broker-alloc"></canvas></div>
+        </div>
+        <div class="glass rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-2">Visión Macro del Consejo Autónomo</h3>
+            <p id="macro-narrative" class="text-xs text-slate-300 leading-relaxed mb-3">--</p>
+            <div class="space-y-2">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-rose-400 font-semibold">Riesgos Monitoreados</span>
+                <ul id="macro-risks" class="text-xs text-slate-300 list-disc pl-4 mt-1 space-y-0.5"></ul>
+              </div>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Oportunidades Detectadas</span>
+                <ul id="macro-opps" class="text-xs text-slate-300 list-disc pl-4 mt-1 space-y-0.5"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CARTERA ACTUAL -->
+    <section id="tab-cartera" class="tab-panel hidden space-y-5">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Posiciones Activas Valuadas en USD</h2>
+            <p class="text-xs text-slate-400">Precios Bid (venta), Ask (compra) y Mid de mercado · Enrutamiento Balanz / IOL / Consultatio</p>
+          </div>
+          <div class="text-xs font-mono text-slate-300" id="cartera-totals-line">--</div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-3">Especie</th>
+                <th class="py-2 px-2">Clase</th>
+                <th class="py-2 px-2">Broker</th>
+                <th class="py-2 px-2 text-right">Cantidad</th>
+                <th class="py-2 px-2 text-right">PPC USD</th>
+                <th class="py-2 px-2 text-right">Bid / Ask USD</th>
+                <th class="py-2 px-2 text-right">Valor USD</th>
+                <th class="py-2 px-2 text-right">Peso</th>
+                <th class="py-2 px-2 text-right">P&L USD (%)</th>
+                <th class="py-2 pl-2">Modelos</th>
+              </tr>
+            </thead>
+            <tbody id="positions-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4" id="pending-orders-box">
+        <h3 class="text-sm font-bold text-white mb-2">Órdenes Encoladas para Próxima Apertura BYMA</h3>
+        <div id="pending-orders-content" class="text-xs text-slate-400">Sin órdenes encoladas.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TOP 10 MODELOS & AGENTES -->
+    <section id="tab-modelos" class="tab-panel hidden space-y-5">
+      <div class="glass rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-white mb-1">Ranking de los Top 10 Modelos de Inversión (Netos de Costos Argentinos)</h2>
+        <p class="text-xs text-slate-400 mb-3">Evaluados, auditados y ponderados dinámicamente por los Agentes 1, 2 y 5</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-2">Modelo</th>
+                <th class="py-2 px-2">Estilo</th>
+                <th class="py-2 px-2 text-right">Score</th>
+                <th class="py-2 px-2 text-right">CAGR</th>
+                <th class="py-2 px-2 text-right">Sharpe</th>
+                <th class="py-2 px-2 text-right">Peor 1Y</th>
+                <th class="py-2 px-2 text-right">Alpha S&P</th>
+                <th class="py-2 px-2 text-right">Alpha Dow</th>
+                <th class="py-2 px-2 text-right">Alpha NQ</th>
+                <th class="py-2 px-2">Dictamen</th>
+                <th class="py-2 pl-2">Top Activos Hoy</th>
+              </tr>
+            </thead>
+            <tbody id="models-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7 AGENTS COUNCIL -->
+      <div class="glass rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-white mb-3">Mesa de Coordinación de los 7 Agentes Autónomos</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="council-grid"></div>
+      </div>
+
+      <!-- SELF-EVOLUTION -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-2">Directivas Tácticas Vigentes (Auto-Aprendidas)</h3>
+          <ul id="directives-list" class="space-y-2 text-xs text-slate-300"></ul>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-2">Historial de Auto-Evolución del Sistema</h3>
+          <div id="evolution-list" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RIESGO & STRESS TEST -->
+    <section id="tab-riesgo" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-4 md:col-span-1 flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white mb-1">Presupuesto de Pérdida Máxima Anual (-25.0%)</h2>
+            <p class="text-xs text-slate-400 mb-3">Regla dura auditada por el Chief Risk Officer (Agente 4)</p>
+            <div class="text-3xl font-black font-mono mb-1" id="risk-worst-val">--%</div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-2">
+              <div id="risk-budget-bar" class="h-full bg-emerald-500 transition-all" style="width: 50%"></div>
+            </div>
+            <p id="risk-compliance-badge" class="text-xs font-semibold">--</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4 text-xs" id="risk-mini-kpis"></div>
+        </div>
+        <div class="glass rounded-2xl p-4 md:col-span-2">
+          <h3 class="text-sm font-bold text-white mb-1">Drawdown Histórico (Under-Water Curve)</h3>
+          <p class="text-xs text-slate-400 mb-3">Comparativa de caídas máximas desde picos: Ensemble vs S&P 500 y Nasdaq</p>
+          <div class="h-64"><canvas id="chart-drawdown"></canvas></div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-white mb-3">Pruebas de Estrés Institucionales (4 Escenarios de Crisis)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="stress-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TRANSACCIONES Y NOTAS -->
+    <section id="tab-transacciones" class="tab-panel hidden space-y-5">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Histórico de Transacciones & Razonamiento (Notas de Decisión)</h2>
+            <p class="text-xs text-slate-400">Cada operación incluye el pensamiento estratégico, precio Bid/Ask real y costos desglosados</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="tx-search" oninput="renderTransactions()" type="text" placeholder="Filtrar ticker, nota o broker..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500" />
+            <select id="tx-side-filter" onchange="renderTransactions()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="ALL">Todas</option>
+              <option value="BUY">Compras</option>
+              <option value="SELL">Ventas</option>
+            </select>
+          </div>
+        </div>
+        <!-- COUNTERFACTUAL BROKER COST BAR -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4" id="broker-comp-cards"></div>
+        <div id="tx-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: MOVIMIENTOS (LIBRO MAYOR) -->
+    <section id="tab-movimientos" class="tab-panel hidden space-y-5">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Libro Mayor de Todos los Movimientos (Doble Partida USD)</h2>
+            <p class="text-xs text-slate-400">Depósitos, compras, ventas, comisiones, derechos BYMA, IVA 21% y spreads FX</p>
+          </div>
+          <select id="mov-type-filter" onchange="renderMovements()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="ALL">Todos los tipos</option>
+            <option value="COMPRA_ACTIVO">Compras Activo</option>
+            <option value="VENTA_ACTIVO">Ventas Activo</option>
+            <option value="COMISION_BROKER">Comisiones Broker</option>
+            <option value="DERECHO_MERCADO_BYMA">Derechos BYMA</option>
+            <option value="IVA_21">IVA 21%</option>
+            <option value="SPREAD_FX_MEP">Spread FX MEP</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+              <tr>
+                <th class="py-2 pr-2">Fecha / Hora</th>
+                <th class="py-2 px-2">Tipo</th>
+                <th class="py-2 px-2">Broker</th>
+                <th class="py-2 px-2">Especie</th>
+                <th class="py-2 px-2">Detalle</th>
+                <th class="py-2 px-2 text-right">Monto USD</th>
+                <th class="py-2 pl-2 text-right">Saldo Caja USD</th>
+              </tr>
+            </thead>
+            <tbody id="movements-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SALUD & AUTONOMÍA -->
+    <section id="tab-salud" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass rounded-2xl p-4">
+          <h2 class="text-sm font-bold text-white mb-1">Auditoría de Autocuración (10 Controles Automáticos)</h2>
+          <p class="text-xs text-slate-400 mb-3">Verificación contable, microestructura, horarios BYMA, límite -25% y consistencia</p>
+          <div id="health-checks-list" class="space-y-2"></div>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-4">
+          <div>
+            <h2 class="text-sm font-bold text-white mb-1">Fuentes Públicas Gratuitas Auditadas</h2>
+            <p class="text-xs text-slate-400 mb-3">Acceso 100% gratuito sin evasión anti-bot (Yahoo Finance, Google Finance, BYMA, DolarAPI, ArgentinaDatos, Bloomberg Línea)</p>
+            <div id="sources-audit-list" class="space-y-2"></div>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white mb-2">Titulares Financieros Recientes</h3>
+            <ul id="headlines-list" class="space-y-1 text-xs text-slate-300 list-disc pl-4"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let DATA = window.__DASHBOARD_DATA__ || null;
+    const CHARTS = {};
+
+    const fmtUSD = (v) => {
+      const n = Number(v || 0);
+      return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const fmtPct = (v) => {
+      const n = Number(v || 0);
+      return (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+    };
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(el => {
+        el.classList.remove("active");
+        el.classList.add("text-slate-300");
+      });
+      document.getElementById("tab-" + id).classList.remove("hidden");
+      const btn = document.getElementById("btn-" + id);
+      btn.classList.add("active");
+      btn.classList.remove("text-slate-300");
+    }
+
+    function destroyChart(key) {
+      if (CHARTS[key]) { CHARTS[key].destroy(); delete CHARTS[key]; }
+    }
+
+    function renderAll() {
+      if (!DATA) return;
+      const ps = DATA.portfolio_summary || {};
+      const fx = DATA.fx_macro || {};
+      const cal = DATA.calendar_status || {};
+      const bt = DATA.performance_backtest || {};
+      const ens = bt.ensemble_metrics || {};
+      const rm = DATA.risk_metrics || {};
+      const mc = DATA.monte_carlo || {};
+      const council = DATA.council_log || {};
+      const macroAg = (council.agents || []).find(a => a.id === "AGENT_3_MACRO_SENTIMENT") || {};
+      const hl = DATA.health_log || {};
+
+      // Header & macro strip
+      document.getElementById("hdr-version").textContent = "v" + (DATA.prompt_version || "1.0.0");
+      const mktEl = document.getElementById("hdr-market");
+      mktEl.textContent = cal.is_byma_open ? "BYMA: ABIERTA" : "BYMA: CERRADA (11-17 ART)";
+      mktEl.className = "px-2.5 py-1 rounded-full font-medium " + (cal.is_byma_open ? "badge-green" : "badge-amber");
+      document.getElementById("hdr-regime").textContent = "Régimen: " + (macroAg.regime || "NEUTRAL");
+      const hEl = document.getElementById("hdr-health");
+      hEl.textContent = `Salud: ${hl.passed_count || 0}/${hl.total_checks || 10} OK`;
+      hEl.className = "px-2.5 py-1 rounded-full font-medium " + (hl.all_passed ? "badge-green" : "badge-amber");
+      document.getElementById("hdr-updated").textContent = "Act: " + (DATA.generated_at_art || "").slice(0, 16).replace("T", " ") + " ART";
+
+      document.getElementById("fx-mep").textContent = "$" + Number(fx.mep_mid || 0).toFixed(2);
+      document.getElementById("fx-ccl").textContent = "$" + Number(fx.ccl_mid || 0).toFixed(2);
+      document.getElementById("fx-ofi").textContent = "$" + Number(fx.oficial_sell || 0).toFixed(2);
+      document.getElementById("fx-rp").textContent = Number(fx.riesgo_pais || 0).toFixed(0) + " pb";
+      document.getElementById("fx-vix").textContent = Number(fx.vix || 0).toFixed(2);
+      document.getElementById("fx-tnx").textContent = Number(fx.us10y_yield || 0).toFixed(2) + "%";
+
+      // KPI Cards
+      const kpis = [
+        { label: "Valor Cartera (NAV)", val: fmtUSD(ps.nav_usd), sub: `Capital inicial ${fmtUSD(ps.initial_capital_usd)}`, cls: "text-white" },
+        { label: "Rendimiento Total Vivo", val: fmtPct(ps.total_return_pct), sub: `No realizado ${fmtUSD(ps.unrealized_pnl_usd)}`, cls: ps.total_return_pct >= 0 ? "text-emerald-400" : "text-rose-400" },
+        { label: "CAGR Walk-Forward Neto", val: fmtPct(ens.cagr_pct), sub: `Sharpe ${ens.sharpe || 0} · Sortino ${ens.sortino || 0}`, cls: "text-sky-400" },
+        { label: "Peor Pérdida Anual Proy.", val: fmtPct(rm.worst_case_annual_loss_pct), sub: "Tope duro permitido: -25.00%", cls: rm.compliant_with_25pct_limit ? "text-emerald-400" : "text-rose-400" },
+        { label: "Proyección 12M (P50)", val: fmtPct(mc.expected_12m_return_pct), sub: `P10: ${fmtPct(mc.p10_12m_return_pct)} / P90: ${fmtPct(mc.p90_12m_return_pct)}`, cls: "text-indigo-300" },
+        { label: "Comisiones & Costos Tot.", val: fmtUSD(ps.cumulative_fees_usd), sub: `Caja USD: ${fmtUSD(ps.cash_usd)}`, cls: "text-amber-300" },
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
+        <div class="glass rounded-xl p-3.5">
+          <div class="text-[11px] text-slate-400 uppercase tracking-wide">${k.label}</div>
+          <div class="text-xl font-extrabold font-mono mt-1 ${k.cls}">${k.val}</div>
+          <div class="text-[11px] text-slate-400 mt-1">${k.sub}</div>
+        </div>
+      `).join("");
+
+      // Alpha Cards
+      const w = bt.window || {};
+      document.getElementById("bt-window-sub").textContent = `Ventana ${w.start || "--"} → ${w.end || "--"} (${w.trading_days || 0} ruedas) descontando aranceles argentinos`;
+      document.getElementById("bt-fee-drag").textContent = `Arrastre total costos: ${Number(ens.fee_drag_pct || 0).toFixed(2)}% | Rotación: ${Number(ens.turnover_pct || 0).toFixed(0)}%`;
+      const bRet = ens.benchmark_total_returns_pct || {};
+      const alphaItems = [
+        { title: "Ensemble Multi-Agente (Neto)", ret: ens.total_return_pct, alpha: null, sub: `Peor 1Y: ${fmtPct(ens.worst_rolling_1y_pct)} · MaxDD: ${fmtPct(ens.max_drawdown_pct)}` },
+        { title: "vs S&P 500", ret: bRet.SP500, alpha: ens.alpha_vs_sp500_pct, sub: `Prob. superar 12M: ${mc.prob_beat_sp500_pct || 0}%` },
+        { title: "vs Dow Jones Industrial", ret: bRet.DOW, alpha: ens.alpha_vs_dow_pct, sub: `Prob. superar 12M: ${mc.prob_beat_dow_pct || 0}%` },
+        { title: "vs Nasdaq Composite", ret: bRet.NASDAQ, alpha: ens.alpha_vs_nasdaq_pct, sub: `Prob. superar 12M: ${mc.prob_beat_nasdaq_pct || 0}%` },
+      ];
+      document.getElementById("alpha-cards").innerHTML = alphaItems.map(it => `
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-xs text-slate-400 font-medium">${it.title}</div>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="text-lg font-bold font-mono text-white">${fmtPct(it.ret)}</span>
+            ${it.alpha !== null ? `<span class="text-xs font-mono px-2 py-0.5 rounded ${it.alpha >= 0 ? 'badge-green' : 'badge-red'}">Alpha ${it.alpha >= 0 ? '+' : ''}${Number(it.alpha).toFixed(2)} pp</span>` : `<span class="text-xs px-2 py-0.5 rounded badge-blue">Líder Neto</span>`}
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">${it.sub}</div>
+        </div>
+      `).join("");
+
+      // Equity Curve Chart
+      const eq = bt.equity_curves || {};
+      destroyChart("equity");
+      CHARTS.equity = new Chart(document.getElementById("chart-equity"), {
+        type: "line",
+        data: {
+          labels: eq.dates || [],
+          datasets: [
+            { label: "Cartera Ensemble (Neto)", data: eq.ENSEMBLE || [], borderColor: "#38bdf8", borderWidth: 2.5, pointRadius: 0, tension: 0.15 },
+            { label: "Nasdaq", data: eq.NASDAQ || [], borderColor: "#a855f7", borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0 },
+            { label: "S&P 500", data: eq.SP500 || [], borderColor: "#10b981", borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0 },
+            { label: "Dow Jones", data: eq.DOW || [], borderColor: "#f59e0b", borderWidth: 1.5, borderDash: [2, 2], pointRadius: 0 },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "rgba(51,65,85,0.25)" } },
+            y: { ticks: { color: "#94a3b8", callback: v => "$" + (v/1000).toFixed(0) + "k" }, grid: { color: "rgba(51,65,85,0.25)" } },
+          },
+        },
+      });
+
+      // Monte Carlo Chart
+      document.getElementById("mc-prob-beat").textContent = `Prob >0%: ${mc.prob_positive_pct || 0}% | P(<-25%): ${mc.prob_breach_minus25_pct || 0}%`;
+      destroyChart("mc");
+      CHARTS.mc = new Chart(document.getElementById("chart-montecarlo"), {
+        type: "line",
+        data: {
+          labels: mc.months || [],
+          datasets: [
+            { label: "P90 Optimista", data: mc.p90 || [], borderColor: "rgba(56,189,248,0.45)", borderWidth: 1, pointRadius: 0, fill: false },
+            { label: "P50 Mediana Cartera", data: mc.p50 || [], borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.12)", borderWidth: 2.5, pointRadius: 2, fill: "+1" },
+            { label: "P10 Pesimista", data: mc.p10 || [], borderColor: "#f43f5e", borderWidth: 1.5, borderDash: [4,3], pointRadius: 0 },
+            { label: "S&P 500 P50", data: mc.spy_p50 || [], borderColor: "#10b981", borderWidth: 1.5, borderDash: [3,3], pointRadius: 0 },
+            { label: "Nasdaq P50", data: mc.qqq_p50 || [], borderColor: "#a855f7", borderWidth: 1.5, borderDash: [3,3], pointRadius: 0 },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(51,65,85,0.25)" } },
+            y: { ticks: { color: "#94a3b8", callback: v => "$" + (v/1000).toFixed(0) + "k" }, grid: { color: "rgba(51,65,85,0.25)" } },
+          },
+        },
+      });
+
+      // Donuts
+      const acMap = (DATA.allocations || {}).by_asset_class || {};
+      const brMap = (DATA.allocations || {}).by_broker || {};
+      const palette = ["#38bdf8", "#10b981", "#a855f7", "#f59e0b", "#f43f5e", "#6366f1", "#14b8a6", "#64748b"];
+      destroyChart("ac");
+      CHARTS.ac = new Chart(document.getElementById("chart-asset-class"), {
+        type: "doughnut",
+        data: { labels: Object.keys(acMap), datasets: [{ data: Object.values(acMap), backgroundColor: palette, borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { color: "#cbd5e1", font: { size: 11 } } } } },
+      });
+      destroyChart("br");
+      CHARTS.br = new Chart(document.getElementById("chart-broker-alloc"), {
+        type: "doughnut",
+        data: { labels: Object.keys(brMap), datasets: [{ data: Object.values(brMap), backgroundColor: ["#0ea5e9", "#22c55e", "#f59e0b"], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right", labels: { color: "#cbd5e1", font: { size: 11 } } } } },
+      });
+
+      // Macro narrative
+      document.getElementById("macro-narrative").textContent = macroAg.narrative_es || "--";
+      document.getElementById("macro-risks").innerHTML = (macroAg.key_risks || []).map(r => `<li>${r}</li>`).join("");
+      document.getElementById("macro-opps").innerHTML = (macroAg.opportunity_sectors || []).map(o => `<li>${o}</li>`).join("");
+
+      // Positions Table
+      document.getElementById("cartera-totals-line").textContent = `${ps.positions_count || 0} especies · Posiciones ${fmtUSD(ps.positions_value_usd)} · Caja ${fmtUSD(ps.cash_usd)}`;
+      document.getElementById("positions-tbody").innerHTML = (DATA.positions || []).map(p => `
+        <tr class="hover:bg-slate-900/50">
+          <td class="py-2.5 pr-3">
+            <div class="font-bold text-white">${p.id}</div>
+            <div class="text-[11px] text-slate-400 truncate max-w-[200px]">${p.name}</div>
+          </td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded badge-blue text-[10px]">${p.asset_class}</span></td>
+          <td class="py-2.5 px-2 font-semibold text-slate-200">${p.broker}</td>
+          <td class="py-2.5 px-2 text-right font-mono">${Number(p.quantity).toFixed(4)}</td>
+          <td class="py-2.5 px-2 text-right font-mono">$${Number(p.avg_cost_usd).toFixed(4)}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-[11px] text-slate-300">$${Number(p.bid_usd).toFixed(2)} / $${Number(p.ask_usd).toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right font-mono font-bold text-white">${fmtUSD(p.market_value_usd)}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-sky-300">${Number(p.weight_pct || 0).toFixed(2)}%</td>
+          <td class="py-2.5 px-2 text-right font-mono ${p.unrealized_pnl_usd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtUSD(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_pnl_pct)})</td>
+          <td class="py-2.5 pl-2 text-[11px] text-slate-400">${(p.models || []).join(", ")}</td>
+        </tr>
+      `).join("");
+
+      const pending = DATA.pending_orders || [];
+      document.getElementById("pending-orders-content").innerHTML = pending.length === 0
+        ? "No hay órdenes encoladas actualmente."
+        : pending.map(o => `<div class="p-2 rounded bg-slate-900 border border-slate-800 mb-1.5"><strong>${o.side} ${o.instrument_id}</strong> (${fmtUSD(o.notional_usd)}) · Programada apertura ${o.scheduled_for_open} · ${o.rationale_note}</div>`).join("");
+
+      // Models Leaderboard
+      document.getElementById("models-tbody").innerHTML = (DATA.models_leaderboard || []).map(m => `
+        <tr class="hover:bg-slate-900/50">
+          <td class="py-2 pr-2 font-semibold text-white">${m.name}</td>
+          <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] uppercase">${m.style}</span></td>
+          <td class="py-2 px-2 text-right font-mono font-bold text-sky-400">${m.health_score}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.cagr_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(m.cagr_pct)}</td>
+          <td class="py-2 px-2 text-right font-mono">${m.sharpe}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.worst_rolling_1y_pct >= -25 ? 'text-slate-200' : 'text-rose-400 font-bold'}">${fmtPct(m.worst_rolling_1y_pct)}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.alpha_vs_sp500_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(m.alpha_vs_sp500_pct)}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.alpha_vs_dow_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(m.alpha_vs_dow_pct)}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.alpha_vs_nasdaq_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(m.alpha_vs_nasdaq_pct)}</td>
+          <td class="py-2 px-2"><span class="px-2 py-0.5 rounded text-[10px] ${m.verdict === 'APROBADO_CORE' ? 'badge-green' : (m.verdict === 'APROBADO_TACTICO' ? 'badge-blue' : 'badge-red')}">${m.verdict}</span></td>
+          <td class="py-2 pl-2 text-[11px] text-slate-400">${(m.top_weights || []).map(x => `${x.id} ${x.pct}%`).join(" · ")}</td>
+        </tr>
+      `).join("");
+
+      // Council Grid
+      document.getElementById("council-grid").innerHTML = (council.agents || []).map(a => `
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-white">${a.role}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded ${a.status === 'OK' ? 'badge-green' : 'badge-amber'}">${a.status}</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${a.summary || "--"}</p>
+        </div>
+      `).join("");
+
+      // Directives & Evolution
+      const inst = DATA.instructions || {};
+      document.getElementById("directives-list").innerHTML = (inst.tactical_directives || []).map(d => `
+        <li class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800">${d}</li>
+      `).join("");
+      document.getElementById("evolution-list").innerHTML = (DATA.evolution_history || []).map(e => `
+        <div class="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800">
+          <div class="flex justify-between text-[11px] text-sky-400 font-mono mb-1">
+            <span>Versión v${e.version} (${e.trigger})</span>
+            <span>${(e.timestamp || "").slice(0,16).replace("T"," ")}</span>
+          </div>
+          <div class="text-slate-300">${e.summary}</div>
+        </div>
+      `).join("");
+
+      // Risk Tab
+      const worstEl = document.getElementById("risk-worst-val");
+      worstEl.textContent = fmtPct(rm.worst_case_annual_loss_pct);
+      worstEl.className = "text-3xl font-black font-mono mb-1 " + (rm.compliant_with_25pct_limit ? "text-emerald-400" : "text-rose-400");
+      const util = Math.min(100, Number(rm.risk_budget_utilization_pct || 0));
+      const bar = document.getElementById("risk-budget-bar");
+      bar.style.width = util + "%";
+      bar.className = "h-full transition-all " + (util < 85 ? "bg-emerald-500" : (util < 96 ? "bg-amber-500" : "bg-rose-500"));
+      document.getElementById("risk-compliance-badge").innerHTML = rm.compliant_with_25pct_limit
+        ? `<span class="text-emerald-400">DENTRO DEL LÍMITE (-25.0%) · Consumo presupuesto: ${util.toFixed(1)}%</span>`
+        : `<span class="text-rose-400">ALERTA: Excede presupuesto -25.0%</span>`;
+
+      const miniRisk = [
+        ["Volatilidad Anual", fmtPct(rm.annualized_vol_pct)],
+        ["VaR 95% Diario", fmtPct(rm.var_95_daily_pct)],
+        ["CVaR 99% Anual Est.", fmtPct(rm.cvar_99_annual_est_pct)],
+        ["Peor 1Y Histórico", fmtPct(rm.worst_hist_1y_pct)],
+        ["Beta S&P 500", rm.beta_sp500],
+        ["Riesgo Arg Total", Number(rm.argentina_risk_weight_pct || 0).toFixed(1) + "%"],
+      ];
+      document.getElementById("risk-mini-kpis").innerHTML = miniRisk.map(([k, v]) => `
+        <div class="bg-slate-900/70 rounded-lg p-2 border border-slate-800">
+          <div class="text-[10px] text-slate-400">${k}</div>
+          <div class="font-mono font-bold text-slate-200">${v}</div>
+        </div>
+      `).join("");
+
+      const dd = bt.drawdown_curves || {};
+      destroyChart("dd");
+      CHARTS.dd = new Chart(document.getElementById("chart-drawdown"), {
+        type: "line",
+        data: {
+          labels: dd.dates || [],
+          datasets: [
+            { label: "Ensemble DD %", data: dd.ENSEMBLE || [], borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.12)", borderWidth: 2, pointRadius: 0, fill: true },
+            { label: "S&P 500 DD %", data: dd.SP500 || [], borderColor: "#10b981", borderWidth: 1.3, borderDash: [3,3], pointRadius: 0 },
+            { label: "Nasdaq DD %", data: dd.NASDAQ || [], borderColor: "#a855f7", borderWidth: 1.3, borderDash: [3,3], pointRadius: 0 },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "rgba(51,65,85,0.25)" } },
+            y: { ticks: { color: "#94a3b8", callback: v => v + "%" }, grid: { color: "rgba(51,65,85,0.25)" } },
+          },
+        },
+      });
+
+      document.getElementById("stress-grid").innerHTML = (rm.stress_tests || []).map(s => `
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-white">${s.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${s.description}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-extrabold font-mono ${s.within_25pct_limit ? 'text-amber-300' : 'text-rose-400'}">${fmtPct(s.estimated_portfolio_impact_pct)}</div>
+            <span class="text-[10px] px-2 py-0.5 rounded ${s.within_25pct_limit ? 'badge-green' : 'badge-red'}">${s.within_25pct_limit ? 'OK <= -25%' : 'BREACH'}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Broker Cost Comparison totals
+      const bc = DATA.broker_cost_comparison_totals || {};
+      document.getElementById("broker-comp-cards").innerHTML = [
+        ["Best-Execution Real", bc.ACTUAL_BEST_EXEC, "badge-green"],
+        ["Si todo en Balanz", bc.BALANZ, "badge-blue"],
+        ["Si todo en IOL", bc.IOL, "badge-blue"],
+        ["Si todo en Consultatio", bc.CONSULTATIO, "badge-blue"],
+      ].map(([lbl, val, cls]) => `
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[11px] text-slate-400">${lbl}</div>
+          <div class="text-sm font-bold font-mono text-white mt-0.5">${fmtUSD(val)}</div>
+        </div>
+      `).join("");
+
+      renderTransactions();
+      renderMovements();
+
+      // Health & Data Sources
+      document.getElementById("health-checks-list").innerHTML = (hl.checks || []).map(c => `
+        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold text-white">${c.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${c.detail}</div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded shrink-0 ${c.passed ? 'badge-green' : 'badge-red'}">${c.passed ? 'PASS' : 'FAIL'}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("sources-audit-list").innerHTML = (DATA.data_sources_audit || []).map(s => `
+        <div class="p-2 rounded-lg bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-white">${s.source}</span>
+            <span class="text-slate-400 ml-2 text-[11px]">${s.detail}</span>
+          </div>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded shrink-0 ${s.ok ? 'badge-green' : 'badge-amber'}">${s.status_code} · ${s.latency_ms}ms</span>
+        </div>
+      `).join("");
+
+      document.getElementById("headlines-list").innerHTML = (DATA.headlines || []).map(h => `<li>${h}</li>`).join("");
+    }
+
+    function renderTransactions() {
+      const q = (document.getElementById("tx-search").value || "").toLowerCase();
+      const sf = document.getElementById("tx-side-filter").value;
+      const txs = (DATA.transactions || []).filter(t => {
+        if (sf !== "ALL" && t.side !== sf) return false;
+        if (!q) return true;
+        return (t.instrument_id + " " + t.instrument_name + " " + t.broker + " " + t.rationale_note).toLowerCase().includes(q);
+      });
+      document.getElementById("tx-list").innerHTML = txs.length === 0
+        ? `<div class="text-xs text-slate-400">Sin transacciones para el filtro seleccionado.</div>`
+        : txs.map(t => `
+          <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded ${t.side === 'BUY' ? 'badge-green' : 'badge-red'}">${t.side === 'BUY' ? 'COMPRA' : 'VENTA'}</span>
+                <span class="text-sm font-bold text-white">${t.instrument_id}</span>
+                <span class="text-xs text-slate-400">${t.instrument_name}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded badge-blue">${t.broker}</span>
+              </div>
+              <div class="text-xs font-mono text-slate-300">
+                ${(t.timestamp || "").slice(0,16).replace("T"," ")} ART · ID: ${t.tx_id}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs font-mono bg-slate-950/60 rounded-lg p-2">
+              <div><span class="text-slate-400">Cant:</span> ${Number(t.quantity).toFixed(4)}</div>
+              <div><span class="text-slate-400">Ejecución (${t.side === 'BUY' ? 'Ask' : 'Bid'}):</span> $${Number(t.execution_price_usd).toFixed(4)}</div>
+              <div><span class="text-slate-400">Bruto:</span> ${fmtUSD(t.gross_usd)}</div>
+              <div><span class="text-slate-400">Costos Totales:</span> <span class="text-amber-300">${fmtUSD(t.total_cost_usd)}</span></div>
+              <div><span class="text-slate-400">Neto Caja:</span> <span class="text-white">${fmtUSD(t.net_usd)}</span></div>
+            </div>
+            <div class="text-xs text-slate-200 bg-sky-950/25 border border-sky-900/40 rounded-lg p-2.5 leading-relaxed">
+              <strong class="text-sky-400">Nota / Motivo de Decisión:</strong> ${t.rationale_note}
+            </div>
+            <div class="text-[11px] text-slate-400 flex flex-wrap justify-between gap-2">
+              <span>Modelos: ${(t.model_attribution || []).join(", ")}</span>
+              <span>Desglose: Com ${fmtUSD(t.commission_usd)} · BYMA ${fmtUSD(t.byma_fee_usd)} · IVA ${fmtUSD(t.iva_usd)} · FX ${fmtUSD(t.fx_spread_usd)}</span>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function renderMovements() {
+      const tf = document.getElementById("mov-type-filter").value;
+      const movs = (DATA.movements || []).filter(m => tf === "ALL" || m.type === tf);
+      document.getElementById("movements-tbody").innerHTML = movs.map(m => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-2 pr-2 font-mono text-[11px] text-slate-400">${(m.timestamp || "").slice(0,16).replace("T"," ")}</td>
+          <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-200">${m.type}</span></td>
+          <td class="py-2 px-2 font-semibold">${m.broker}</td>
+          <td class="py-2 px-2 font-mono">${m.instrument_id}</td>
+          <td class="py-2 px-2 text-slate-300">${m.detail}</td>
+          <td class="py-2 px-2 text-right font-mono ${m.amount_usd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtUSD(m.amount_usd)}</td>
+          <td class="py-2 pl-2 text-right font-mono text-white">${fmtUSD(m.balance_after_usd)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Boot: render embedded JS data first (works on file://), then refresh via fetch on GitHub Pages
+    if (DATA) renderAll();
+    fetch("data/dashboard_data.json?t=" + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j) { DATA = j; renderAll(); } })
+      .catch(() => {});
+  </script>
+</body>
+</html>

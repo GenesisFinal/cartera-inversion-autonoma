@@ -1,0 +1,65 @@
+{
+  "iva_rate": 0.21,
+  "half_spread_bps_fallback": {
+    "CEDEAR_ETF": 15.0,
+    "CEDEAR_STOCK": 25.0,
+    "ARG_STOCK": 35.0,
+    "SOVEREIGN_BOND": 30.0,
+    "CORP_BOND_ON": 45.0,
+    "FCI": 0.0,
+    "CAUCION_USD": 0.0,
+    "CASH_USD": 0.0
+  },
+  "brokers": {
+    "BALANZ": {
+      "display_name": "Balanz Capital (ALyC #210)",
+      "account_maintenance_usd": 0.0,
+      "rules": {
+        "CEDEAR_ETF": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "CEDEAR_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "ARG_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "SOVEREIGN_BOND": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false},
+        "CORP_BOND_ON": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false},
+        "FCI": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false},
+        "CAUCION_USD": {"annualized_commission_pct": 0.0050, "annualized_byma_fee_pct": 0.00045, "iva_applies": true},
+        "CASH_USD": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false}
+      },
+      "strengths": ["Bonos Soberanos USD", "ONs Corporativas", "Cauciones USD", "FCIs Balanz"]
+    },
+    "IOL": {
+      "display_name": "IOL InvertirOnline",
+      "account_maintenance_usd": 0.0,
+      "volume_tiers_usd": [
+        {"min_monthly_volume_usd": 65000.0, "equity_commission_pct": 0.0010, "bond_commission_pct": 0.0020},
+        {"min_monthly_volume_usd": 20000.0, "equity_commission_pct": 0.0030, "bond_commission_pct": 0.0030},
+        {"min_monthly_volume_usd": 0.0, "equity_commission_pct": 0.0050, "bond_commission_pct": 0.0050}
+      ],
+      "rules": {
+        "CEDEAR_ETF": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true, "uses_volume_tier": "equity"},
+        "CEDEAR_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true, "uses_volume_tier": "equity"},
+        "ARG_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true, "uses_volume_tier": "equity"},
+        "SOVEREIGN_BOND": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false, "uses_volume_tier": "bond"},
+        "CORP_BOND_ON": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false, "uses_volume_tier": "bond"},
+        "FCI": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false},
+        "CAUCION_USD": {"annualized_commission_pct": 0.0050, "annualized_byma_fee_pct": 0.00045, "iva_applies": true},
+        "CASH_USD": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false}
+      },
+      "strengths": ["CEDEARs por volumen", "Acciones BYMA por volumen", "Bonificaciones intradiarias"]
+    },
+    "CONSULTATIO": {
+      "display_name": "Consultatio Plus / Asset Management",
+      "account_maintenance_usd": 0.0,
+      "rules": {
+        "CEDEAR_ETF": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "CEDEAR_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "ARG_STOCK": {"commission_pct": 0.0050, "byma_fee_pct": 0.0005, "iva_applies": true},
+        "SOVEREIGN_BOND": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false},
+        "CORP_BOND_ON": {"commission_pct": 0.0050, "byma_fee_pct": 0.0001, "iva_applies": false},
+        "FCI": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false},
+        "CAUCION_USD": {"annualized_commission_pct": 0.0050, "annualized_byma_fee_pct": 0.00045, "iva_applies": true},
+        "CASH_USD": {"commission_pct": 0.0, "byma_fee_pct": 0.0, "iva_applies": false}
+      },
+      "strengths": ["FCIs Consultatio Plus", "Renta Fija Institucional"]
+    }
+  }
+}

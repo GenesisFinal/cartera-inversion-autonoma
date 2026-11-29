@@ -1,0 +1,653 @@
+[
+  {
+    "tx_id": "TX-20261127-E0013E",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "SPY",
+    "instrument_name": "SPDR S&P 500 ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 27.926585,
+    "mid_price_usd": 728.320007,
+    "bid_price_usd": 727.227527,
+    "ask_price_usd": 729.412487,
+    "execution_price_usd": 729.412487,
+    "gross_usd": 20370.0,
+    "commission_usd": 101.85,
+    "byma_fee_usd": 10.185,
+    "iva_usd": 23.5274,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 30.5092,
+    "total_cost_usd": 135.5624,
+    "net_cash_impact_usd": -20505.5624,
+    "net_usd": 20505.5624,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 101.85,
+        "byma_fee_usd": 10.185,
+        "iva_usd": 23.5274,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 135.5624,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 101.85,
+        "byma_fee_usd": 10.185,
+        "iva_usd": 23.5274,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 135.5624,
+        "effective_bps": 66.55
+      },
+      "CONSULTATIO": {
+        "commission_usd": 101.85,
+        "byma_fee_usd": 10.185,
+        "iva_usd": 23.5274,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 135.5624,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Asignación inicial (20.4% del portfolio) en SPDR S&P 500 ETF (CEDEAR) recomendada por el consenso de modelos M01 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-F5BCC5",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "XLK",
+    "instrument_name": "Technology Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 123.88536,
+    "mid_price_usd": 160.149994,
+    "bid_price_usd": 159.909769,
+    "ask_price_usd": 160.390219,
+    "execution_price_usd": 160.390219,
+    "gross_usd": 19870.0,
+    "commission_usd": 59.61,
+    "byma_fee_usd": 9.935,
+    "iva_usd": 14.6044,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 29.7604,
+    "total_cost_usd": 84.1495,
+    "net_cash_impact_usd": -19954.1495,
+    "net_usd": 19954.1495,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 99.35,
+        "byma_fee_usd": 9.935,
+        "iva_usd": 22.9499,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 132.2349,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 59.61,
+        "byma_fee_usd": 9.935,
+        "iva_usd": 14.6044,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 84.1495,
+        "effective_bps": 42.35
+      },
+      "CONSULTATIO": {
+        "commission_usd": 99.35,
+        "byma_fee_usd": 9.935,
+        "iva_usd": 22.9499,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 132.2349,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01",
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (19.9% del portfolio) en Technology Select Sector SPDR (CEDEAR) recomendada por el consenso de modelos M01, M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-D39C10",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "GLD",
+    "instrument_name": "SPDR Gold Shares ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 40.041613,
+    "mid_price_usd": 334.399994,
+    "bid_price_usd": 333.898394,
+    "ask_price_usd": 334.901594,
+    "execution_price_usd": 334.901594,
+    "gross_usd": 13410.0,
+    "commission_usd": 40.23,
+    "byma_fee_usd": 6.705,
+    "iva_usd": 9.8564,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 20.0849,
+    "total_cost_usd": 56.7914,
+    "net_cash_impact_usd": -13466.7914,
+    "net_usd": 13466.7914,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 67.05,
+        "byma_fee_usd": 6.705,
+        "iva_usd": 15.4885,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 89.2435,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 40.23,
+        "byma_fee_usd": 6.705,
+        "iva_usd": 9.8564,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 56.7914,
+        "effective_bps": 42.35
+      },
+      "CONSULTATIO": {
+        "commission_usd": 67.05,
+        "byma_fee_usd": 6.705,
+        "iva_usd": 15.4885,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 89.2435,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01",
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (13.4% del portfolio) en SPDR Gold Shares ETF (CEDEAR) recomendada por el consenso de modelos M01, M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-EF7102",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "XLE",
+    "instrument_name": "Energy Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 105.241849,
+    "mid_price_usd": 61.669998,
+    "bid_price_usd": 61.577493,
+    "ask_price_usd": 61.762503,
+    "execution_price_usd": 61.762503,
+    "gross_usd": 6500.0,
+    "commission_usd": 19.5,
+    "byma_fee_usd": 3.25,
+    "iva_usd": 4.7775,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 9.7354,
+    "total_cost_usd": 27.5275,
+    "net_cash_impact_usd": -6527.5275,
+    "net_usd": 6527.5275,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 19.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 4.7775,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 27.5275,
+        "effective_bps": 42.35
+      },
+      "CONSULTATIO": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Asignación inicial (6.5% del portfolio) en Energy Select Sector SPDR (CEDEAR) recomendada por el consenso de modelos M08 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-70225F",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "XLF",
+    "instrument_name": "Financial Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 113.545567,
+    "mid_price_usd": 57.16,
+    "bid_price_usd": 57.07426,
+    "ask_price_usd": 57.24574,
+    "execution_price_usd": 57.24574,
+    "gross_usd": 6500.0,
+    "commission_usd": 19.5,
+    "byma_fee_usd": 3.25,
+    "iva_usd": 4.7775,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 9.7354,
+    "total_cost_usd": 27.5275,
+    "net_cash_impact_usd": -6527.5275,
+    "net_usd": 6527.5275,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 19.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 4.7775,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 27.5275,
+        "effective_bps": 42.35
+      },
+      "CONSULTATIO": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Asignación inicial (6.5% del portfolio) en Financial Select Sector SPDR (CEDEAR) recomendada por el consenso de modelos M08 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-64D372",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "XLV",
+    "instrument_name": "Health Care Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 35.234879,
+    "mid_price_usd": 184.199997,
+    "bid_price_usd": 183.923697,
+    "ask_price_usd": 184.476297,
+    "execution_price_usd": 184.476297,
+    "gross_usd": 6500.0,
+    "commission_usd": 6.5,
+    "byma_fee_usd": 3.25,
+    "iva_usd": 2.0475,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 9.7354,
+    "total_cost_usd": 11.7975,
+    "net_cash_impact_usd": -6511.7975,
+    "net_usd": 6511.7975,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 6.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 2.0475,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 11.7975,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 32.5,
+        "byma_fee_usd": 3.25,
+        "iva_usd": 7.5075,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 43.2575,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Asignación inicial (6.5% del portfolio) en Health Care Select Sector SPDR (CEDEAR) recomendada por el consenso de modelos M08 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 30.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-A955D1",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "BALANZ_AHORRO_USD",
+    "instrument_name": "FCI Balanz Ahorro en Dólares - Clase A",
+    "asset_class": "FCI",
+    "broker": "BALANZ",
+    "quantity": 4.081673,
+    "mid_price_usd": 1401.386,
+    "bid_price_usd": 1401.386,
+    "ask_price_usd": 1401.386,
+    "execution_price_usd": 1401.386,
+    "gross_usd": 5720.0,
+    "commission_usd": 0.0,
+    "byma_fee_usd": 0.0,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "net_cash_impact_usd": -5720.0,
+    "net_usd": 5720.0,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "IOL": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      }
+    },
+    "model_attribution": [
+      "M08",
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (5.7% del portfolio) en FCI Balanz Ahorro en Dólares - Clase A recomendada por el consenso de modelos M08, M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 0.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-F685C5",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "YMCHO",
+    "instrument_name": "ON YPF S.A. Hard Dollar 9% 2026/2029",
+    "asset_class": "CORP_BOND_ON",
+    "broker": "IOL",
+    "quantity": 21.60253,
+    "mid_price_usd": 231.8,
+    "bid_price_usd": 230.7569,
+    "ask_price_usd": 232.8431,
+    "execution_price_usd": 232.8431,
+    "gross_usd": 5030.0,
+    "commission_usd": 10.06,
+    "byma_fee_usd": 0.503,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 22.5336,
+    "total_cost_usd": 10.563,
+    "net_cash_impact_usd": -5040.563,
+    "net_usd": 5040.563,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 25.15,
+        "byma_fee_usd": 0.503,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 25.653,
+        "effective_bps": 51.0
+      },
+      "IOL": {
+        "commission_usd": 10.06,
+        "byma_fee_usd": 0.503,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 10.563,
+        "effective_bps": 21.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 25.15,
+        "byma_fee_usd": 0.503,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 25.653,
+        "effective_bps": 51.0
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (5.0% del portfolio) en ON YPF S.A. Hard Dollar 9% 2026/2029 recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 90.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-36D161",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "AAPL",
+    "instrument_name": "Apple Inc (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "IOL",
+    "quantity": 11.211999,
+    "mid_price_usd": 358.540009,
+    "bid_price_usd": 357.643659,
+    "ask_price_usd": 359.436359,
+    "execution_price_usd": 359.436359,
+    "gross_usd": 4030.0,
+    "commission_usd": 4.03,
+    "byma_fee_usd": 2.015,
+    "iva_usd": 1.2694,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 10.0499,
+    "total_cost_usd": 7.3144,
+    "net_cash_impact_usd": -4037.3144,
+    "net_usd": 4037.3144,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 4.03,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 1.2694,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 7.3144,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (4.0% del portfolio) en Apple Inc (CEDEAR) recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 50.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-0EA422",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "JPM",
+    "instrument_name": "JPMorgan Chase & Co (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "IOL",
+    "quantity": 12.447208,
+    "mid_price_usd": 322.959991,
+    "bid_price_usd": 322.152591,
+    "ask_price_usd": 323.767391,
+    "execution_price_usd": 323.767391,
+    "gross_usd": 4030.0,
+    "commission_usd": 4.03,
+    "byma_fee_usd": 2.015,
+    "iva_usd": 1.2694,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 10.0499,
+    "total_cost_usd": 7.3144,
+    "net_cash_impact_usd": -4037.3144,
+    "net_usd": 4037.3144,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 4.03,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 1.2694,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 7.3144,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (4.0% del portfolio) en JPMorgan Chase & Co (CEDEAR) recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 50.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-CBBDC2",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "LLY",
+    "instrument_name": "Eli Lilly and Co (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "IOL",
+    "quantity": 2.887107,
+    "mid_price_usd": 1392.380005,
+    "bid_price_usd": 1388.899055,
+    "ask_price_usd": 1395.860955,
+    "execution_price_usd": 1395.860955,
+    "gross_usd": 4030.0,
+    "commission_usd": 4.03,
+    "byma_fee_usd": 2.015,
+    "iva_usd": 1.2694,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 10.0499,
+    "total_cost_usd": 7.3144,
+    "net_cash_impact_usd": -4037.3144,
+    "net_usd": 4037.3144,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 4.03,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 1.2694,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 7.3144,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (4.0% del portfolio) en Eli Lilly and Co (CEDEAR) recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 50.0 bps."
+  },
+  {
+    "tx_id": "TX-20261127-19E58A",
+    "timestamp": "2026-11-27T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "V",
+    "instrument_name": "Visa Inc (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "IOL",
+    "quantity": 8.420897,
+    "mid_price_usd": 429.559998,
+    "bid_price_usd": 428.486098,
+    "ask_price_usd": 430.633898,
+    "execution_price_usd": 430.633898,
+    "gross_usd": 3626.3236,
+    "commission_usd": 3.6263,
+    "byma_fee_usd": 1.8132,
+    "iva_usd": 1.1423,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 9.0432,
+    "total_cost_usd": 6.5818,
+    "net_cash_impact_usd": -3632.9054,
+    "net_usd": 3632.9054,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 4.03,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 1.2694,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 7.3144,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 20.15,
+        "byma_fee_usd": 2.015,
+        "iva_usd": 4.6547,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8197,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Asignación inicial (4.0% del portfolio) en Visa Inc (CEDEAR) recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 50.0 bps."
+  }
+]

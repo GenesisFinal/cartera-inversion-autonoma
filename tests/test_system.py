@@ -1,0 +1,157 @@
+"""Comprehensive test suite covering broker fees, microstructure, BYMA hours, -25% risk floor, and self-evolution."""
+
+from __future__ import annotations
+
+import unittest
+from datetime import datetime
+import numpy as np
+import pandas as pd
+
+from src.agents.self_healing_evolution_agent import SelfHealingEvolutionAgent
+from src.broker_simulator import ArgentineBrokerSimulator
+from src.market_calendar import MarketCalendar
+from src.risk_engine import RiskEngine
+from src.utils import ART_TZ, PROMPTS_DIR, load_json
+
+
+class TestArgentinePortfolioSystem(unittest.TestCase):
+    def setUp(self) -> None:
+        self.broker = ArgentineBrokerSimulator()
+        self.calendar = MarketCalendar()
+        self.risk = RiskEngine()
+
+    def test_broker_fees_iva_and_fci_exemption(self) -> None:
+        # CEDEAR_ETF on Balanz: 0.50% comm + 0.05% BYMA = 0.55% + 21% IVA = 0.6655%
+        f_cedear = self.broker.calculate_broker_fees("BALANZ", "CEDEAR_ETF", 10000.0)
+        self.assertAlmostEqual(f_cedear["commission_usd"], 50.0, places=2)
+        self.assertAlmostEqual(f_cedear["byma_fee_usd"], 5.0, places=2)
+        self.assertAlmostEqual(f_cedear["iva_usd"], 11.55, places=2)
+        self.assertAlmostEqual(f_cedear["total_cost_usd"], 66.55, places=2)
+
+        # Sovereign Bond: IVA exempt (0% IVA)
+        f_bond = self.broker.calculate_broker_fees("BALANZ", "SOVEREIGN_BOND", 10000.0)
+        self.assertAlmostEqual(f_bond["iva_usd"], 0.0, places=2)
+        self.assertAlmostEqual(f_bond["total_cost_usd"], 51.0, places=2)
+
+        # FCI: 0% subscription/redemption fee
+        f_fci = self.broker.calculate_broker_fees("BALANZ", "FCI", 10000.0)
+        self.assertAlmostEqual(f_fci["total_cost_usd"], 0.0, places=2)
+
+        # IOL high volume tier (>65k) beats Balanz on CEDEARs
+        best, comp = self.broker.compare_all_brokers("SPY", 10000.0, {"BALANZ": 0.0, "IOL": 70000.0, "CONSULTATIO": 0.0})
+        self.assertEqual(best, "IOL")
+        self.assertLess(comp["IOL"]["total_cost_usd"], comp["BALANZ"]["total_cost_usd"])
+
+    def test_bid_ask_microstructure_and_accounting_conservation(self) -> None:
+        state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 100000.0,
+            "positions": {},
+            "monthly_volume_by_broker_usd": {"BALANZ": 0.0, "IOL": 0.0, "CONSULTATIO": 0.0},
+            "cumulative_fees_usd": 0.0,
+            "realized_pnl_usd": 0.0,
+        }
+        quote = {"mid_usd": 100.0, "bid_usd": 99.80, "ask_usd": 100.20}
+        tx_buy, movs_buy = self.broker.execute_order(
+            state, "SPY", "BUY", 20000.0, quote, "Compra test inicial en rueda BYMA", ["M01"], "2026-11-27T14:00:00-03:00"
+        )
+        self.assertIsNotNone(tx_buy)
+        self.assertGreaterEqual(tx_buy["execution_price_usd"], quote["mid_usd"])
+        self.assertEqual(tx_buy["execution_price_usd"], quote["ask_usd"])
+        self.assertGreaterEqual(len(movs_buy), 4)
+
+        self.broker.revalue_portfolio(state, {"SPY": quote}, "2026-11-27T14:05:00-03:00")
+        self.assertAlmostEqual(state["cash_usd"] + state["positions_value_usd"], state["nav_usd"], places=2)
+
+        tx_sell, _ = self.broker.execute_order(
+            state, "SPY", "SELL", 10000.0, quote, "Venta parcial test en rueda BYMA", ["M01"], "2026-11-27T15:00:00-03:00"
+        )
+        self.assertIsNotNone(tx_sell)
+        self.assertLessEqual(tx_sell["execution_price_usd"], quote["mid_usd"])
+        self.assertEqual(tx_sell["execution_price_usd"], quote["bid_usd"])
+
+        self.broker.revalue_portfolio(state, {"SPY": quote}, "2026-11-27T15:05:00-03:00")
+        self.assertAlmostEqual(state["cash_usd"] + state["positions_value_usd"], state["nav_usd"], places=2)
+
+    def test_byma_market_calendar_guard(self) -> None:
+        # Friday 2026-11-27 14:30 ART -> OPEN
+        open_dt = datetime(2026, 11, 27, 14, 30, tzinfo=ART_TZ)
+        self.assertTrue(self.calendar.is_byma_open(open_dt))
+        # Sunday 2026-11-29 12:00 ART -> CLOSED
+        sun_dt = datetime(2026, 11, 29, 12, 0, tzinfo=ART_TZ)
+        self.assertFalse(self.calendar.is_byma_open(sun_dt))
+        # After-hours Friday 18:00 ART -> CLOSED
+        after_dt = datetime(2026, 11, 27, 18, 0, tzinfo=ART_TZ)
+        self.assertFalse(self.calendar.is_byma_open(after_dt))
+        # Holiday 2026-12-08 14:00 ART -> CLOSED
+        hol_dt = datetime(2026, 12, 8, 14, 0, tzinfo=ART_TZ)
+        self.assertFalse(self.calendar.is_byma_open(hol_dt))
+
+    def test_cro_hard_25pct_risk_guardrail(self) -> None:
+        # Construct volatile synthetic series where 100% NVDA/GGAL breaches -25% stress
+        rng = np.random.default_rng(7)
+        dates = pd.bdate_range("2025-01-01", periods=300)
+        nvda = 100.0 * np.exp(np.cumsum(rng.normal(0.0005, 0.032, size=len(dates))))
+        spy = 100.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.011, size=len(dates))))
+        qqq = 100.0 * np.exp(np.cumsum(rng.normal(0.0004, 0.015, size=len(dates))))
+        shy = 100.0 * np.exp(np.cumsum(rng.normal(0.00018, 0.001, size=len(dates))))
+        gld = 100.0 * np.exp(np.cumsum(rng.normal(0.0002, 0.009, size=len(dates))))
+        fci = 100.0 * np.exp(np.cumsum(np.full(len(dates), 0.0002)))
+        df = pd.DataFrame({
+            "NVDA": nvda, "GGAL": nvda * 0.9, "SPY": spy, "QQQ": qqq,
+            "SHY": shy, "GLD": gld, "BALANZ_AHORRO_USD": fci,
+            "BENCH_SP500": spy, "BENCH_DOW": spy, "BENCH_NASDAQ": qqq,
+        }, index=dates)
+
+        aggressive = {"NVDA": 0.60, "GGAL": 0.40}
+        safe_w, metrics, notes = self.risk.enforce_risk_budget(df, aggressive, current_drawdown_pct=0.0)
+        self.assertGreaterEqual(metrics["worst_case_annual_loss_pct"], -25.0)
+        self.assertTrue(metrics["compliant_with_25pct_limit"])
+        self.assertGreater(len(notes), 0)
+        self.assertLessEqual(safe_w.get("NVDA", 0.0), 0.13)
+
+    def test_self_evolution_deadband_and_priors_conservation(self) -> None:
+        ag7 = SelfHealingEvolutionAgent(self.calendar)
+        orig_inst = load_json(PROMPTS_DIR / "agent_instructions.json")
+        inst_copy = dict(orig_inst)
+        inst_copy["execution_hyperparameters"] = dict(orig_inst["execution_hyperparameters"], min_rebalance_drift_pct=7.0)
+        fake_bt = {
+            "ensemble_metrics": {
+                "cagr_pct": 16.5,
+                "fee_drag_pct": 5.2,
+                "worst_rolling_1y_pct": 5.0,
+                "alpha_vs_sp500_pct": 10.0,
+                "alpha_vs_dow_pct": 15.0,
+                "alpha_vs_nasdaq_pct": 5.0,
+            },
+            "models": [
+                {
+                    "model_id": mid,
+                    "style": "defensive" if mid in ("M07_ALL_WEATHER_RISK_PARITY", "M10_DEFENSIVE_TAIL_HEDGE") else "offense",
+                    "metrics": {
+                        "sharpe": 0.8 if mid == "M01_DUAL_MOMENTUM_GEM" else 0.4,
+                        "cagr_pct": 17.0 if mid == "M01_DUAL_MOMENTUM_GEM" else 9.0,
+                        "worst_rolling_1y_pct": 4.0,
+                        "alpha_vs_sp500_pct": 8.0 if mid == "M01_DUAL_MOMENTUM_GEM" else -2.0,
+                        "alpha_vs_dow_pct": 14.0 if mid == "M01_DUAL_MOMENTUM_GEM" else 2.0,
+                        "alpha_vs_nasdaq_pct": 4.0 if mid == "M01_DUAL_MOMENTUM_GEM" else -5.0,
+                    },
+                }
+                for mid in orig_inst["model_priors"]
+            ],
+        }
+        # Save backup of prompts and restore after test
+        hist_backup = load_json(PROMPTS_DIR / "evolution_history.json", default=[])
+        try:
+            out = ag7.evolve_instructions("weekly_evolve", fake_bt, {"worst_case_annual_loss_pct": -18.0}, inst_copy)
+            self.assertTrue(out["evolved"])
+            self.assertGreaterEqual(inst_copy["execution_hyperparameters"]["min_rebalance_drift_pct"], 7.0)
+            self.assertAlmostEqual(sum(inst_copy["model_priors"].values()), 1.0, places=3)
+        finally:
+            from src.utils import save_json
+            save_json(PROMPTS_DIR / "agent_instructions.json", orig_inst, indent=2)
+            save_json(PROMPTS_DIR / "evolution_history.json", hist_backup, indent=2)
+
+
+if __name__ == "__main__":
+    unittest.main()

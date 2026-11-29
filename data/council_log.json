@@ -1,0 +1,83 @@
+{
+  "run_at": "2026-11-29T11:30:52.958584-03:00",
+  "mode": "eod_review",
+  "llm_active": true,
+  "agents": [
+    {
+      "id": "AGENT_1_MODEL_SELECTOR",
+      "role": "Selector de Top 10 Modelos",
+      "status": "OK",
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-11-27."
+    },
+    {
+      "id": "AGENT_2_MODEL_ANALYST",
+      "role": "Analista y Auditor de Modelos",
+      "status": "OK",
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 16.61% | Peor 1Y: 8.40%."
+    },
+    {
+      "id": "AGENT_3_MACRO_SENTIMENT",
+      "role": "Estratega Macro & Noticias",
+      "status": "OK",
+      "summary": "Régimen DEFENSIVE | VIX 23.8 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "DEFENSIVE",
+      "narrative_es": "Régimen global clasificado como DEFENSIVE: S&P 500 (SPY) opera -0.5% respecto de su media móvil de 200 ruedas con VIX en 23.8 y tasa US10Y en 4.94%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1654.90 (brecha 1.8%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "key_risks": [
+        "Volatilidad implícita (VIX 23.8) y sensibilidad de valuaciones tech a tasas (4.94%).",
+        "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.7%)."
+      ],
+      "opportunity_sectors": [
+        "Oro (GLD) & Money Market USD",
+        "Bonos Soberanos/ONs USD y Energía Vaca Muerta (VIST/YPF)"
+      ]
+    },
+    {
+      "id": "AGENT_4_RISK_OFFICER",
+      "role": "Chief Risk Officer (CRO)",
+      "status": "OK",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -20.25% (límite -25.0%). Volatilidad anualizada: 14.08% | Riesgo Argentina: 5.0%.",
+      "decision": "APROBADO",
+      "notes": []
+    },
+    {
+      "id": "AGENT_5_CIO_COMMITTEE",
+      "role": "Comité de Inversión (CIO)",
+      "status": "OK",
+      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+      "selected_models": [
+        {
+          "model_id": "M01_DUAL_MOMENTUM_GEM",
+          "name": "M01 · Dual Momentum Global (GEM)",
+          "allocation_pct": 45.3,
+          "health_score": 64.4
+        },
+        {
+          "model_id": "M09_BARBELL_ASYMMETRIC",
+          "name": "M09 · Barbell Asimétrico",
+          "allocation_pct": 33.5,
+          "health_score": 64.1
+        },
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 21.2,
+          "health_score": 64.1
+        }
+      ]
+    },
+    {
+      "id": "AGENT_6_EXECUTION_DESK",
+      "role": "Mesa de Ejecución BYMA",
+      "status": "OK",
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+    },
+    {
+      "id": "AGENT_7_SELF_HEAL_EVOLUTION",
+      "role": "Auditor de Autocuración & Aprendizaje",
+      "status": "OK",
+      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
+      "evolved": false,
+      "version": "1.0.1"
+    }
+  ]
+}

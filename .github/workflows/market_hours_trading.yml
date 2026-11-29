@@ -1,0 +1,46 @@
+name: Rueda BYMA - Ejecución Autónoma de Cartera
+
+on:
+  schedule:
+    # 11:35 ART (14:35 UTC), 14:15 ART (17:15 UTC), 16:35 ART (19:35 UTC) Lunes a Viernes
+    - cron: '35 14 * * 1-5'
+    - cron: '15 17 * * 1-5'
+    - cron: '35 19 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  market-hours-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Autonomous Multi-Agent Trading Cycle
+        env:
+          PYTHONPATH: '.'
+          TZ: 'America/Argentina/Buenos_Aires'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m src.orchestrator --mode market_run
+
+      - name: Commit and Push Updated Portfolio & Monitor
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ prompts/
+          git diff --staged --quiet || git commit -m "chore(market): autonomous BYMA multi-agent cycle [skip ci]"
+          git push

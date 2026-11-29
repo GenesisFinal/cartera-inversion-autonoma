@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-29T11:30:52.944729-03:00",
+  "passed_count": 10,
+  "total_checks": 10,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "CHK_01_ACCOUNTING",
+      "name": "Conservación Contable (Cash + Posiciones == NAV)",
+      "passed": true,
+      "detail": "Cash=$1.23 + Pos=$99,445.04 vs NAV=$99,446.27 (Δ=$0.0001)"
+    },
+    {
+      "id": "CHK_02_BID_ASK",
+      "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
+      "passed": true,
+      "detail": "12 transacciones verificadas, 0 anomalías de punta."
+    },
+    {
+      "id": "CHK_03_MARKET_HOURS",
+      "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
+      "passed": true,
+      "detail": "100% de las 12 operaciones ejecutadas dentro de rueda BYMA."
+    },
+    {
+      "id": "CHK_04_RISK_CAP_25",
+      "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
+      "passed": true,
+      "detail": "Peor escenario proyectado/histórico: -20.23% (tope -25.00%)."
+    },
+    {
+      "id": "CHK_05_RATIONALE_NOTES",
+      "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
+      "passed": true,
+      "detail": "12/12 transacciones con nota explicativa completa."
+    },
+    {
+      "id": "CHK_06_MOVEMENTS_LEDGER",
+      "name": "Conciliación Libro Mayor de Movimientos vs Comisiones",
+      "passed": true,
+      "detail": "Movimientos de costos=$382.44 vs Transacciones=$382.44 (Δ=$0.00)."
+    },
+    {
+      "id": "CHK_07_DATA_SOURCES",
+      "name": "Conectividad Fuentes Públicas Gratuitas",
+      "passed": true,
+      "detail": "9/10 fuentes activas y auditadas sin evasión anti-bot."
+    },
+    {
+      "id": "CHK_08_ALPHA_BENCHMARKS",
+      "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
+      "passed": true,
+      "detail": "Alpha neto: vs S&P500 +13.39 pp | vs Dow +20.89 pp | vs Nasdaq +6.99 pp."
+    },
+    {
+      "id": "CHK_09_PROMPT_INTEGRITY",
+      "name": "Integridad de Instrucciones Evolutivas y Priors",
+      "passed": true,
+      "detail": "Versión v1.0.1 | 10 modelos | suma priors=1.000."
+    },
+    {
+      "id": "CHK_10_PORTFOLIO_ACTIVE",
+      "name": "Cartera Activa y Valorizada en USD",
+      "passed": true,
+      "detail": "12 posiciones activas | NAV=$99,446.27 USD."
+    }
+  ]
+}

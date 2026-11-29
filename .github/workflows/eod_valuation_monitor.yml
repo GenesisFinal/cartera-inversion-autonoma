@@ -1,0 +1,44 @@
+name: Cierre Diario - Valuación EOD y Auditoría
+
+on:
+  schedule:
+    # 18:20 ART (21:20 UTC) Lunes a Viernes - Post cierre BYMA y Wall Street
+    - cron: '20 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  eod-valuation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run EOD Valuation & Self-Healing Audit
+        env:
+          PYTHONPATH: '.'
+          TZ: 'America/Argentina/Buenos_Aires'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m src.orchestrator --mode eod_review
+
+      - name: Commit and Push EOD Monitor Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ prompts/
+          git diff --staged --quiet || git commit -m "chore(eod): daily USD valuation & health audit [skip ci]"
+          git push
