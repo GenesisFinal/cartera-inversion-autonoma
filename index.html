@@ -177,28 +177,83 @@
     <!-- TAB 3: TOP 10 MODELOS & AGENTES -->
     <section id="tab-modelos" class="tab-panel hidden space-y-5">
       <div class="glass rounded-2xl p-4">
-        <h2 class="text-sm font-bold text-white mb-1">Ranking de los Top 10 Modelos de Inversión (Netos de Costos Argentinos)</h2>
-        <p class="text-xs text-slate-400 mb-3">Evaluados, auditados y ponderados dinámicamente por los Agentes 1, 2 y 5</p>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white mb-1">Ranking de los Top 10 Modelos de Inversión (Netos de Costos Argentinos)</h2>
+            <p class="text-xs text-slate-400">Evaluados, auditados y ponderados dinámicamente por los Agentes 1, 2 y 5 · Pasá el cursor por cada columna o hacé clic en un modelo para ver su ficha técnica</p>
+          </div>
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
             <thead class="text-slate-400 border-b border-slate-800 uppercase text-[11px]">
               <tr>
                 <th class="py-2 pr-2">Modelo</th>
                 <th class="py-2 px-2">Estilo</th>
-                <th class="py-2 px-2 text-right">Score</th>
-                <th class="py-2 px-2 text-right">CAGR</th>
-                <th class="py-2 px-2 text-right">Sharpe</th>
-                <th class="py-2 px-2 text-right">Peor 1Y</th>
-                <th class="py-2 px-2 text-right">Alpha S&P</th>
-                <th class="py-2 px-2 text-right">Alpha Dow</th>
-                <th class="py-2 px-2 text-right">Alpha NQ</th>
-                <th class="py-2 px-2">Dictamen</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Health Score (0 a 100): puntaje compuesto que combina CAGR neto, Sharpe, penalización por arrastre de comisiones y cumplimiento del límite de -25% en el peor año.">Score</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Tasa de Crecimiento Anual Compuesta (CAGR) en USD neta de comisiones, derechos BYMA, IVA 21% y spreads Bid/Ask.">CAGR</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Ratio de Sharpe neto: retorno excedente sobre tasa libre de riesgo (4.2% anual) dividido por la volatilidad anualizada.">Sharpe</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Peor rendimiento móvil en cualquier ventana de 252 ruedas (1 año). Debe mantenerse >= -25.0% para no violar el piso de riesgo.">Peor 1Y</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Diferencia de retorno total neto (en puntos porcentuales) frente al índice S&P 500 en el mismo período.">Alpha S&P</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Diferencia de retorno total neto (en puntos porcentuales) frente al índice Dow Jones Industrial en el mismo período.">Alpha Dow</th>
+                <th class="py-2 px-2 text-right cursor-help underline decoration-dotted decoration-slate-600" title="Diferencia de retorno total neto (en puntos porcentuales) frente al índice Nasdaq Composite en el mismo período.">Alpha NQ</th>
+                <th class="py-2 px-2 cursor-help underline decoration-dotted decoration-slate-600" title="Calificación del Agente Auditor: APROBADO_CORE (Score >= 70 y Peor 1Y >= -25%), APROBADO_TACTICO (Peor 1Y >= -25%), o RESTRINGIDO_RIESGO.">Dictamen</th>
                 <th class="py-2 pl-2">Top Activos Hoy</th>
               </tr>
             </thead>
             <tbody id="models-tbody" class="divide-y divide-slate-800/70"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- GLOSARIO DE PARAMETROS DEL RANKING -->
+      <div class="glass rounded-2xl p-4">
+        <h3 class="text-sm font-bold text-white mb-1">Qué Significan los Parámetros del Ranking</h3>
+        <p class="text-xs text-slate-400 mb-3">Métricas auditadas por el Agente 2 sobre el backtest walk-forward descontando aranceles de Balanz/IOL/Consultatio, derechos BYMA, IVA y puntas Bid/Ask</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-sky-400 mb-1">Score (Health Score 0–100)</div>
+            <p class="text-slate-300 leading-relaxed">Índice de calidad integral del modelo (base 50). Suma puntos por CAGR neto, Sharpe y alpha promedio frente a los 3 índices; resta por arrastre de comisiones y penaliza -20 pts si el peor año cae debajo de -25%.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-emerald-400 mb-1">CAGR (Retorno Anual Compuesto)</div>
+            <p class="text-slate-300 leading-relaxed">Rendimiento anualizado equivalente en USD netos que obtuvo el modelo durante la ventana histórica simulada, ya descontados todos los costos de transacción y spreads argentinos.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-indigo-300 mb-1">Sharpe (Eficiencia Riesgo/Retorno)</div>
+            <p class="text-slate-300 leading-relaxed">Mide cuánta rentabilidad excedente genera el modelo por cada unidad de volatilidad asumida, usando una tasa libre de riesgo de 4.2% anual en USD: <span class="font-mono text-slate-200">(CAGR − 4.2%) / Volatilidad</span>.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-amber-300 mb-1">Peor 1Y (Worst Rolling 252d)</div>
+            <p class="text-slate-300 leading-relaxed">El peor resultado acumulado en cualquier ventana móvil de 1 año calendario (252 ruedas). Es el termómetro directo contra la regla dura del mandato: no perder más de <span class="font-mono text-rose-400">-25.0%</span> en 12 meses.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-emerald-300 mb-1">Alpha S&amp;P (vs S&amp;P 500)</div>
+            <p class="text-slate-300 leading-relaxed">Diferencia en puntos porcentuales (pp) entre el retorno total neto del modelo en USD y el del índice S&amp;P 500 (<span class="font-mono">^GSPC</span>). Valores positivos indican que el modelo batió al índice.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-emerald-300 mb-1">Alpha Dow (vs Dow Jones)</div>
+            <p class="text-slate-300 leading-relaxed">Exceso de retorno neto en puntos porcentuales (pp) respecto del índice Dow Jones Industrial (<span class="font-mono">^DJI</span>), midiendo ventaja frente a acciones tradicionales de gran capitalización.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-emerald-300 mb-1">Alpha NQ (vs Nasdaq Composite)</div>
+            <p class="text-slate-300 leading-relaxed">Exceso de retorno neto en puntos porcentuales (pp) frente al Nasdaq Composite (<span class="font-mono">^IXIC</span>). Es la vara más exigente en ciclos tecnológicos alcistas.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="font-bold text-white mb-1">Dictamen (Filtro de Admisión)</div>
+            <p class="text-slate-300 leading-relaxed"><span class="text-emerald-400 font-semibold">APROBADO_CORE</span> (Score ≥ 70 y Peor 1Y ≥ -25%): elegible como pilar. <span class="text-sky-400 font-semibold">APROBADO_TACTICO</span> (Peor 1Y ≥ -25%): uso satélite. <span class="text-rose-400 font-semibold">RESTRINGIDO_RIESGO</span> (Peor 1Y &lt; -25%): excluido por el Comité.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUIA DETALLADA DE LOS TOP 10 MODELOS -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1">Guía Completa de los Top 10 Modelos de Inversión</h3>
+            <p class="text-xs text-slate-400">Qué son, qué hacen, en qué fundamentos se basan y qué rol cumplen dentro de la cartera consolidada</p>
+          </div>
+        </div>
+        <div id="models-guide-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
       </div>
 
       <!-- 7 AGENTS COUNCIL -->
@@ -528,8 +583,79 @@
         : pending.map(o => `<div class="p-2 rounded bg-slate-900 border border-slate-800 mb-1.5"><strong>${o.side} ${o.instrument_id}</strong> (${fmtUSD(o.notional_usd)}) · Programada apertura ${o.scheduled_for_open} · ${o.rationale_note}</div>`).join("");
 
       // Models Leaderboard
+      const MODEL_GUIDES = {
+        M01_DUAL_MOMENTUM_GEM: {
+          que_es: "Modelo sistemático de rotación global en dólares basado en el clásico Global Equities Momentum (GEM) de Gary Antonacci, adaptado a CEDEARs de ETFs líquidos en BYMA.",
+          que_hace: "Compara el impulso de 6 y 12 meses entre tecnología (XLK), Nasdaq (QQQ), S&P 500 (SPY), emergentes (EEM) y oro (GLD); concentra en los líderes mientras superen la tasa de letras US (SHY) o rota a refugio (GLD, Balanz Ahorro USD y SHY) si todo cae.",
+          en_que_se_basa: "Efecto Momentum absoluto y relativo documentado académicamente (Jegadeesh & Titman / Antonacci): los índices con mejor tendencia tienden a sostener su liderazgo y salir de renta variable cuando el momentum absoluto se vuelve negativo evita mercados bajistas prolongados.",
+          como_ayuda: "Es el principal motor de retorno ajustado por riesgo del ensemble, capturando los tramos alcistas del Nasdaq/S&P con baja rotación de cartera y protegiendo capital si cambia el ciclo."
+        },
+        M02_QUALITY_GROWTH_COMPOUNDERS: {
+          que_es: "Estrategia cuantitativa de selección de acciones estadounidenses de alta calidad y crecimiento compuesto operables vía CEDEARs.",
+          que_hace: "Filtra gigantes como AVGO, GOOGL, AAPL, LLY, V, MSFT, COST, AMZN, NVDA y META que coticen sobre su tendencia de largo plazo (88% de SMA 200), rankeándolos por momentum ajustado por volatilidad más calidad fundamental y ponderándolos por volatilidad inversa.",
+          en_que_se_basa: "Factor Quality + Momentum (Asness, Frazzini & Pedersen): empresas con alto ROE, márgenes de ganancia sólidos, crecimiento de ingresos y tendencia alcista superan consistentemente al índice general a lo largo del ciclo.",
+          como_ayuda: "Aporta selección individual de líderes corporativos (stock-picking) para generar alpha adicional por encima de los ETFs pasivos SPY y DIA."
+        },
+        M03_NASDAQ_ADAPTIVE_VOLTARGET: {
+          que_es: "Modelo táctico de renta variable tecnológica con control dinámico de volatilidad (Volatility Targeting).",
+          que_hace: "Mide la volatilidad realizada de 63 ruedas del QQQ y ajusta la exposición a XLK, QQQ y líderes tech (AVGO, GOOGL, AAPL, MSFT, NVDA, AMZN) para apuntar a una volatilidad objetivo de ~24%, reduciendo a la mitad si QQQ quiebra debajo del 90% de su SMA 200 y derivando el excedente a Oro (GLD) y Balanz Ahorro USD.",
+          en_que_se_basa: "Gestión por objetivo de volatilidad (Moreira & Muir): reducir exposición cuando la volatilidad se dispara mejora el Sharpe y evita sufrir de lleno caídas tecnológicas severas como 2022.",
+          como_ayuda: "Permite capturar la potencia del Nasdaq sin quedar expuesto sin freno cuando aumenta la turbulencia en tasas o valuaciones."
+        },
+        M04_VALUE_DIVIDEND_ROTATION: {
+          que_es: "Estrategia de rotación hacia compañías de valor, financieras, energía, salud y conglomerados defensivos.",
+          que_hace: "Evalúa JPM, V, XLE, XLV, BRK-B, COST, DIA y XLF con filtro de tendencia de 200 días y selecciona los 4 líderes por momentum de 6/12 meses ajustado por volatilidad, manteniendo 8% de colchón en Balanz Ahorro USD.",
+          en_que_se_basa: "Rotación factorial Value/Cyclicals: cuando suben tasas o rotan los flujos fuera de mega-caps tecnológicas, sectores como energía (XLE), bancos (JPM/XLF) y salud (XLV) sostienen la cartera y baten al Dow Jones.",
+          como_ayuda: "Diversifica la cartera fuera del riesgo concentrado en tecnología y provee anclaje frente al índice Dow Jones Industrial."
+        },
+        M05_ARGENTINA_SOVEREIGN_CARRY: {
+          que_es: "Modelo de renta fija argentina en dólares duros (Bonos Soberanos y Obligaciones Negociables corporativas).",
+          que_hace: "Monitorea el Riesgo País y la media de 60 ruedas de GD30D, AL30D, GD35D y AE38D; cuando Riesgo País < 1,300 pb y la tendencia es positiva, combina soberanos con ONs (YMCHO, PNDCD) y Balanz Ahorro USD; si hay estrés, rota hacia ONs corporativas y liquidez USD.",
+          en_que_se_basa: "Compresión de spreads de crédito emergente y devengamiento de cupones altos (carry trade en hard dollar) condicionado a régimen macro para evitar defaults o reestructuraciones.",
+          como_ayuda: "Aprovecha oportunidades locales de alto rendimiento en dólares en Balanz/IOL cuando Argentina comprime spreads, sin exponer toda la cartera a riesgo soberano."
+        },
+        M06_MERVAL_ADR_ALPHA: {
+          que_es: "Estrategia de momentum de alta convicción sobre acciones líderes argentinas valuadas en dólares (ADRs / BYMA).",
+          que_hace: "Evalúa YPF, GGAL, PAM, BMA, VIST, TGS y CEPU exigiendo triple filtro: cotizar sobre su SMA 50, sobre su SMA 150 y no haber caído más de 18% desde su máximo de 90 días; si ninguno califica, refugia el capital en Balanz Ahorro USD, ON YMCHO y SHY.",
+          en_que_se_basa: "Trend-following estricto con trailing stop para activos de alta beta: en Argentina los rallies en USD son explosivos pero las reversiones superan el -40%, por lo que solo se participa con tendencia confirmada.",
+          como_ayuda: "Actúa como opción de alfa local cuando el Merval en dólares entra en ciclo alcista, pero se auto-excluye automáticamente en años bajistas argentinos para proteger el tope de -25%."
+        },
+        M07_ALL_WEATHER_RISK_PARITY: {
+          que_es: "Modelo multi-activo equilibrado por paridad de riesgo inspirado en el portafolio All Weather de Ray Dalio.",
+          que_hace: "Asigna pesos inversamente proporcionales a la volatilidad de 90 días entre acciones US (SPY, QQQ), Oro (GLD), bonos largos y cortos del Tesoro (TLT, SHY) y deuda argentina (GD30D).",
+          en_que_se_basa: "Paridad de riesgo (Risk Parity): cada clase de activo aporta un presupuesto de riesgo similar según el régimen económico (crecimiento, recesión, inflación o deflación), logrando caídas máximas muy acotadas.",
+          como_ayuda: "Funciona como estabilizador estructural en escenarios turbulentos donde las acciones caen y los bonos o el oro amortiguan la baja."
+        },
+        M08_SECTOR_RELATIVE_STRENGTH: {
+          que_es: "Modelo de fuerza relativa sectorial sobre los principales sectores del mercado estadounidense y materias primas vía CEDEARs.",
+          que_hace: "Rankea XLK (Tecnología), XLF (Finanzas), XLE (Energía), XLV (Salud), IWM (Small Caps), GLD (Oro) y EEM (Emergentes) por su retorno ponderado 3M/6M/12M dividido por volatilidad (si superan el 90% de su SMA 200) y concentra en el Top 3 más 8% en Balanz Ahorro USD.",
+          en_que_se_basa: "Rotación sectorial por liderazgo de flujos institucionales: en cada etapa del ciclo macroeconómico distintos sectores lideran (por ejemplo Energía/Oro en inflación o Tecnología en expansión).",
+          como_ayuda: "Permite al Comité capturar sectores ganadores específicos (como XLE, XLK y GLD) con baja rotación trimestral."
+        },
+        M09_BARBELL_ASYMMETRIC: {
+          que_es: "Arquitectura de cartera tipo mancuerna (Barbell) que combina un núcleo ultra-defensivo con una pata de alto crecimiento convexo.",
+          que_hace: "Mantiene ~52% en núcleo defensivo/core (Balanz Ahorro USD, ON YMCHO, Oro GLD y XLK) y ~48% repartido en los 4 líderes de mayor momentum ajustado entre AVGO, GOOGL, LLY, V, JPM, AAPL, QQQ, VIST y NVDA sobre su SMA 200.",
+          en_que_se_basa: "Principio de convexidad asimétrica (Nassim Taleb): limitar el riesgo a la baja mediante renta fija corta y oro mientras se deja correr la opcionalidad alcista en líderes de crecimiento.",
+          como_ayuda: "Aporta equilibrio natural entre preservación de capital en USD y captura de retornos superiores al S&P 500 y Nasdaq."
+        },
+        M10_DEFENSIVE_TAIL_HEDGE: {
+          que_es: "Modelo de preservación de capital, devengamiento en dólares y cobertura contra eventos extremos de cola (Tail Risk).",
+          que_hace: "Asigna la mayor parte a liquidez remunerada en USD (Balanz Ahorro en Dólares 34%, Cauciones USD 12%, SHY 14%), ON corporativa YMCHO (10%), Oro GLD (8–16%), Berkshire Hathaway (8%) y Salud XLV (6–14%).",
+          en_que_se_basa: "Protección de piso patrimonial (Downside Protection): el interés compuesto estable en USD + activos anticíclicos reducen drásticamente la volatilidad y evitan pérdidas irrecuperables en crisis.",
+          como_ayuda: "Es el ancla de seguridad que el Agente CRO y el Comité activan con mayor ponderación cuando el VIX supera 22 o el drawdown se acerca a las alertas."
+        }
+      };
+
+      function focusModelGuide(modelId) {
+        const card = document.getElementById("guide-" + modelId);
+        if (!card) return;
+        document.querySelectorAll("[id^='guide-']").forEach(el => el.classList.remove("ring-2", "ring-sky-400"));
+        card.classList.add("ring-2", "ring-sky-400");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
       document.getElementById("models-tbody").innerHTML = (DATA.models_leaderboard || []).map(m => `
-        <tr class="hover:bg-slate-900/50">
+        <tr onclick="focusModelGuide('${m.model_id}')" class="hover:bg-slate-900/60 cursor-pointer transition">
           <td class="py-2 pr-2 font-semibold text-white">${m.name}</td>
           <td class="py-2 px-2"><span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] uppercase">${m.style}</span></td>
           <td class="py-2 px-2 text-right font-mono font-bold text-sky-400">${m.health_score}</td>
@@ -543,6 +669,30 @@
           <td class="py-2 pl-2 text-[11px] text-slate-400">${(m.top_weights || []).map(x => `${x.id} ${x.pct}%`).join(" · ")}</td>
         </tr>
       `).join("");
+
+      document.getElementById("models-guide-grid").innerHTML = (DATA.models_leaderboard || []).map((m, idx) => {
+        const g = MODEL_GUIDES[m.model_id] || {};
+        return `
+          <div id="guide-${m.model_id}" class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-2 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 font-bold">#${idx + 1}</span>
+                <span class="text-xs font-bold text-white">${m.name}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 uppercase">${m.style}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded ${m.verdict === 'APROBADO_CORE' ? 'badge-green' : (m.verdict === 'APROBADO_TACTICO' ? 'badge-blue' : 'badge-red')}">${m.verdict} · Score ${m.health_score}</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-xs leading-relaxed">
+              <div><span class="text-sky-400 font-semibold">Qué es:</span> <span class="text-slate-300">${g.que_es || ""}</span></div>
+              <div><span class="text-emerald-400 font-semibold">Qué hace:</span> <span class="text-slate-300">${g.que_hace || ""}</span></div>
+              <div><span class="text-indigo-300 font-semibold">En qué se basa:</span> <span class="text-slate-300">${g.en_que_se_basa || ""}</span></div>
+              <div><span class="text-amber-300 font-semibold">Cómo nos ayuda:</span> <span class="text-slate-300">${g.como_ayuda || ""}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
 
       // Council Grid
       document.getElementById("council-grid").innerHTML = (council.agents || []).map(a => `
