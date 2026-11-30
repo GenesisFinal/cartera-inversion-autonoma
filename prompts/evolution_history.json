@@ -16,5 +16,16 @@
     "changes": [
       "Gate A/B conservador: se preservan priors actuales (candidato CAGR 12.69% vs base 16.61%)."
     ]
+  },
+  {
+    "version": "1.1.0",
+    "timestamp": "2026-11-30T00:55:43.437825-03:00",
+    "trigger": "WEEKLY_EVOLVE",
+    "summary": "[Auto-Aprendizaje v1.1.0] Backtest walk-forward confirma liderazgo de M01 (18.4% CAGR), M08 (16.2% CAGR), M09 (12.5% CAGR) con Ensemble CAGR 15.8% neto y peor caída 1Y de 10.9%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
+    "ensemble_cagr_pct": 15.85,
+    "ensemble_worst_1y_pct": 10.92,
+    "changes": [
+      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 10.49% vs base 15.85%)."
+    ]
   }
 ]

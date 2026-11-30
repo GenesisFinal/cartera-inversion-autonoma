@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-11-29T11:32:17.586364-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-11-30T00:55:43.440726-03:00",
+  "mode": "weekly_evolve",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 16.61% | Peor 1Y: 8.40%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 15.85% | Peor 1Y: 10.92%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -35,7 +35,7 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -20.25% (límite -25.0%). Volatilidad anualizada: 14.08% | Riesgo Argentina: 5.0%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -20.40% (límite -25.0%). Volatilidad anualizada: 14.21% | Riesgo Argentina: 4.5%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 0 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 45.3,
-          "health_score": 64.4
+          "allocation_pct": 47.6,
+          "health_score": 65.5
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 33.5,
-          "health_score": 64.1
+          "allocation_pct": 30.0,
+          "health_score": 59.5
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 21.2,
-          "health_score": 64.1
+          "allocation_pct": 22.4,
+          "health_score": 65.0
         }
       ]
     },
@@ -75,9 +75,9 @@
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
-      "evolved": false,
-      "version": "1.0.1"
+      "summary": "Instrucciones evolucionadas a v1.1.0. [Auto-Aprendizaje v1.1.0] Backtest walk-forward confirma liderazgo de M01 (18.4% CAGR), M08 (16.2% CAGR), M09 (12.5% CAGR) con Ensemble CAGR 15.8% neto y peor caída 1Y de 10.9%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
+      "evolved": true,
+      "version": "1.1.0"
     }
   ]
 }

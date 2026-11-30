@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "last_updated": "2026-11-29T11:30:29.844028-03:00",
+  "version": "1.1.0",
+  "last_updated": "2026-11-30T00:55:43.437132-03:00",
   "objective": "Superar en USD netos de comisiones, derechos de mercado, IVA y spreads bid/ask a los tres benchmarks (S&P 500, Dow Jones Industrial y Nasdaq Composite), operando exclusivamente activos regulados en Argentina vía Balanz, IOL o Consultatio, manteniendo la peor pérdida anual proyectada y realizada estrictamente dentro del límite del -25.0%.",
   "model_priors": {
     "M01_DUAL_MOMENTUM_GEM": 0.19,
@@ -55,6 +55,7 @@
     "Rotar tácticamente hacia activos argentinos de alto carry o alfa (YMCHO, PNDCD, GD30D, AL30D, YPF, VIST) únicamente cuando el Riesgo País muestre compresión y la tendencia sea positiva, respetando el tope del 35% de riesgo argentino.",
     "Evitar sobreoperación (churn) por costos argentinos: rebalancear trimestralmente salvo quiebres severos de tendencia y exigir desvío mínimo >= 7.0% por especie.",
     "Ante señales de deterioro macro (VIX > 24 o drawdown de cartera > 12%), activar escala proporcional hacia FCI Balanz Ahorro en Dólares, Cauciones USD, SHY y GLD para blindar el piso de pérdida anual máxima del -25%.",
-    "[Auto-Aprendizaje v1.0.1] Backtest walk-forward confirma liderazgo de M01 (17.9% CAGR), M08 (15.4% CAGR), M09 (15.2% CAGR) con Ensemble CAGR 16.6% neto y peor caída 1Y de 8.4%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación."
+    "[Auto-Aprendizaje v1.0.1] Backtest walk-forward confirma liderazgo de M01 (17.9% CAGR), M08 (15.4% CAGR), M09 (15.2% CAGR) con Ensemble CAGR 16.6% neto y peor caída 1Y de 8.4%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
+    "[Auto-Aprendizaje v1.1.0] Backtest walk-forward confirma liderazgo de M01 (18.4% CAGR), M08 (16.2% CAGR), M09 (12.5% CAGR) con Ensemble CAGR 15.8% neto y peor caída 1Y de 10.9%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación."
   ]
 }
