@@ -1,33 +1,33 @@
 {
-  "run_at": "2026-11-30T00:55:43.440726-03:00",
-  "mode": "weekly_evolve",
+  "run_at": "2026-12-01T01:56:17.059885-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-11-27."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-11-30."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 15.85% | Peor 1Y: 10.92%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 15.93% | Peor 1Y: 9.71%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 23.8 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "DEFENSIVE",
-      "narrative_es": "Régimen global clasificado como DEFENSIVE: S&P 500 (SPY) opera -0.5% respecto de su media móvil de 200 ruedas con VIX en 23.8 y tasa US10Y en 4.94%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1654.90 (brecha 1.8%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 22.0 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "CONSTRUCTIVE",
+      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 22.0 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
       "key_risks": [
-        "Volatilidad implícita (VIX 23.8) y sensibilidad de valuaciones tech a tasas (4.94%).",
-        "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.7%)."
+        "Volatilidad implícita (VIX 22.0) y sensibilidad de valuaciones tech a tasas (4.92%).",
+        "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.5%)."
       ],
       "opportunity_sectors": [
-        "Oro (GLD) & Money Market USD",
+        "CEDEARs Quality Growth & Semiconductores/IA",
         "Bonos Soberanos/ONs USD y Energía Vaca Muerta (VIST/YPF)"
       ]
     },
@@ -35,48 +35,50 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -20.40% (límite -25.0%). Volatilidad anualizada: 14.21% | Riesgo Argentina: 4.5%.",
-      "decision": "APROBADO",
-      "notes": []
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.57% (límite -25.0%). Volatilidad anualizada: 6.10% | Riesgo Argentina: 0.7%.",
+      "decision": "VETO_AJUSTADO",
+      "notes": [
+        "Freno de emergencia por Drawdown (-80.2% <= -21.0%): exposición riesgosa reducida al 20%."
+      ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 0 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Comité seleccionó 3 modelos activos y generó 6 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 41.2,
+          "health_score": 70.6
+        },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 47.6,
-          "health_score": 65.5
+          "allocation_pct": 36.6,
+          "health_score": 63.1
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 30.0,
-          "health_score": 59.5
-        },
-        {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 22.4,
-          "health_score": 65.0
+          "allocation_pct": 22.2,
+          "health_score": 56.3
         }
       ]
     },
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "status": "QUEUED_MARKET_CLOSED",
+      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 6 órdenes encoladas para la próxima apertura (2026-12-01T11:05)."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Instrucciones evolucionadas a v1.1.0. [Auto-Aprendizaje v1.1.0] Backtest walk-forward confirma liderazgo de M01 (18.4% CAGR), M08 (16.2% CAGR), M09 (12.5% CAGR) con Ensemble CAGR 15.8% neto y peor caída 1Y de 10.9%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
-      "evolved": true,
+      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
+      "evolved": false,
       "version": "1.1.0"
     }
   ]
