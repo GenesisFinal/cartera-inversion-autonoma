@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-01T06:04:39.095285-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-01T06:59:06.416265-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -19,11 +19,11 @@
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 21.4 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 21.3 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 21.4 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 21.3 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
       "key_risks": [
-        "Volatilidad implícita (VIX 21.4) y sensibilidad de valuaciones tech a tasas (4.92%).",
+        "Volatilidad implícita (VIX 21.3) y sensibilidad de valuaciones tech a tasas (4.92%).",
         "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.5%)."
       ],
       "opportunity_sectors": [
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 2 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
@@ -68,8 +68,8 @@
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "QUEUED_MARKET_CLOSED",
-      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 8 órdenes encoladas para la próxima apertura (2026-12-01T11:05)."
+      "status": "OK",
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
