@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-01T01:56:17.059885-03:00",
+  "run_at": "2026-12-01T04:46:35.917141-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -35,17 +35,15 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.57% (límite -25.0%). Volatilidad anualizada: 6.10% | Riesgo Argentina: 0.7%.",
-      "decision": "VETO_AJUSTADO",
-      "notes": [
-        "Freno de emergencia por Drawdown (-80.2% <= -21.0%): exposición riesgosa reducida al 20%."
-      ]
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.88% (límite -25.0%). Volatilidad anualizada: 12.46% | Riesgo Argentina: 3.3%.",
+      "decision": "APROBADO",
+      "notes": []
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 6 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Comité seleccionó 3 modelos activos y generó 2 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
@@ -71,7 +69,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "QUEUED_MARKET_CLOSED",
-      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 6 órdenes encoladas para la próxima apertura (2026-12-01T11:05)."
+      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 8 órdenes encoladas para la próxima apertura (2026-12-01T11:05)."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",

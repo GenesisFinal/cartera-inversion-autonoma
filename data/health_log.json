@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T01:56:17.056608-03:00",
+  "checked_at": "2026-12-01T04:46:35.914265-03:00",
   "passed_count": 10,
   "total_checks": 10,
   "all_passed": true,
@@ -8,7 +8,7 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$1.23 + Pos=$19,766.90 vs NAV=$19,768.13 (Δ=$0.0002)"
+      "detail": "Cash=$1.23 + Pos=$99,632.57 vs NAV=$99,633.80 (Δ=$0.0001)"
     },
     {
       "id": "CHK_02_BID_ASK",
@@ -26,7 +26,7 @@
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
       "passed": true,
-      "detail": "Peor escenario proyectado/histórico: -13.98% (tope -25.00%)."
+      "detail": "Peor escenario proyectado/histórico: -20.28% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "12 posiciones activas | NAV=$19,768.13 USD."
+      "detail": "12 posiciones activas | NAV=$99,633.80 USD."
     }
   ]
 }

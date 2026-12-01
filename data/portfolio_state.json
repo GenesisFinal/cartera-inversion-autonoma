@@ -3,12 +3,12 @@
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
   "cash_usd": 1.2326,
-  "positions_value_usd": 19766.9009,
-  "nav_usd": 19768.1335,
+  "positions_value_usd": 99632.5719,
+  "nav_usd": 99633.8045,
   "peak_nav_usd": 100000.0,
-  "current_drawdown_pct": -80.23,
-  "total_return_pct": -80.23,
-  "unrealized_pnl_usd": -80231.8661,
+  "current_drawdown_pct": -0.37,
+  "total_return_pct": -0.37,
+  "unrealized_pnl_usd": -366.1951,
   "realized_pnl_usd": 0.0,
   "cumulative_fees_usd": 382.4438,
   "monthly_volume_by_broker_usd": {
@@ -24,18 +24,18 @@
       "broker": "IOL",
       "quantity": 27.926585,
       "avg_cost_usd": 734.266729,
-      "last_price_usd": 13.0,
-      "bid_usd": 12.95,
-      "ask_usd": 13.05,
-      "market_value_usd": 363.0456,
-      "unrealized_pnl_usd": -20142.5166,
-      "unrealized_pnl_pct": -98.23,
+      "last_price_usd": 732.919983,
+      "bid_usd": 731.820603,
+      "ask_usd": 734.019363,
+      "market_value_usd": 20467.9522,
+      "unrealized_pnl_usd": -37.61,
+      "unrealized_pnl_pct": -0.18,
       "models": [
         "M01"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.84
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 20.54
     },
     "XLK": {
       "id": "XLK",
@@ -44,19 +44,19 @@
       "broker": "IOL",
       "quantity": 123.88536,
       "avg_cost_usd": 161.069472,
-      "last_price_usd": 3.76,
-      "bid_usd": 3.73,
-      "ask_usd": 3.79,
-      "market_value_usd": 465.809,
-      "unrealized_pnl_usd": -19488.3406,
-      "unrealized_pnl_pct": -97.67,
+      "last_price_usd": 161.850006,
+      "bid_usd": 161.607231,
+      "ask_usd": 162.092781,
+      "market_value_usd": 20050.8463,
+      "unrealized_pnl_usd": 96.6967,
+      "unrealized_pnl_pct": 0.48,
       "models": [
         "M01",
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 2.36
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 20.12
     },
     "GLD": {
       "id": "GLD",
@@ -65,19 +65,19 @@
       "broker": "IOL",
       "quantity": 40.041613,
       "avg_cost_usd": 336.319903,
-      "last_price_usd": 7.055,
-      "bid_usd": 7.03,
-      "ask_usd": 7.08,
-      "market_value_usd": 282.4936,
-      "unrealized_pnl_usd": -13184.2978,
-      "unrealized_pnl_pct": -97.9,
+      "last_price_usd": 332.149994,
+      "bid_usd": 331.651769,
+      "ask_usd": 332.648219,
+      "market_value_usd": 13299.8215,
+      "unrealized_pnl_usd": -166.9699,
+      "unrealized_pnl_pct": -1.24,
       "models": [
         "M01",
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.43
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 13.35
     },
     "XLE": {
       "id": "XLE",
@@ -86,18 +86,18 @@
       "broker": "IOL",
       "quantity": 105.241849,
       "avg_cost_usd": 62.024067,
-      "last_price_usd": 32.92,
-      "bid_usd": 32.7,
-      "ask_usd": 33.14,
-      "market_value_usd": 3464.5617,
-      "unrealized_pnl_usd": -3062.9658,
-      "unrealized_pnl_pct": -46.92,
+      "last_price_usd": 62.220001,
+      "bid_usd": 62.126671,
+      "ask_usd": 62.313331,
+      "market_value_usd": 6548.148,
+      "unrealized_pnl_usd": 20.6205,
+      "unrealized_pnl_pct": 0.32,
       "models": [
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 17.53
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 6.57
     },
     "XLF": {
       "id": "XLF",
@@ -106,18 +106,18 @@
       "broker": "IOL",
       "quantity": 113.545567,
       "avg_cost_usd": 57.488176,
-      "last_price_usd": 30.25,
-      "bid_usd": 30.15,
-      "ask_usd": 30.35,
-      "market_value_usd": 3434.7534,
-      "unrealized_pnl_usd": -3092.7741,
-      "unrealized_pnl_pct": -47.38,
+      "last_price_usd": 56.869999,
+      "bid_usd": 56.784694,
+      "ask_usd": 56.955304,
+      "market_value_usd": 6457.3363,
+      "unrealized_pnl_usd": -70.1913,
+      "unrealized_pnl_pct": -1.08,
       "models": [
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 17.38
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 6.48
     },
     "XLV": {
       "id": "XLV",
@@ -126,18 +126,18 @@
       "broker": "IOL",
       "quantity": 35.234879,
       "avg_cost_usd": 184.811121,
-      "last_price_usd": 6.74,
-      "bid_usd": 6.69,
-      "ask_usd": 6.79,
-      "market_value_usd": 237.4831,
-      "unrealized_pnl_usd": -6274.3144,
-      "unrealized_pnl_pct": -96.35,
+      "last_price_usd": 183.300003,
+      "bid_usd": 183.025053,
+      "ask_usd": 183.574953,
+      "market_value_usd": 6458.5534,
+      "unrealized_pnl_usd": -53.2441,
+      "unrealized_pnl_pct": -0.82,
       "models": [
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.2
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 6.48
     },
     "BALANZ_AHORRO_USD": {
       "id": "BALANZ_AHORRO_USD",
@@ -157,8 +157,8 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 28.96
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 5.75
     },
     "YMCHO": {
       "id": "YMCHO",
@@ -177,8 +177,8 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 25.33
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 5.03
     },
     "AAPL": {
       "id": "AAPL",
@@ -187,18 +187,18 @@
       "broker": "IOL",
       "quantity": 11.211999,
       "avg_cost_usd": 360.088732,
-      "last_price_usd": 18.825,
-      "bid_usd": 18.66,
-      "ask_usd": 18.99,
-      "market_value_usd": 211.0659,
-      "unrealized_pnl_usd": -3826.2486,
-      "unrealized_pnl_pct": -94.77,
+      "last_price_usd": 354.0,
+      "bid_usd": 353.115,
+      "ask_usd": 354.885,
+      "market_value_usd": 3969.0476,
+      "unrealized_pnl_usd": -68.2669,
+      "unrealized_pnl_pct": -1.69,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.07
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 3.98
     },
     "JPM": {
       "id": "JPM",
@@ -207,18 +207,18 @@
       "broker": "IOL",
       "quantity": 12.447208,
       "avg_cost_usd": 324.355025,
-      "last_price_usd": 22.915,
-      "bid_usd": 22.88,
-      "ask_usd": 22.95,
-      "market_value_usd": 285.2278,
-      "unrealized_pnl_usd": -3752.0867,
-      "unrealized_pnl_pct": -92.94,
+      "last_price_usd": 322.309998,
+      "bid_usd": 321.504223,
+      "ask_usd": 323.115773,
+      "market_value_usd": 4011.8596,
+      "unrealized_pnl_usd": -25.4549,
+      "unrealized_pnl_pct": -0.63,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.44
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 4.03
     },
     "LLY": {
       "id": "LLY",
@@ -227,18 +227,18 @@
       "broker": "IOL",
       "quantity": 2.887107,
       "avg_cost_usd": 1398.394425,
-      "last_price_usd": 26.57,
-      "bid_usd": 26.21,
-      "ask_usd": 26.93,
-      "market_value_usd": 76.7104,
-      "unrealized_pnl_usd": -3960.6039,
-      "unrealized_pnl_pct": -98.1,
+      "last_price_usd": 1394.319946,
+      "bid_usd": 1390.834146,
+      "ask_usd": 1397.805746,
+      "market_value_usd": 4025.5509,
+      "unrealized_pnl_usd": -11.7635,
+      "unrealized_pnl_pct": -0.29,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 0.39
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 4.04
     },
     "V": {
       "id": "V",
@@ -247,18 +247,18 @@
       "broker": "IOL",
       "quantity": 8.420897,
       "avg_cost_usd": 431.415501,
-      "last_price_usd": 25.265,
-      "bid_usd": 25.13,
-      "ask_usd": 25.4,
-      "market_value_usd": 212.754,
-      "unrealized_pnl_usd": -3420.1515,
-      "unrealized_pnl_pct": -94.14,
+      "last_price_usd": 428.75,
+      "bid_usd": 427.678125,
+      "ask_usd": 429.821875,
+      "market_value_usd": 3610.4596,
+      "unrealized_pnl_usd": -22.4459,
+      "unrealized_pnl_pct": -0.62,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T01:56:16.987863-03:00",
-      "weight_pct": 1.08
+      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "weight_pct": 3.62
     }
   },
   "pending_orders": [
@@ -341,8 +341,34 @@
       "rationale_note": "Aumento táctico de 0.0% a 13.4% (+13.4 pp) en iShares 1-3 Year Treasury Bond ETF (USD Cash Proxy) impulsado por señal positiva de ENSEMBLE en régimen CONSTRUCTIVE. El alfa esperado supera ampliamente el umbral de 2.5x costos de transacción en plataforma argentina.",
       "queued_at": "2026-12-01T01:56:16.987857-03:00",
       "scheduled_for_open": "2026-12-01T11:05:00-03:00"
+    },
+    {
+      "instrument_id": "XLK",
+      "side": "SELL",
+      "notional_usd": 17400.59,
+      "current_weight_pct": 20.12,
+      "target_weight_pct": 2.66,
+      "model_attribution": [
+        "M09"
+      ],
+      "rationale_note": "Reducción de 20.1% a 2.7% en Technology Select Sector SPDR (CEDEAR) para capturar rebalanceo óptimo bajo régimen CONSTRUCTIVE, reducir riesgo/rotación según modelos M09 y preservar el presupuesto de pérdida anual máxima (-25%).",
+      "queued_at": "2026-12-01T04:46:35.854671-03:00",
+      "scheduled_for_open": "2026-12-01T11:05:00-03:00"
+    },
+    {
+      "instrument_id": "EEM",
+      "side": "BUY",
+      "notional_usd": 12773.05,
+      "current_weight_pct": 0.0,
+      "target_weight_pct": 12.82,
+      "model_attribution": [
+        "M01"
+      ],
+      "rationale_note": "Aumento táctico de 0.0% a 12.8% (+12.8 pp) en iShares MSCI Emerging Markets ETF (CEDEAR) impulsado por señal positiva de M01 en régimen CONSTRUCTIVE. El alfa esperado supera ampliamente el umbral de 2.5x costos de transacción en plataforma argentina.",
+      "queued_at": "2026-12-01T04:46:35.854676-03:00",
+      "scheduled_for_open": "2026-12-01T11:05:00-03:00"
     }
   ],
   "created_at": "2026-11-27T16:45:00-03:00",
-  "last_valuation_at": "2026-12-01T01:56:16.987863-03:00"
+  "last_valuation_at": "2026-12-01T04:46:35.854682-03:00"
 }
