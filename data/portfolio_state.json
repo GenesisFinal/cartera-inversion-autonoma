@@ -34,7 +34,7 @@
         "M01"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 20.54
     },
     "XLK": {
@@ -55,7 +55,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 20.12
     },
     "GLD": {
@@ -76,7 +76,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 13.35
     },
     "XLE": {
@@ -96,7 +96,7 @@
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 6.57
     },
     "XLF": {
@@ -116,7 +116,7 @@
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 6.48
     },
     "XLV": {
@@ -136,7 +136,7 @@
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 6.48
     },
     "BALANZ_AHORRO_USD": {
@@ -157,7 +157,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 5.75
     },
     "YMCHO": {
@@ -177,7 +177,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 5.03
     },
     "AAPL": {
@@ -197,7 +197,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 3.98
     },
     "JPM": {
@@ -217,7 +217,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 4.03
     },
     "LLY": {
@@ -237,7 +237,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 4.04
     },
     "V": {
@@ -257,7 +257,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-01T04:46:35.854682-03:00",
+      "last_updated": "2026-12-01T06:04:39.041847-03:00",
       "weight_pct": 3.62
     }
   },
@@ -345,30 +345,30 @@
     {
       "instrument_id": "XLK",
       "side": "SELL",
-      "notional_usd": 17400.59,
+      "notional_usd": 17390.62,
       "current_weight_pct": 20.12,
-      "target_weight_pct": 2.66,
+      "target_weight_pct": 2.67,
       "model_attribution": [
         "M09"
       ],
       "rationale_note": "Reducción de 20.1% a 2.7% en Technology Select Sector SPDR (CEDEAR) para capturar rebalanceo óptimo bajo régimen CONSTRUCTIVE, reducir riesgo/rotación según modelos M09 y preservar el presupuesto de pérdida anual máxima (-25%).",
-      "queued_at": "2026-12-01T04:46:35.854671-03:00",
+      "queued_at": "2026-12-01T06:04:39.041841-03:00",
       "scheduled_for_open": "2026-12-01T11:05:00-03:00"
     },
     {
       "instrument_id": "EEM",
       "side": "BUY",
-      "notional_usd": 12773.05,
+      "notional_usd": 12723.24,
       "current_weight_pct": 0.0,
-      "target_weight_pct": 12.82,
+      "target_weight_pct": 12.77,
       "model_attribution": [
         "M01"
       ],
       "rationale_note": "Aumento táctico de 0.0% a 12.8% (+12.8 pp) en iShares MSCI Emerging Markets ETF (CEDEAR) impulsado por señal positiva de M01 en régimen CONSTRUCTIVE. El alfa esperado supera ampliamente el umbral de 2.5x costos de transacción en plataforma argentina.",
-      "queued_at": "2026-12-01T04:46:35.854676-03:00",
+      "queued_at": "2026-12-01T06:04:39.041844-03:00",
       "scheduled_for_open": "2026-12-01T11:05:00-03:00"
     }
   ],
   "created_at": "2026-11-27T16:45:00-03:00",
-  "last_valuation_at": "2026-12-01T04:46:35.854682-03:00"
+  "last_valuation_at": "2026-12-01T06:04:39.041847-03:00"
 }

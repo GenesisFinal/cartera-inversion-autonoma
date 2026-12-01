@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-01T04:46:35.917141-03:00",
+  "run_at": "2026-12-01T06:04:39.095285-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -7,23 +7,23 @@
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-11-30."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-01."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 15.93% | Peor 1Y: 9.71%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 15.96% | Peor 1Y: 9.71%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 22.0 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 21.4 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 22.0 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 21.4 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
       "key_risks": [
-        "Volatilidad implícita (VIX 22.0) y sensibilidad de valuaciones tech a tasas (4.92%).",
+        "Volatilidad implícita (VIX 21.4) y sensibilidad de valuaciones tech a tasas (4.92%).",
         "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.5%)."
       ],
       "opportunity_sectors": [
@@ -35,7 +35,7 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.88% (límite -25.0%). Volatilidad anualizada: 12.46% | Riesgo Argentina: 3.3%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.88% (límite -25.0%). Volatilidad anualizada: 12.45% | Riesgo Argentina: 3.3%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -48,14 +48,14 @@
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 41.2,
+          "allocation_pct": 41.3,
           "health_score": 70.6
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 36.6,
-          "health_score": 63.1
+          "allocation_pct": 36.5,
+          "health_score": 62.9
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
