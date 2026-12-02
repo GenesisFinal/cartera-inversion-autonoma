@@ -649,5 +649,492 @@
       "M09"
     ],
     "rationale_note": "Asignación inicial (4.0% del portfolio) en Visa Inc (CEDEAR) recomendada por el consenso de modelos M09 bajo régimen macro DEFENSIVE (VIX 23.8, Riesgo País 960 pb). Aprobada por el CRO cumpliendo el límite máximo de pérdida anual (-25%) con spread estimado de 50.0 bps."
+  },
+  {
+    "tx_id": "TX-20261202-8871D4",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "GLD",
+    "instrument_name": "SPDR Gold Shares ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 40.041613,
+    "mid_price_usd": 7.065,
+    "bid_price_usd": 7.06,
+    "ask_price_usd": 7.07,
+    "execution_price_usd": 7.06,
+    "gross_usd": 282.6938,
+    "commission_usd": 0.2827,
+    "byma_fee_usd": 0.1413,
+    "iva_usd": 0.089,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.2002,
+    "total_cost_usd": 0.5131,
+    "net_cash_impact_usd": 282.1807,
+    "net_usd": 282.1807,
+    "realized_pnl_usd": -13184.6107,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 49.6757,
+        "byma_fee_usd": 4.9676,
+        "iva_usd": 11.4751,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 66.1184,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 9.9351,
+        "byma_fee_usd": 4.9676,
+        "iva_usd": 3.1296,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 18.0323,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 49.6757,
+        "byma_fee_usd": 4.9676,
+        "iva_usd": 11.4751,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 66.1184,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Reducción de exposición a oro para capitalizar ganancias en un entorno de tasas globales elevadas. Permite liberar liquidez para oportunidades de mayor convicción en renta variable."
+  },
+  {
+    "tx_id": "TX-20261202-E68678",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "XLK",
+    "instrument_name": "Technology Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 123.88536,
+    "mid_price_usd": 3.7725,
+    "bid_price_usd": 3.755,
+    "ask_price_usd": 3.79,
+    "execution_price_usd": 3.755,
+    "gross_usd": 465.1895,
+    "commission_usd": 0.4652,
+    "byma_fee_usd": 0.2326,
+    "iva_usd": 0.1465,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 2.168,
+    "total_cost_usd": 0.8443,
+    "net_cash_impact_usd": 464.3452,
+    "net_usd": 464.3452,
+    "realized_pnl_usd": -19489.8043,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 45.0305,
+        "byma_fee_usd": 4.503,
+        "iva_usd": 10.402,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 59.9356,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 9.0061,
+        "byma_fee_usd": 4.503,
+        "iva_usd": 2.8369,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 16.3461,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 45.0305,
+        "byma_fee_usd": 4.503,
+        "iva_usd": 10.402,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 59.9356,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01",
+      "M09"
+    ],
+    "rationale_note": "Toma de utilidades en tecnología estadounidense debido a la presión sostenida sobre las valoraciones por los altos rendimientos de los Treasuries. Se reduce el riesgo sectorial concentrado."
+  },
+  {
+    "tx_id": "TX-20261202-7D34E3",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "YMCHO",
+    "instrument_name": "ON YPF S.A. Hard Dollar 9% 2026/2029",
+    "asset_class": "CORP_BOND_ON",
+    "broker": "IOL",
+    "quantity": 21.126216,
+    "mid_price_usd": 231.8,
+    "bid_price_usd": 230.7569,
+    "ask_price_usd": 232.8431,
+    "execution_price_usd": 230.7569,
+    "gross_usd": 4875.02,
+    "commission_usd": 9.75,
+    "byma_fee_usd": 0.4875,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 22.0368,
+    "total_cost_usd": 10.2375,
+    "net_cash_impact_usd": 4864.7825,
+    "net_usd": 4864.7825,
+    "realized_pnl_usd": -64.6411,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 24.3751,
+        "byma_fee_usd": 0.4875,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 24.8626,
+        "effective_bps": 51.0
+      },
+      "IOL": {
+        "commission_usd": 9.75,
+        "byma_fee_usd": 0.4875,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 10.2375,
+        "effective_bps": 21.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 24.3751,
+        "byma_fee_usd": 0.4875,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 24.8626,
+        "effective_bps": 51.0
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Reducción de 25.3% a 0.7% en ON YPF S.A. Hard Dollar 9% 2026/2029 para capturar rebalanceo óptimo bajo régimen CONSTRUCTIVE, reducir riesgo/rotación según modelos M09 y preservar el presupuesto de pérdida anual máxima (-25%)."
+  },
+  {
+    "tx_id": "TX-20261202-CAAE6C",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "YMCHO",
+    "instrument_name": "ON YPF S.A. Hard Dollar 9% 2026/2029",
+    "asset_class": "CORP_BOND_ON",
+    "broker": "IOL",
+    "quantity": 0.476314,
+    "mid_price_usd": 231.8,
+    "bid_price_usd": 230.7569,
+    "ask_price_usd": 232.8431,
+    "execution_price_usd": 230.7569,
+    "gross_usd": 109.9127,
+    "commission_usd": 0.2198,
+    "byma_fee_usd": 0.011,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.4968,
+    "total_cost_usd": 0.2308,
+    "net_cash_impact_usd": 109.6819,
+    "net_usd": 109.6819,
+    "realized_pnl_usd": -1.4574,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 24.2844,
+        "byma_fee_usd": 0.4857,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 24.7701,
+        "effective_bps": 51.0
+      },
+      "IOL": {
+        "commission_usd": 9.7138,
+        "byma_fee_usd": 0.4857,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 10.1994,
+        "effective_bps": 21.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 24.2844,
+        "byma_fee_usd": 0.4857,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 24.7701,
+        "effective_bps": 51.0
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Se reduce exposición a renta fija corporativa para optimizar la liquidez de la cartera en dólares, alineándose con el régimen cuantitativo constructivo."
+  },
+  {
+    "tx_id": "TX-20261202-0E0059",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "XLE",
+    "instrument_name": "Energy Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 93.560961,
+    "mid_price_usd": 33.715,
+    "bid_price_usd": 33.71,
+    "ask_price_usd": 33.72,
+    "execution_price_usd": 33.71,
+    "gross_usd": 3153.94,
+    "commission_usd": 3.1539,
+    "byma_fee_usd": 1.577,
+    "iva_usd": 0.9935,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.4678,
+    "total_cost_usd": 5.7244,
+    "net_cash_impact_usd": 3148.2156,
+    "net_usd": 3148.2156,
+    "realized_pnl_usd": -2654.8157,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 15.7697,
+        "byma_fee_usd": 1.577,
+        "iva_usd": 3.6428,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 20.9895,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 3.1539,
+        "byma_fee_usd": 1.577,
+        "iva_usd": 0.9935,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.7244,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 15.7697,
+        "byma_fee_usd": 1.577,
+        "iva_usd": 3.6428,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 20.9895,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Se toma utilidad en el sector energético global (XLE) para reasignar capital hacia instrumentos de menor volatilidad y mayor estabilidad."
+  },
+  {
+    "tx_id": "TX-20261202-7AB3EA",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "XLF",
+    "instrument_name": "Financial Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 101.337592,
+    "mid_price_usd": 30.015,
+    "bid_price_usd": 29.74,
+    "ask_price_usd": 30.29,
+    "execution_price_usd": 29.74,
+    "gross_usd": 3013.78,
+    "commission_usd": 3.0138,
+    "byma_fee_usd": 1.5069,
+    "iva_usd": 0.9493,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 27.8678,
+    "total_cost_usd": 5.47,
+    "net_cash_impact_usd": 3008.31,
+    "net_usd": 3008.31,
+    "realized_pnl_usd": -2817.4034,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 15.0689,
+        "byma_fee_usd": 1.5069,
+        "iva_usd": 3.4809,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 20.0567,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 3.0138,
+        "byma_fee_usd": 1.5069,
+        "iva_usd": 0.9493,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.47,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 15.0689,
+        "byma_fee_usd": 1.5069,
+        "iva_usd": 3.4809,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 20.0567,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Se desinvierte parcialmente en el sector financiero estadounidense (XLF) con el fin de reducir la sensibilidad a las tasas de los bonos del Tesoro."
+  },
+  {
+    "tx_id": "TX-20261202-BFA506",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "XLE",
+    "instrument_name": "Energy Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 11.680888,
+    "mid_price_usd": 33.715,
+    "bid_price_usd": 33.71,
+    "ask_price_usd": 33.72,
+    "execution_price_usd": 33.71,
+    "gross_usd": 393.7627,
+    "commission_usd": 0.3938,
+    "byma_fee_usd": 0.1969,
+    "iva_usd": 0.124,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.0584,
+    "total_cost_usd": 0.7147,
+    "net_cash_impact_usd": 393.048,
+    "net_usd": 393.048,
+    "realized_pnl_usd": -331.4481,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 14.8221,
+        "byma_fee_usd": 1.4822,
+        "iva_usd": 3.4239,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.7283,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 2.9644,
+        "byma_fee_usd": 1.4822,
+        "iva_usd": 0.9338,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.3804,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 14.8221,
+        "byma_fee_usd": 1.4822,
+        "iva_usd": 3.4239,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.7283,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Reducción de 17.5% a 2.5% en Energy Select Sector SPDR (CEDEAR) para capturar rebalanceo óptimo bajo régimen CONSTRUCTIVE, reducir riesgo/rotación según modelos M08 y preservar el presupuesto de pérdida anual máxima (-25%)."
+  },
+  {
+    "tx_id": "TX-20261202-72C4BC",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "SELL",
+    "instrument_id": "XLF",
+    "instrument_name": "Financial Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 12.207975,
+    "mid_price_usd": 30.015,
+    "bid_price_usd": 29.74,
+    "ask_price_usd": 30.29,
+    "execution_price_usd": 29.74,
+    "gross_usd": 363.0652,
+    "commission_usd": 0.3631,
+    "byma_fee_usd": 0.1815,
+    "iva_usd": 0.1144,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 3.3572,
+    "total_cost_usd": 0.659,
+    "net_cash_impact_usd": 362.4062,
+    "net_usd": 362.4062,
+    "realized_pnl_usd": -339.408,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 14.6731,
+        "byma_fee_usd": 1.4673,
+        "iva_usd": 3.3895,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.5299,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 2.9346,
+        "byma_fee_usd": 1.4673,
+        "iva_usd": 0.9244,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.3263,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 14.6731,
+        "byma_fee_usd": 1.4673,
+        "iva_usd": 3.3895,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.5299,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M08"
+    ],
+    "rationale_note": "Reducción de 17.4% a 2.5% en Financial Select Sector SPDR (CEDEAR) para capturar rebalanceo óptimo bajo régimen CONSTRUCTIVE, reducir riesgo/rotación según modelos M08 y preservar el presupuesto de pérdida anual máxima (-25%)."
+  },
+  {
+    "tx_id": "TX-20261202-82E8C7",
+    "timestamp": "2026-12-02T11:28:53.893409-03:00",
+    "side": "BUY",
+    "instrument_id": "EEM",
+    "instrument_name": "iShares MSCI Emerging Markets ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 998.166999,
+    "mid_price_usd": 12.6,
+    "bid_price_usd": 12.57,
+    "ask_price_usd": 12.63,
+    "execution_price_usd": 12.63,
+    "gross_usd": 12606.8492,
+    "commission_usd": 12.6068,
+    "byma_fee_usd": 6.3034,
+    "iva_usd": 3.9712,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 29.945,
+    "total_cost_usd": 22.8814,
+    "net_cash_impact_usd": -12629.7306,
+    "net_usd": 12629.7306,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 73.9764,
+        "byma_fee_usd": 7.3976,
+        "iva_usd": 17.0886,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 98.4627,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 14.7953,
+        "byma_fee_usd": 7.3976,
+        "iva_usd": 4.6605,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 26.8535,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 73.9764,
+        "byma_fee_usd": 7.3976,
+        "iva_usd": 17.0886,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 98.4627,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Incremento de la asignación en mercados emergentes para aprovechar selectivamente el apetito por riesgo internacional. Alineado con una visión constructiva y flujos de diversificación."
   }
 ]

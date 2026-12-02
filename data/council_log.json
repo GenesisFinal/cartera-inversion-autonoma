@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-02T09:38:44.776114-03:00",
+  "run_at": "2026-12-02T11:28:53.936805-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,29 +21,31 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 19.3 | Riesgo País 985 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen constructivo y la baja brecha cambiaria coexisten con un contexto global desafiante marcado por tasas de los Treasuries en máximos y un riesgo país elevado en 985 puntos. A nivel local, hitos regulatorios como la licencia bancaria para Mercado Pago y el dinamismo corporativo impulsan selectivamente el apetito por riesgo en USD a pesar de la debilidad industrial.",
+      "narrative_es": "El régimen cuantitativo constructivo y la mejora en las encuestas políticas respaldan la estabilidad de los activos locales, a pesar de las señales mixtas en la economía real y la presión alcista en los rendimientos de los bonos del Tesoro de EE.UU. La brecha cambiaria contenida y hitos regulatorios como la licencia bancaria para Mercado Pago consolidan un entorno favorable para la reestructuración de carteras en dólares.",
       "key_risks": [
-        "Tasa de los Treasuries a 10 años en niveles restrictivos (5.05%) afectando flujos hacia mercados emergentes.",
-        "Persistencia de la contracción en la actividad industrial local y deterioro del poder adquisitivo."
+        "Tasa de los US10Y en niveles elevados de 5.07% que comprimen valoraciones globales y limitan el apetito por riesgo emergente.",
+        "Persistencia de la contracción en la actividad industrial local que podría demorar la recuperación macroeconómica."
       ],
       "opportunity_sectors": [
-        "Tecnología y Fintech",
-        "Energía y Oil & Gas"
+        "Fintech y Banca Digital",
+        "Energía y Oil & Gas provincial"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -22.56% (límite -25.0%). Volatilidad anualizada: 13.96% | Riesgo Argentina: 3.8%.",
-      "decision": "APROBADO",
-      "notes": []
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.95% (límite -25.0%). Volatilidad anualizada: 5.07% | Riesgo Argentina: 0.8%.",
+      "decision": "VETO_AJUSTADO",
+      "notes": [
+        "Freno de emergencia por Drawdown (-80.2% <= -21.0%): exposición riesgosa reducida al 20%."
+      ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 3 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Comité seleccionó 3 modelos activos y generó 6 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
@@ -68,8 +70,8 @@
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "QUEUED_MARKET_CLOSED",
-      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 8 órdenes encoladas para la próxima apertura (2026-12-02T11:05)."
+      "status": "OK",
+      "summary": "Ejecutadas 9 órdenes en horario válido BYMA (2026-12-02T11:28 ART) vía IOL a precios reales Ask/Bid. Costos totales: $47.28 USD."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
