@@ -1136,5 +1136,222 @@
       "M01"
     ],
     "rationale_note": "Incremento de la asignación en mercados emergentes para aprovechar selectivamente el apetito por riesgo internacional. Alineado con una visión constructiva y flujos de diversificación."
+  },
+  {
+    "tx_id": "TX-20261202-5D3E97",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "side": "SELL",
+    "instrument_id": "EEM",
+    "instrument_name": "iShares MSCI Emerging Markets ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 955.236696,
+    "mid_price_usd": 12.615,
+    "bid_price_usd": 12.59,
+    "ask_price_usd": 12.64,
+    "execution_price_usd": 12.59,
+    "gross_usd": 12026.43,
+    "commission_usd": 12.0264,
+    "byma_fee_usd": 6.0132,
+    "iva_usd": 3.7883,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 23.8809,
+    "total_cost_usd": 21.828,
+    "net_cash_impact_usd": 12004.602,
+    "net_usd": 12004.602,
+    "realized_pnl_usd": -81.9344,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 60.1322,
+        "byma_fee_usd": 6.0132,
+        "iva_usd": 13.8905,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 80.0359,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 12.0264,
+        "byma_fee_usd": 6.0132,
+        "iva_usd": 3.7883,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 21.828,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 60.1322,
+        "byma_fee_usd": 6.0132,
+        "iva_usd": 13.8905,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 80.0359,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Se reduce la exposición a mercados emergentes para mitigar riesgos ante la persistencia de tasas elevadas en Estados Unidos."
+  },
+  {
+    "tx_id": "TX-20261202-E7D122",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "side": "BUY",
+    "instrument_id": "BALANZ_AHORRO_USD",
+    "instrument_name": "FCI Balanz Ahorro en Dólares - Clase A",
+    "asset_class": "FCI",
+    "broker": "BALANZ",
+    "quantity": 3.375778,
+    "mid_price_usd": 1401.265,
+    "bid_price_usd": 1401.265,
+    "ask_price_usd": 1401.265,
+    "execution_price_usd": 1401.265,
+    "gross_usd": 4730.36,
+    "commission_usd": 0.0,
+    "byma_fee_usd": 0.0,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "net_cash_impact_usd": -4730.36,
+    "net_usd": 4730.36,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "IOL": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      }
+    },
+    "model_attribution": [
+      "M08",
+      "M09"
+    ],
+    "rationale_note": "Se incrementa la posición en instrumentos de liquidez en dólares para asegurar estabilidad y optimizar el rendimiento de corto plazo en la cartera."
+  },
+  {
+    "tx_id": "TX-20261202-223DC9",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "side": "BUY",
+    "instrument_id": "SHY",
+    "instrument_name": "iShares 1-3 Year Treasury Bond ETF (USD Cash Proxy)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 35.278566,
+    "mid_price_usd": 81.135002,
+    "bid_price_usd": 81.0133,
+    "ask_price_usd": 81.256705,
+    "execution_price_usd": 81.256705,
+    "gross_usd": 2866.62,
+    "commission_usd": 2.8666,
+    "byma_fee_usd": 1.4333,
+    "iva_usd": 0.903,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 4.2935,
+    "total_cost_usd": 5.2029,
+    "net_cash_impact_usd": -2871.8229,
+    "net_usd": 2871.8229,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 14.3331,
+        "byma_fee_usd": 1.4333,
+        "iva_usd": 3.3109,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.0774,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 2.8666,
+        "byma_fee_usd": 1.4333,
+        "iva_usd": 0.903,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.2029,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 14.3331,
+        "byma_fee_usd": 1.4333,
+        "iva_usd": 3.3109,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 19.0774,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "ENSEMBLE"
+    ],
+    "rationale_note": "Se incorpora duration corta en treasuries norteamericanas como cobertura defensiva frente a la volatilidad de tasas globales."
+  },
+  {
+    "tx_id": "TX-20261202-A9F95A",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "side": "BUY",
+    "instrument_id": "GLD",
+    "instrument_name": "SPDR Gold Shares ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 397.106232,
+    "mid_price_usd": 7.05,
+    "bid_price_usd": 7.04,
+    "ask_price_usd": 7.06,
+    "execution_price_usd": 7.06,
+    "gross_usd": 2803.57,
+    "commission_usd": 2.8036,
+    "byma_fee_usd": 1.4018,
+    "iva_usd": 0.8831,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 3.9711,
+    "total_cost_usd": 5.0885,
+    "net_cash_impact_usd": -2808.6585,
+    "net_usd": 2808.6585,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 14.0179,
+        "byma_fee_usd": 1.4018,
+        "iva_usd": 3.2381,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 18.6578,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 2.8036,
+        "byma_fee_usd": 1.4018,
+        "iva_usd": 0.8831,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 5.0885,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 14.0179,
+        "byma_fee_usd": 1.4018,
+        "iva_usd": 3.2381,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 18.6578,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M09"
+    ],
+    "rationale_note": "Se incrementa la asignación a oro para proteger el portafolio ante posibles episodios de tensión inflacionaria y geopolítica."
   }
 ]

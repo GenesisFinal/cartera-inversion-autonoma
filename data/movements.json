@@ -867,5 +867,148 @@
     "amount_usd": -3.9712,
     "balance_after_usd": 4.4721,
     "detail": "IVA 21% sobre aranceles (EEM)"
+  },
+  {
+    "mov_id": "MOV-7EA9170A",
+    "tx_id": "TX-20261202-5D3E97",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "VENTA_ACTIVO",
+    "instrument_id": "EEM",
+    "broker": "IOL",
+    "amount_usd": 12026.43,
+    "balance_after_usd": 12030.9021,
+    "detail": "Venta 955.2367 u. de EEM @ $12.5900 (Bid)"
+  },
+  {
+    "mov_id": "MOV-E5117249",
+    "tx_id": "TX-20261202-5D3E97",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMISION_BROKER",
+    "instrument_id": "EEM",
+    "broker": "IOL",
+    "amount_usd": -12.0264,
+    "balance_after_usd": 12018.8757,
+    "detail": "Comisión IOL (EEM)"
+  },
+  {
+    "mov_id": "MOV-9B3C8D76",
+    "tx_id": "TX-20261202-5D3E97",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "DERECHO_MERCADO_BYMA",
+    "instrument_id": "EEM",
+    "broker": "IOL",
+    "amount_usd": -6.0132,
+    "balance_after_usd": 12012.8625,
+    "detail": "Derecho de Mercado BYMA (EEM)"
+  },
+  {
+    "mov_id": "MOV-A8B86999",
+    "tx_id": "TX-20261202-5D3E97",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "IVA_21",
+    "instrument_id": "EEM",
+    "broker": "IOL",
+    "amount_usd": -3.7883,
+    "balance_after_usd": 12009.0742,
+    "detail": "IVA 21% sobre aranceles (EEM)"
+  },
+  {
+    "mov_id": "MOV-A095DC47",
+    "tx_id": "TX-20261202-E7D122",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "BALANZ_AHORRO_USD",
+    "broker": "BALANZ",
+    "amount_usd": -4730.36,
+    "balance_after_usd": 7278.7141,
+    "detail": "Compra 3.3758 u. de BALANZ_AHORRO_USD @ $1401.2650 (Ask)"
+  },
+  {
+    "mov_id": "MOV-311FE920",
+    "tx_id": "TX-20261202-223DC9",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "SHY",
+    "broker": "IOL",
+    "amount_usd": -2866.62,
+    "balance_after_usd": 4412.0941,
+    "detail": "Compra 35.2786 u. de SHY @ $81.2567 (Ask)"
+  },
+  {
+    "mov_id": "MOV-5DD5B860",
+    "tx_id": "TX-20261202-223DC9",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMISION_BROKER",
+    "instrument_id": "SHY",
+    "broker": "IOL",
+    "amount_usd": -2.8666,
+    "balance_after_usd": 4409.2275,
+    "detail": "Comisión IOL (SHY)"
+  },
+  {
+    "mov_id": "MOV-F040263F",
+    "tx_id": "TX-20261202-223DC9",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "DERECHO_MERCADO_BYMA",
+    "instrument_id": "SHY",
+    "broker": "IOL",
+    "amount_usd": -1.4333,
+    "balance_after_usd": 4407.7942,
+    "detail": "Derecho de Mercado BYMA (SHY)"
+  },
+  {
+    "mov_id": "MOV-4056D415",
+    "tx_id": "TX-20261202-223DC9",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "IVA_21",
+    "instrument_id": "SHY",
+    "broker": "IOL",
+    "amount_usd": -0.903,
+    "balance_after_usd": 4406.8912,
+    "detail": "IVA 21% sobre aranceles (SHY)"
+  },
+  {
+    "mov_id": "MOV-613A538A",
+    "tx_id": "TX-20261202-A9F95A",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "GLD",
+    "broker": "IOL",
+    "amount_usd": -2803.57,
+    "balance_after_usd": 1603.3212,
+    "detail": "Compra 397.1062 u. de GLD @ $7.0600 (Ask)"
+  },
+  {
+    "mov_id": "MOV-91B95F15",
+    "tx_id": "TX-20261202-A9F95A",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "COMISION_BROKER",
+    "instrument_id": "GLD",
+    "broker": "IOL",
+    "amount_usd": -2.8036,
+    "balance_after_usd": 1600.5176,
+    "detail": "Comisión IOL (GLD)"
+  },
+  {
+    "mov_id": "MOV-775B30E7",
+    "tx_id": "TX-20261202-A9F95A",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "DERECHO_MERCADO_BYMA",
+    "instrument_id": "GLD",
+    "broker": "IOL",
+    "amount_usd": -1.4018,
+    "balance_after_usd": 1599.1158,
+    "detail": "Derecho de Mercado BYMA (GLD)"
+  },
+  {
+    "mov_id": "MOV-D7E7B766",
+    "tx_id": "TX-20261202-A9F95A",
+    "timestamp": "2026-12-02T12:46:43.096066-03:00",
+    "type": "IVA_21",
+    "instrument_id": "GLD",
+    "broker": "IOL",
+    "amount_usd": -0.8831,
+    "balance_after_usd": 1598.2327,
+    "detail": "IVA 21% sobre aranceles (GLD)"
   }
 ]

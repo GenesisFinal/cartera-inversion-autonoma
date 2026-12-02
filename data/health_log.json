@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T11:28:53.934050-03:00",
+  "checked_at": "2026-12-02T12:46:43.151611-03:00",
   "passed_count": 10,
   "total_checks": 10,
   "all_passed": true,
@@ -8,37 +8,37 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$4.47 + Pos=$19,675.08 vs NAV=$19,679.55 (Δ=$0.0000)"
+      "detail": "Cash=$1,598.23 + Pos=$18,039.36 vs NAV=$19,637.59 (Δ=$0.0000)"
     },
     {
       "id": "CHK_02_BID_ASK",
       "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
       "passed": true,
-      "detail": "21 transacciones verificadas, 0 anomalías de punta."
+      "detail": "25 transacciones verificadas, 0 anomalías de punta."
     },
     {
       "id": "CHK_03_MARKET_HOURS",
       "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
       "passed": true,
-      "detail": "100% de las 21 operaciones ejecutadas dentro de rueda BYMA."
+      "detail": "100% de las 25 operaciones ejecutadas dentro de rueda BYMA."
     },
     {
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
       "passed": true,
-      "detail": "Peor escenario proyectado/histórico: -20.09% (tope -25.00%)."
+      "detail": "Peor escenario proyectado/histórico: -2.99% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
       "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
       "passed": true,
-      "detail": "21/21 transacciones con nota explicativa completa."
+      "detail": "25/25 transacciones con nota explicativa completa."
     },
     {
       "id": "CHK_06_MOVEMENTS_LEDGER",
       "name": "Conciliación Libro Mayor de Movimientos vs Comisiones",
       "passed": true,
-      "detail": "Movimientos de costos=$429.72 vs Transacciones=$429.72 (Δ=$0.00)."
+      "detail": "Movimientos de costos=$461.84 vs Transacciones=$461.84 (Δ=$0.00)."
     },
     {
       "id": "CHK_07_DATA_SOURCES",
@@ -50,7 +50,7 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +7.58 pp | vs Dow +15.46 pp | vs Nasdaq +0.64 pp."
+      "detail": "Alpha neto: vs S&P500 +9.06 pp | vs Dow +16.05 pp | vs Nasdaq +3.08 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "8 posiciones activas | NAV=$19,679.55 USD."
+      "detail": "10 posiciones activas | NAV=$19,637.59 USD."
     }
   ]
 }
