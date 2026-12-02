@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-02T12:46:43.155022-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-02T13:51:56.831197-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,22 +13,22 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 15.46% | Peor 1Y: 4.50%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M01, M04. Ensemble CAGR: 15.46% | Peor 1Y: 4.50%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 19.5 | Riesgo País 985 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 18.8 | Riesgo País 985 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo con un VIX en niveles moderados, aunque persisten tensiones globales reflejadas en tasas de EE.UU. en máximos. A nivel local, el mercado sopesa la mejora en la imagen presidencial y los desafíos fiscales provinciales junto con la profundización regulatoria del sector fintech.",
+      "narrative_es": "El régimen constructivo global y la compresión del riesgo país argentino hacia los 985 puntos reflejan avances en la agenda de reformas y superávit fiscal. Con la tasa a 10 años en máximos de 5.07% y el dólar financiero estable (MEP en 1,649.55), el foco local se centra en la desregulación financiera y la mejora de expectativas políticas.",
       "key_risks": [
-        "Alta tasa de los US10Y en 5.06% presionando las condiciones financieras globales y el costo de capital",
-        "Ajuste en el margen fiscal de las provincias argentinas a pesar del superávit"
+        "Altas tasas de interés globales en EE. UU. (US10Y en 5.07%) que presionan las valuaciones de activos de riesgo",
+        "Menores ingresos provinciales que podrían comprometer el margen fiscal consolidado"
       ],
       "opportunity_sectors": [
-        "Tecnología Financiera y E-commerce (MercadoLibre/Mercado Pago)",
-        "Renta Fija soberana y subsoberana en USD ante la compresión del Riesgo País"
+        "Fintech y Bancario",
+        "Soberanos y Obligaciones Negociables en USD"
       ]
     },
     {
@@ -38,31 +38,31 @@
       "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.93% (límite -25.0%). Volatilidad anualizada: 5.05% | Riesgo Argentina: 0.8%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Freno de emergencia por Drawdown (-80.3% <= -21.0%): exposición riesgosa reducida al 20%."
+        "Freno de emergencia por Drawdown (-80.4% <= -21.0%): exposición riesgosa reducida al 20%."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 4 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 41.1,
-          "health_score": 64.3
+          "allocation_pct": 41.3,
+          "health_score": 64.5
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 33.4,
-          "health_score": 59.4
+          "allocation_pct": 33.2,
+          "health_score": 59.2
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 25.6,
+          "allocation_pct": 25.5,
           "health_score": 58.1
         }
       ]
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Ejecutadas 4 órdenes en horario válido BYMA (2026-12-02T12:46 ART) vía BALANZ, IOL a precios reales Ask/Bid. Costos totales: $32.12 USD."
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
