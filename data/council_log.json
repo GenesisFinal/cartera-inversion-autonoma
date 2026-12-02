@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-01T06:59:06.416265-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-02T09:38:44.776114-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-01."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-02."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 15.96% | Peor 1Y: 9.71%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M01, M08. Ensemble CAGR: 14.92% | Peor 1Y: 4.50%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 21.3 | Riesgo País 960 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 19.3 | Riesgo País 985 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera +0.1% respecto de su media móvil de 200 ruedas con VIX en 21.3 y tasa US10Y en 4.92%. En el frente local, el Riesgo País marca 960 pb, dólar MEP en $1660.35 (brecha 1.9%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "narrative_es": "El régimen constructivo y la baja brecha cambiaria coexisten con un contexto global desafiante marcado por tasas de los Treasuries en máximos y un riesgo país elevado en 985 puntos. A nivel local, hitos regulatorios como la licencia bancaria para Mercado Pago y el dinamismo corporativo impulsan selectivamente el apetito por riesgo en USD a pesar de la debilidad industrial.",
       "key_risks": [
-        "Volatilidad implícita (VIX 21.3) y sensibilidad de valuaciones tech a tasas (4.92%).",
-        "Dinámica de Riesgo País (960 pb) y canje CCL/MEP (5.5%)."
+        "Tasa de los Treasuries a 10 años en niveles restrictivos (5.05%) afectando flujos hacia mercados emergentes.",
+        "Persistencia de la contracción en la actividad industrial local y deterioro del poder adquisitivo."
       ],
       "opportunity_sectors": [
-        "CEDEARs Quality Growth & Semiconductores/IA",
-        "Bonos Soberanos/ONs USD y Energía Vaca Muerta (VIST/YPF)"
+        "Tecnología y Fintech",
+        "Energía y Oil & Gas"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.88% (límite -25.0%). Volatilidad anualizada: 12.45% | Riesgo Argentina: 3.3%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -22.56% (límite -25.0%). Volatilidad anualizada: 13.96% | Riesgo Argentina: 3.8%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,33 +43,33 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 3 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
-        {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 41.3,
-          "health_score": 70.6
-        },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 36.5,
-          "health_score": 62.9
+          "allocation_pct": 42.2,
+          "health_score": 64.9
+        },
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 32.4,
+          "health_score": 58.1
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 22.2,
-          "health_score": 56.3
+          "allocation_pct": 25.4,
+          "health_score": 57.5
         }
       ]
     },
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "status": "QUEUED_MARKET_CLOSED",
+      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 8 órdenes encoladas para la próxima apertura (2026-12-02T11:05)."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
