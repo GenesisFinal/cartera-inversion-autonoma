@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-03T17:18:13.632778-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-03T18:01:39.377380-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,22 +13,22 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 18.82% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 18.86% | Peor 1Y: 7.81%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 18.9 | Riesgo País 969 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 18.6 | Riesgo País 969 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de una tasa del Tesoro estadounidense exigente en 5.08% y un riesgo país local elevado en 969 puntos básicos. Las recientes megainversiones en GNL y financiamiento internacional récord para YPF actúan como catalizadores fundamentales que respaldan los activos soberanos y corporativos en USD.",
+      "narrative_es": "El régimen cuantitativo constructivo convive con un contexto global desafiante marcado por tasas de los Treasuries en 5.08% y un riesgo país elevado en 969 puntos básicos. A nivel doméstico, la atención se concentra en los catalizadores de flujos en dólares, destacados por el financiamiento récord de YPF y los avances en infraestructura energética de Vaca Muerta.",
       "key_risks": [
-        "Tasa de los US10Y en niveles restrictivos de 5.08% que presionan la valuación de activos de riesgo",
-        "Riesgo país elevado en 969 puntos básicos que limita el acceso soberano a los mercados internacionales de deuda"
+        "Sostenibilidad de tasas globales altas (US10Y en 5.08%) que presionan la deuda emergente",
+        "Alta sensibilidad del riesgo país argentino (969 pb) frente a shocks externos"
       ],
       "opportunity_sectors": [
-        "Energía y Gas (Oil & Gas / Vaca Muerta)",
-        "Bancario y Financiero local"
+        "Oil & Gas y Gas Natural Licuado (LNG)",
+        "Deuda corporativa internacional en USD (Obligaciones Negociables)"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 0 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
@@ -63,7 +63,7 @@
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
           "allocation_pct": 26.8,
-          "health_score": 61.6
+          "health_score": 61.7
         }
       ]
     },
