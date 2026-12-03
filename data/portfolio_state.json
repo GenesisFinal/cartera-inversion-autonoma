@@ -3,12 +3,12 @@
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
   "cash_usd": 1598.2327,
-  "positions_value_usd": 18122.6624,
-  "nav_usd": 19720.8951,
+  "positions_value_usd": 18124.7499,
+  "nav_usd": 19722.9826,
   "peak_nav_usd": 100103.4461,
   "current_drawdown_pct": -80.3,
   "total_return_pct": -80.28,
-  "unrealized_pnl_usd": -41313.5803,
+  "unrealized_pnl_usd": -41311.4928,
   "realized_pnl_usd": -38965.5231,
   "cumulative_fees_usd": 461.8384,
   "monthly_volume_by_broker_usd": {
@@ -24,18 +24,18 @@
       "broker": "IOL",
       "quantity": 27.926585,
       "avg_cost_usd": 734.266729,
-      "last_price_usd": 13.025,
-      "bid_usd": 13.01,
-      "ask_usd": 13.04,
-      "market_value_usd": 363.7438,
-      "unrealized_pnl_usd": -20141.8185,
-      "unrealized_pnl_pct": -98.23,
+      "last_price_usd": 13.05,
+      "bid_usd": 13.04,
+      "ask_usd": 13.06,
+      "market_value_usd": 364.4419,
+      "unrealized_pnl_usd": -20141.1203,
+      "unrealized_pnl_pct": -98.22,
       "models": [
         "M01"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
-      "weight_pct": 1.84
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
+      "weight_pct": 1.85
     },
     "XLV": {
       "id": "XLV",
@@ -44,17 +44,17 @@
       "broker": "IOL",
       "quantity": 35.234879,
       "avg_cost_usd": 184.811121,
-      "last_price_usd": 6.61,
-      "bid_usd": 6.59,
+      "last_price_usd": 6.62,
+      "bid_usd": 6.61,
       "ask_usd": 6.63,
-      "market_value_usd": 232.9026,
-      "unrealized_pnl_usd": -6278.8949,
+      "market_value_usd": 233.2549,
+      "unrealized_pnl_usd": -6278.5426,
       "unrealized_pnl_pct": -96.42,
       "models": [
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 1.18
     },
     "BALANZ_AHORRO_USD": {
@@ -75,7 +75,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 53.0
     },
     "AAPL": {
@@ -85,17 +85,17 @@
       "broker": "IOL",
       "quantity": 11.211999,
       "avg_cost_usd": 360.088732,
-      "last_price_usd": 18.24,
-      "bid_usd": 18.22,
-      "ask_usd": 18.26,
-      "market_value_usd": 204.5069,
-      "unrealized_pnl_usd": -3832.8076,
-      "unrealized_pnl_pct": -94.93,
+      "last_price_usd": 18.315,
+      "bid_usd": 18.3,
+      "ask_usd": 18.33,
+      "market_value_usd": 205.3478,
+      "unrealized_pnl_usd": -3831.9667,
+      "unrealized_pnl_pct": -94.91,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 1.04
     },
     "JPM": {
@@ -105,17 +105,17 @@
       "broker": "IOL",
       "quantity": 12.447208,
       "avg_cost_usd": 324.355025,
-      "last_price_usd": 22.695,
+      "last_price_usd": 22.7,
       "bid_usd": 22.65,
-      "ask_usd": 22.74,
-      "market_value_usd": 282.4894,
-      "unrealized_pnl_usd": -3754.8251,
+      "ask_usd": 22.75,
+      "market_value_usd": 282.5516,
+      "unrealized_pnl_usd": -3754.7628,
       "unrealized_pnl_pct": -93.0,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 1.43
     },
     "LLY": {
@@ -125,17 +125,17 @@
       "broker": "IOL",
       "quantity": 2.887107,
       "avg_cost_usd": 1398.394425,
-      "last_price_usd": 26.075,
-      "bid_usd": 26.03,
-      "ask_usd": 26.12,
-      "market_value_usd": 75.2813,
-      "unrealized_pnl_usd": -3962.033,
-      "unrealized_pnl_pct": -98.14,
+      "last_price_usd": 26.17,
+      "bid_usd": 26.14,
+      "ask_usd": 26.2,
+      "market_value_usd": 75.5556,
+      "unrealized_pnl_usd": -3961.7587,
+      "unrealized_pnl_pct": -98.13,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 0.38
     },
     "V": {
@@ -145,17 +145,17 @@
       "broker": "IOL",
       "quantity": 8.420897,
       "avg_cost_usd": 431.415501,
-      "last_price_usd": 25.3,
-      "bid_usd": 25.25,
-      "ask_usd": 25.35,
-      "market_value_usd": 213.0487,
-      "unrealized_pnl_usd": -3419.8568,
-      "unrealized_pnl_pct": -94.14,
+      "last_price_usd": 25.195,
+      "bid_usd": 25.14,
+      "ask_usd": 25.25,
+      "market_value_usd": 212.1645,
+      "unrealized_pnl_usd": -3420.741,
+      "unrealized_pnl_pct": -94.16,
       "models": [
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 1.08
     },
     "EEM": {
@@ -165,17 +165,17 @@
       "broker": "IOL",
       "quantity": 42.930303,
       "avg_cost_usd": 12.652923,
-      "last_price_usd": 12.795,
+      "last_price_usd": 12.8,
       "bid_usd": 12.78,
-      "ask_usd": 12.81,
-      "market_value_usd": 549.2932,
-      "unrealized_pnl_usd": 6.0994,
-      "unrealized_pnl_pct": 1.12,
+      "ask_usd": 12.82,
+      "market_value_usd": 549.5079,
+      "unrealized_pnl_usd": 6.3141,
+      "unrealized_pnl_pct": 1.16,
       "models": [
         "M01"
       ],
       "opened_at": "2026-12-02T11:28:53.893409-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 2.79
     },
     "SHY": {
@@ -185,17 +185,17 @@
       "broker": "IOL",
       "quantity": 35.278566,
       "avg_cost_usd": 81.404185,
-      "last_price_usd": 81.110001,
-      "bid_usd": 80.988336,
-      "ask_usd": 81.231666,
-      "market_value_usd": 2861.4445,
-      "unrealized_pnl_usd": -10.3784,
-      "unrealized_pnl_pct": -0.36,
+      "last_price_usd": 81.125,
+      "bid_usd": 81.003313,
+      "ask_usd": 81.246688,
+      "market_value_usd": 2861.9737,
+      "unrealized_pnl_usd": -9.8492,
+      "unrealized_pnl_pct": -0.34,
       "models": [
         "ENSEMBLE"
       ],
       "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 14.51
     },
     "GLD": {
@@ -215,11 +215,11 @@
         "M09"
       ],
       "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-03T13:49:50.961028-03:00",
+      "last_updated": "2026-12-03T15:51:59.208438-03:00",
       "weight_pct": 14.64
     }
   },
   "pending_orders": [],
   "created_at": "2026-11-27T16:45:00-03:00",
-  "last_valuation_at": "2026-12-03T13:49:50.961028-03:00"
+  "last_valuation_at": "2026-12-03T15:51:59.208438-03:00"
 }

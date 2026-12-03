@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T13:49:51.010292-03:00",
+  "run_at": "2026-12-03T15:51:59.258143-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -13,18 +13,18 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 18.79% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 18.78% | Peor 1Y: 7.81%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 18.8 | Riesgo País 969 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 19.0 | Riesgo País 969 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y la compresión de la morosidad local reflejan una mejora fundamental en el crédito argentino, destacando el hito de financiamiento internacional de YPF. Sin embargo, persisten desafíos macroeconómicos globales con tasas de UST10Y elevadas y la expectativa de volatilidad cambiaria a mediano plazo.",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de una tasa de los US10Y en 5.08% y un riesgo país elevado en 969 puntos básicos. A nivel local, los titulares destacan hitos clave de inversión y financiamiento en Vaca Muerta por parte de YPF, consolidando la confianza estructural a pesar de la volatilidad cambiaria prevista hacia 2027.",
       "key_risks": [
-        "Tasas de interés globales elevadas con US10Y en 5.09%",
-        "Riesgo país elevado en 969 puntos básicos limitando el acceso soberano"
+        "Alta volatilidad cambiaria anticipada por el sistema financiero hacia 2027.",
+        "Presión internacional por tasas de interés globales elevadas con el rendimiento del US10Y sobre el 5%."
       ],
       "opportunity_sectors": [
         "Energía y Oil & Gas",
@@ -35,7 +35,7 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.93% (límite -25.0%). Volatilidad anualizada: 5.03% | Riesgo Argentina: 0.8%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.92% (límite -25.0%). Volatilidad anualizada: 5.02% | Riesgo Argentina: 0.8%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
         "Freno de emergencia por Drawdown (-80.3% <= -21.0%): exposición riesgosa reducida al 20%."
@@ -50,20 +50,20 @@
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 37.4,
-          "health_score": 63.1
+          "allocation_pct": 37.1,
+          "health_score": 62.8
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 35.9,
-          "health_score": 63.8
+          "allocation_pct": 36.1,
+          "health_score": 64.0
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 26.7,
-          "health_score": 61.5
+          "allocation_pct": 26.8,
+          "health_score": 61.6
         }
       ]
     },
