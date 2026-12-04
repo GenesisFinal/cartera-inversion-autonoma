@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T18:01:39.377380-03:00",
+  "run_at": "2026-12-04T07:41:54.175433-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -7,39 +7,37 @@
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-03."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-04."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 18.86% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 19.08% | Peor 1Y: 7.81%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 18.6 | Riesgo País 969 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 20.6 | Riesgo País 996 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo convive con un contexto global desafiante marcado por tasas de los Treasuries en 5.08% y un riesgo país elevado en 969 puntos básicos. A nivel doméstico, la atención se concentra en los catalizadores de flujos en dólares, destacados por el financiamiento récord de YPF y los avances en infraestructura energética de Vaca Muerta.",
+      "narrative_es": "El régimen constructivo convive con un rendimiento del Tesoro de EE.UU. en máximos de 5.08% y un riesgo país argentino en 996 puntos básicos. Mientras Wall Street muestra cautela vendedora en deuda local y reportes de intervención cambiaria, se destaca el flujo inversor hacia proyectos mineros impulsados por el RIGI.",
       "key_risks": [
-        "Sostenibilidad de tasas globales altas (US10Y en 5.08%) que presionan la deuda emergente",
-        "Alta sensibilidad del riesgo país argentino (969 pb) frente a shocks externos"
+        "Tasas globales elevadas (US10Y en 5.08%) presionando la valuación de activos emergentes",
+        "Volatilidad cambiaria local e intervenciones oficiales en el mercado de cambios"
       ],
       "opportunity_sectors": [
-        "Oil & Gas y Gas Natural Licuado (LNG)",
-        "Deuda corporativa internacional en USD (Obligaciones Negociables)"
+        "Minería y Cobre",
+        "Energía y Oil & Gas"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.93% (límite -25.0%). Volatilidad anualizada: 5.03% | Riesgo Argentina: 0.8%.",
-      "decision": "VETO_AJUSTADO",
-      "notes": [
-        "Freno de emergencia por Drawdown (-80.3% <= -21.0%): exposición riesgosa reducida al 20%."
-      ]
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -22.49% (límite -25.0%). Volatilidad anualizada: 13.90% | Riesgo Argentina: 4.0%.",
+      "decision": "APROBADO",
+      "notes": []
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
@@ -50,20 +48,20 @@
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 37.2,
-          "health_score": 63.0
+          "allocation_pct": 37.1,
+          "health_score": 63.1
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.0,
-          "health_score": 63.9
+          "allocation_pct": 36.6,
+          "health_score": 64.8
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 26.8,
-          "health_score": 61.7
+          "allocation_pct": 26.3,
+          "health_score": 61.3
         }
       ]
     },
