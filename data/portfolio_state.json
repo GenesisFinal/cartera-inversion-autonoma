@@ -34,7 +34,7 @@
         "M01"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 1.83
     },
     "XLV": {
@@ -54,7 +54,7 @@
         "M08"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 1.21
     },
     "BALANZ_AHORRO_USD": {
@@ -75,7 +75,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 52.94
     },
     "AAPL": {
@@ -95,7 +95,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 1.04
     },
     "JPM": {
@@ -115,7 +115,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 1.42
     },
     "LLY": {
@@ -135,7 +135,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 0.39
     },
     "V": {
@@ -155,7 +155,7 @@
         "M09"
       ],
       "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 1.07
     },
     "EEM": {
@@ -175,7 +175,7 @@
         "M01"
       ],
       "opened_at": "2026-12-02T11:28:53.893409-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 2.72
     },
     "SHY": {
@@ -195,7 +195,7 @@
         "ENSEMBLE"
       ],
       "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 14.49
     },
     "GLD": {
@@ -215,7 +215,7 @@
         "M09"
       ],
       "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-04T19:08:53.086929-03:00",
+      "last_updated": "2026-12-04T20:57:43.266306-03:00",
       "weight_pct": 14.81
     }
   },
@@ -230,11 +230,11 @@
         "M01",
         "M09"
       ],
-      "rationale_note": "Incremento de exposición a oro (GLD) para proteger el portafolio ante la persistente volatilidad global (VIX en 21.67) y los elevados rendimientos de los bonos del Tesoro estadounidense.",
-      "queued_at": "2026-12-04T19:08:53.086924-03:00",
+      "rationale_note": "Se incrementa la posición en oro para mitigar la volatilidad global derivada de tasas elevadas en EE.UU. y asegurar cobertura frente a riesgos sistémicos locales.",
+      "queued_at": "2026-12-04T20:57:43.266301-03:00",
       "scheduled_for_open": "2026-12-09T11:05:00-03:00"
     }
   ],
   "created_at": "2026-11-27T16:45:00-03:00",
-  "last_valuation_at": "2026-12-04T19:08:53.086929-03:00"
+  "last_valuation_at": "2026-12-04T20:57:43.266306-03:00"
 }

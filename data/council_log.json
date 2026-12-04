@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-04T19:08:53.164818-03:00",
+  "run_at": "2026-12-04T20:57:43.326773-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 984 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo actual se ve agravado por un rendimiento del Tesoro estadounidense en máximos del 5.02% y un VIX elevado en 21.67, presionando los activos de riesgo globales. En el plano local, el riesgo país en 984 puntos básicos y la estabilidad cambiaria reflejan cautela, aunque inversiones puntuales bajo el RIGI como en litio muestran resiliencia sectorial.",
+      "narrative_es": "El régimen defensivo se consolida ante tasas globales elevadas (US10Y en 5.02%) y un riesgo país argentino en 984 puntos básicos. A pesar del contexto de cautela y presiones inflacionarias locales, se observan flujos hacia proyectos estratégicos apalancados en el RIGI.",
       "key_risks": [
-        "Aumento sostenido de la tasa del Tesoro americano (US10Y en 5.02%) impactando flujos hacia mercados emergentes.",
-        "Corrección adicional en Wall Street impulsada por el sector tecnológico y caídas en criptoactivos."
+        "Tasa de los US Treasuries en 5.02% comprimiendo valuaciones de activos de riesgo y encareciendo el costo de capital.",
+        "Persistencia de un crecimiento económico limitado (menos de 1% proyectado para 2026) que afecta la generación de ingresos locales."
       ],
       "opportunity_sectors": [
-        "Minería y Litio (impulsado por proyectos bajo el marco del RIGI)",
-        "Renta fija soberana en USD con retornos atractivos ante la compresión potencial del Riesgo País"
+        "Minería de Litio",
+        "Deuda Subsoberana / CABA"
       ]
     },
     {
