@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-04T07:41:54.175433-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-04T19:08:53.164818-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
@@ -13,63 +13,65 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M10, M08, M01. Ensemble CAGR: 19.08% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M10, M08, M09. Ensemble CAGR: 18.81% | Peor 1Y: 7.81%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 20.6 | Riesgo País 996 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen constructivo convive con un rendimiento del Tesoro de EE.UU. en máximos de 5.08% y un riesgo país argentino en 996 puntos básicos. Mientras Wall Street muestra cautela vendedora en deuda local y reportes de intervención cambiaria, se destaca el flujo inversor hacia proyectos mineros impulsados por el RIGI.",
+      "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 984 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "DEFENSIVE",
+      "narrative_es": "El régimen defensivo actual se ve agravado por un rendimiento del Tesoro estadounidense en máximos del 5.02% y un VIX elevado en 21.67, presionando los activos de riesgo globales. En el plano local, el riesgo país en 984 puntos básicos y la estabilidad cambiaria reflejan cautela, aunque inversiones puntuales bajo el RIGI como en litio muestran resiliencia sectorial.",
       "key_risks": [
-        "Tasas globales elevadas (US10Y en 5.08%) presionando la valuación de activos emergentes",
-        "Volatilidad cambiaria local e intervenciones oficiales en el mercado de cambios"
+        "Aumento sostenido de la tasa del Tesoro americano (US10Y en 5.02%) impactando flujos hacia mercados emergentes.",
+        "Corrección adicional en Wall Street impulsada por el sector tecnológico y caídas en criptoactivos."
       ],
       "opportunity_sectors": [
-        "Minería y Cobre",
-        "Energía y Oil & Gas"
+        "Minería y Litio (impulsado por proyectos bajo el marco del RIGI)",
+        "Renta fija soberana en USD con retornos atractivos ante la compresión potencial del Riesgo País"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -22.49% (límite -25.0%). Volatilidad anualizada: 13.90% | Riesgo Argentina: 4.0%.",
-      "decision": "APROBADO",
-      "notes": []
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -5.30% (límite -25.0%). Volatilidad anualizada: 6.76% | Riesgo Argentina: 1.0%.",
+      "decision": "VETO_AJUSTADO",
+      "notes": [
+        "Freno de emergencia por Drawdown (-89.9% <= -21.0%): exposición riesgosa reducida al 20%."
+      ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 1 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 37.1,
-          "health_score": 63.1
-        },
-        {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.6,
-          "health_score": 64.8
+          "allocation_pct": 43.7,
+          "health_score": 61.3
         },
         {
           "model_id": "M09_BARBELL_ASYMMETRIC",
           "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 26.3,
-          "health_score": 61.3
+          "allocation_pct": 32.8,
+          "health_score": 61.6
+        },
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 23.6,
+          "health_score": 65.6
         }
       ]
     },
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "status": "QUEUED_MARKET_CLOSED",
+      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 1 órdenes encoladas para la próxima apertura (2026-12-09T11:05)."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
