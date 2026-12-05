@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-04T20:57:43.326773-03:00",
+  "run_at": "2026-12-04T23:02:57.858238-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -13,29 +13,29 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M10, M08, M09. Ensemble CAGR: 18.81% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M09, M10, M08. Ensemble CAGR: 19.12% | Peor 1Y: 7.88%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 984 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo se consolida ante tasas globales elevadas (US10Y en 5.02%) y un riesgo país argentino en 984 puntos básicos. A pesar del contexto de cautela y presiones inflacionarias locales, se observan flujos hacia proyectos estratégicos apalancados en el RIGI.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 21.7 | Riesgo País 984 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "CONSTRUCTIVE",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de tasas globales elevadas (US10Y en 5.02%) y un VIX de 21.67. Localmente, el riesgo país perfora los 1.000 puntos básicos y la brecha cambiaria se comprime, impulsada por inversiones apalancadas en el RIGI y financiamiento subnacional en CABA.",
       "key_risks": [
-        "Tasa de los US Treasuries en 5.02% comprimiendo valuaciones de activos de riesgo y encareciendo el costo de capital.",
-        "Persistencia de un crecimiento económico limitado (menos de 1% proyectado para 2026) que afecta la generación de ingresos locales."
+        "Tasa de los US Treasuries a 10 años en máximos de 5.02%",
+        "Expectativas de crecimiento económico moderado menor al 1% para 2026 en Argentina"
       ],
       "opportunity_sectors": [
-        "Minería de Litio",
-        "Deuda Subsoberana / CABA"
+        "Litio y Minería",
+        "Deuda Soberana y Subnacional Argentina"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -5.30% (límite -25.0%). Volatilidad anualizada: 6.76% | Riesgo Argentina: 1.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -4.88% (límite -25.0%). Volatilidad anualizada: 5.06% | Riesgo Argentina: 0.9%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
         "Freno de emergencia por Drawdown (-89.9% <= -21.0%): exposición riesgosa reducida al 20%."
@@ -45,33 +45,33 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 1 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Comité seleccionó 3 modelos activos y generó 0 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 43.7,
-          "health_score": 61.3
-        },
-        {
-          "model_id": "M09_BARBELL_ASYMMETRIC",
-          "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 32.8,
-          "health_score": 61.6
+          "allocation_pct": 35.6,
+          "health_score": 63.5
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 23.6,
-          "health_score": 65.6
+          "allocation_pct": 35.1,
+          "health_score": 65.2
+        },
+        {
+          "model_id": "M09_BARBELL_ASYMMETRIC",
+          "name": "M09 · Barbell Asimétrico",
+          "allocation_pct": 29.3,
+          "health_score": 67.3
         }
       ]
     },
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "QUEUED_MARKET_CLOSED",
-      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 1 órdenes encoladas para la próxima apertura (2026-12-09T11:05)."
+      "status": "OK",
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
