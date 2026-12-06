@@ -326,13 +326,24 @@ class ArgentineBrokerSimulator:
     def revalue_portfolio(portfolio_state: Dict[str, Any], quotes: Dict[str, Dict[str, Any]], timestamp: str) -> Dict[str, Any]:
         """Mark all positions to market in USD and enforce cash + positions == NAV invariant."""
         positions = portfolio_state.get("positions", {})
+        blocked_anomalies: List[str] = []
         total_pos_val = 0.0
         total_unrealized = 0.0
         for iid, pos in positions.items():
             q = quotes.get(iid)
-            mid = float(q["mid_usd"]) if q else float(pos.get("last_price_usd", 0.0))
-            bid = float(q["bid_usd"]) if q else mid
-            ask = float(q["ask_usd"]) if q else mid
+            prev_px = float(pos.get("last_price_usd", 0.0))
+            cand_mid = float(q["mid_usd"]) if q else prev_px
+            if prev_px > 0 and cand_mid > 0 and abs((cand_mid / prev_px) - 1.0) > 0.35:
+                blocked_anomalies.append(
+                    f"{iid}: salto anómalo de valuación bloqueado (${prev_px:.4f} -> ${cand_mid:.4f})"
+                )
+                mid = prev_px
+                bid = float(pos.get("bid_usd", prev_px))
+                ask = float(pos.get("ask_usd", prev_px))
+            else:
+                mid = cand_mid
+                bid = float(q["bid_usd"]) if q else mid
+                ask = float(q["ask_usd"]) if q else mid
             qty = float(pos["quantity"])
             mkt_val = qty * mid
             cost_val = qty * float(pos["avg_cost_usd"])
@@ -346,6 +357,8 @@ class ArgentineBrokerSimulator:
             pos["last_updated"] = timestamp
             total_pos_val += mkt_val
             total_unrealized += unr
+
+        portfolio_state["price_anomalies_blocked"] = blocked_anomalies
 
         cash_usd = float(portfolio_state.get("cash_usd", 0.0))
         nav_usd = round(cash_usd + total_pos_val, 4)

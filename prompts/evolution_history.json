@@ -1,31 +1,31 @@
 [
   {
     "version": "1.0.0",
-    "timestamp": "2026-11-29T11:15:00-03:00",
-    "trigger": "INITIAL_GENESIS",
-    "summary": "Inicialización del protocolo de instrucciones v1.0.0 con 10 modelos institucionales, presupuesto de riesgo -25% anual y enrutamiento multi-broker Balanz/IOL/Consultatio.",
+    "timestamp": "2026-12-06T09:00:00-03:00",
+    "trigger": "RESET_POST_PRICE_FIX",
+    "summary": "Reinicio limpio tras corregir la normalización de ratios de CEDEARs/ONs entre Yahoo Finance USD y BYMA Open Data, e incorporar el control de sanidad de precios CHK_11_PRICE_SANITY.",
     "changes": []
   },
   {
     "version": "1.0.1",
-    "timestamp": "2026-11-29T11:30:29.852866-03:00",
+    "timestamp": "2026-12-06T09:02:34.414370-03:00",
     "trigger": "BOOTSTRAP",
-    "summary": "[Auto-Aprendizaje v1.0.1] Backtest walk-forward confirma liderazgo de M01 (17.9% CAGR), M08 (15.4% CAGR), M09 (15.2% CAGR) con Ensemble CAGR 16.6% neto y peor caída 1Y de 8.4%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
-    "ensemble_cagr_pct": 16.61,
-    "ensemble_worst_1y_pct": 8.4,
+    "summary": "[Auto-Aprendizaje v1.0.1] Priorizar la asignación hacia modelos de fortaleza relativa sectorial para maximizar el Sharpe y mitigar el drawdown, controlando el impacto de las comisiones.",
+    "ensemble_cagr_pct": 13.26,
+    "ensemble_worst_1y_pct": 4.11,
     "changes": [
-      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 12.69% vs base 16.61%)."
+      "Recalibración bayesiana de pesos hacia líderes: M08 (16.6% CAGR), M01 (14.2% CAGR), M04 (10.6% CAGR)."
     ]
   },
   {
-    "version": "1.1.0",
-    "timestamp": "2026-11-30T00:55:43.437825-03:00",
-    "trigger": "WEEKLY_EVOLVE",
-    "summary": "[Auto-Aprendizaje v1.1.0] Backtest walk-forward confirma liderazgo de M01 (18.4% CAGR), M08 (16.2% CAGR), M09 (12.5% CAGR) con Ensemble CAGR 15.8% neto y peor caída 1Y de 10.9%. Priors recalibrados priorizando Sharpe neto y control estricto de rotación.",
-    "ensemble_cagr_pct": 15.85,
-    "ensemble_worst_1y_pct": 10.92,
+    "version": "1.0.2",
+    "timestamp": "2026-12-06T09:02:53.724420-03:00",
+    "trigger": "EOD_REVIEW",
+    "summary": "[Auto-Aprendizaje v1.0.2] Aumentar el deadband al 7.5% mitiga el arrastre por comisiones del 5.11% priorizando modelos con baja rotación como M08.",
+    "ensemble_cagr_pct": 13.15,
+    "ensemble_worst_1y_pct": 4.0,
     "changes": [
-      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 10.49% vs base 15.85%)."
+      "Deadband elevado 7.0% -> 7.5% para reducir arrastre de comisiones (5.11%)."
     ]
   }
 ]

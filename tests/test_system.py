@@ -9,6 +9,7 @@ import pandas as pd
 
 from src.agents.self_healing_evolution_agent import SelfHealingEvolutionAgent
 from src.broker_simulator import ArgentineBrokerSimulator
+from src.data_engine import MarketDataEngine
 from src.market_calendar import MarketCalendar
 from src.risk_engine import RiskEngine
 from src.utils import ART_TZ, PROMPTS_DIR, load_json
@@ -151,6 +152,42 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
             from src.utils import save_json
             save_json(PROMPTS_DIR / "agent_instructions.json", orig_inst, indent=2)
             save_json(PROMPTS_DIR / "evolution_history.json", hist_backup, indent=2)
+
+    def test_cedear_ratio_mismatch_cannot_corrupt_quotes_or_nav(self) -> None:
+        engine = MarketDataEngine()
+        df_usd = pd.DataFrame({
+            "SPY": [730.0],
+            "AAPL": [360.0],
+            "YMCHO": [1.04],
+        }, index=pd.bdate_range("2026-12-04", periods=1))
+        # Simulate raw 1-CEDEAR BYMA quotes (ratio-divided) + corrupted ARS bond quote
+        byma_live = {
+            "SPY": {"mid_usd": 12.975, "bid_usd": 12.94, "ask_usd": 13.01, "live_half_spread": 0.0027, "source": "BYMA_LIVE_cedears"},
+            "AAPL": {"mid_usd": 18.315, "bid_usd": 18.28, "ask_usd": 18.35, "live_half_spread": 0.0019, "source": "BYMA_LIVE_cedears"},
+            "YMCHO": {"mid_usd": 231.8, "bid_usd": 230.7, "ask_usd": 232.9, "source": "BYMA_LIVE_negociable-obligations"},
+        }
+        quotes, blocked = engine.assemble_quotes(df_usd, byma_live, {}, {})
+        # CEDEARs must remain anchored to 1 full US share in USD (~730 and ~360) with BYMA % spread applied
+        self.assertAlmostEqual(quotes["SPY"]["mid_usd"], 730.0, places=2)
+        self.assertLess(quotes["SPY"]["bid_usd"], quotes["SPY"]["mid_usd"])
+        self.assertGreater(quotes["SPY"]["ask_usd"], quotes["SPY"]["mid_usd"])
+        self.assertAlmostEqual(quotes["AAPL"]["mid_usd"], 360.0, places=2)
+        # Corrupted bond scale (> 2.0 USD) must be blocked and fall back to series_mid
+        self.assertAlmostEqual(quotes["YMCHO"]["mid_usd"], 1.04, places=2)
+        self.assertTrue(any("YMCHO" in b for b in blocked))
+
+        # Verify revalue_portfolio blocks sudden >35% unit-scale collapse
+        state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 27000.0,
+            "positions": {
+                "SPY": {"quantity": 100.0, "avg_cost_usd": 730.0, "last_price_usd": 730.0, "bid_usd": 729.0, "ask_usd": 731.0}
+            },
+        }
+        bad_quotes = {"SPY": {"mid_usd": 12.97, "bid_usd": 12.94, "ask_usd": 13.00}}
+        self.broker.revalue_portfolio(state, bad_quotes, "2026-12-06T09:00:00-03:00")
+        self.assertAlmostEqual(state["nav_usd"], 100000.0, places=2)
+        self.assertEqual(len(state["price_anomalies_blocked"]), 1)
 
 
 if __name__ == "__main__":

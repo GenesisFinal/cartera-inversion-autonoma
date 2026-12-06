@@ -242,19 +242,20 @@ class MarketDataEngine:
                         if inst_id in quotes and quotes[inst_id].get("is_usd_species") and not is_usd_species:
                             continue
                         mid = last / divisor if last > 0 else ((bid + ask) / 2.0 / divisor)
+                        bid_u = bid / divisor if bid > 0 else mid
+                        ask_u = ask / divisor if ask > 0 else mid
                         # Sanity scale for BYMA bonds quoted per 100 nominal
                         inst_cls = self.inst_by_id[inst_id]["asset_class"]
                         if inst_cls in ("SOVEREIGN_BOND", "CORP_BOND_ON") and mid > 5.0:
                             mid /= 100.0
-                            bid /= 100.0
-                            ask /= 100.0
-                        bid_u = bid / divisor if bid > 0 else mid
-                        ask_u = ask / divisor if ask > 0 else mid
+                            bid_u /= 100.0
+                            ask_u /= 100.0
                         if bid_u > 0 and ask_u > 0 and bid_u <= ask_u:
                             quotes[inst_id] = {
                                 "bid_usd": round(bid_u, 6),
                                 "ask_usd": round(ask_u, 6),
                                 "mid_usd": round((bid_u + ask_u) / 2.0, 6),
+                                "live_half_spread": round(min(0.025, max(0.0, (ask_u - bid_u) / max(2.0 * ((bid_u + ask_u) / 2.0), 1e-8))), 6),
                                 "is_usd_species": bool(is_usd_species or ccy == "USD"),
                                 "source": f"BYMA_LIVE_{ep}",
                             }
@@ -289,7 +290,11 @@ class MarketDataEngine:
                     if vals.median() > 5.0:
                         vals = vals / 100.0
                     vals = vals[~vals.index.duplicated(keep="last")].sort_index()
-                    return vals[vals > 0]
+                    vals = vals[vals > 0]
+                    # Reject ARS-denominated or corrupted bond curves outside plausible USD range [0.15, 2.0]
+                    if vals.empty or not (0.15 <= float(vals.median()) <= 2.0):
+                        return pd.Series(dtype=float)
+                    return vals
         except Exception:
             pass
         return pd.Series(dtype=float)
@@ -531,26 +536,91 @@ class MarketDataEngine:
 
         df_usd = df_usd.ffill().bfill()
 
-        # Build live Bid / Ask / Mid quote table in USD for every instrument
+        # Build live Bid / Ask / Mid quote table in USD with scale-mismatch protection
+        quotes, price_anomalies_blocked = self.assemble_quotes(df_usd, byma_live, fci_quotes, bonistas_info)
+
+        # Convert price history to compact JSON-serializable dict
+        dates = [d.strftime("%Y-%m-%d") for d in df_usd.index]
+        price_history = {col: [round(float(v), 6) for v in df_usd[col].values] for col in df_usd.columns}
+
+        headlines = [f"[{h['source']}] {h['title']}" for h in bb_news] + yahoo_news
+        vix_latest = float(df_usd["^VIX"].iloc[-1]) if "^VIX" in df_usd.columns else 18.0
+        tnx_latest = float(df_usd["^TNX"].iloc[-1]) if "^TNX" in df_usd.columns else 4.2
+
+        snapshot = {
+            "fetched_at": now_art().isoformat(),
+            "dates": dates,
+            "price_history": price_history,
+            "quotes": quotes,
+            "price_anomalies_blocked": price_anomalies_blocked,
+            "fx_macro": {
+                **{k: v for k, v in fx.items() if k != "mep_history"},
+                "vix": round(vix_latest, 2),
+                "us10y_yield": round(tnx_latest, 2),
+            },
+            "fundamentals": fundamentals,
+            "bonistas": bonistas_info,
+            "google_finance_check": gf_check,
+            "headlines": headlines[:18],
+            "source_audit": list(self.source_audit.values()),
+        }
+        save_json(cache_path, snapshot, indent=2)
+        return snapshot
+
+    def assemble_quotes(
+        self,
+        df_usd: pd.DataFrame,
+        byma_live: Dict[str, Dict[str, Any]],
+        fci_quotes: Dict[str, Dict[str, Any]],
+        bonistas_info: Dict[str, Dict[str, Any]],
+    ) -> Tuple[Dict[str, Dict[str, Any]], List[str]]:
+        """Assemble normalized USD Bid/Ask/Mid quotes preventing CEDEAR ratio or ARS/USD scale mismatches."""
         half_spreads = self.fee_cfg.get("half_spread_bps_fallback", {})
         quotes: Dict[str, Dict[str, Any]] = {}
+        price_anomalies_blocked: List[str] = []
+
         for inst in self.instruments:
             iid = inst["id"]
             cls = inst["asset_class"]
             series_mid = float(df_usd[iid].iloc[-1]) if iid in df_usd.columns else 1.0
             hs_bps = float(half_spreads.get(cls, 20.0))
 
-            if iid in byma_live:
-                q = byma_live[iid]
-                mid = q["mid_usd"]
-                bid = q["bid_usd"]
-                ask = q["ask_usd"]
-                src = q["source"]
+            if inst.get("yahoo_ticker"):
+                # Anchor CEDEARs/ADRs strictly to 1 full US share/ETF in USD; extract only % spread from BYMA live book
+                mid = series_mid
+                if iid in byma_live:
+                    q = byma_live[iid]
+                    raw_hs = float(q.get("live_half_spread") or ((q["ask_usd"] - q["bid_usd"]) / max(2.0 * q["mid_usd"], 1e-8)))
+                    hs = min(0.025, max(0.0005, raw_hs))
+                    bid = mid * (1.0 - hs)
+                    ask = mid * (1.0 + hs)
+                    src = f"Yahoo_USD + {q['source']}_Spread"
+                else:
+                    bid = mid * (1.0 - hs_bps / 10000.0)
+                    ask = mid * (1.0 + hs_bps / 10000.0)
+                    src = "Yahoo_USD + HalfSpread"
             elif iid in fci_quotes:
                 q = fci_quotes[iid]
                 mid, bid, ask, src = q["mid_usd"], q["bid_usd"], q["ask_usd"], q["source"]
+            elif cls in ("SOVEREIGN_BOND", "CORP_BOND_ON") and iid in byma_live:
+                q = byma_live[iid]
+                ratio = q["mid_usd"] / max(series_mid, 1e-6)
+                if 0.80 <= ratio <= 1.20 and 0.15 <= q["mid_usd"] <= 2.0:
+                    mid, bid, ask, src = q["mid_usd"], q["bid_usd"], q["ask_usd"], q["source"]
+                else:
+                    price_anomalies_blocked.append(
+                        f"{iid}: cotización BYMA fuera de rango USD ({q['mid_usd']:.4f} vs ref {series_mid:.4f})"
+                    )
+                    mid = series_mid
+                    bid = mid * (1.0 - hs_bps / 10000.0)
+                    ask = mid * (1.0 + hs_bps / 10000.0)
+                    src = "BYMA_Hist_Fallback (Guard)"
             else:
-                mid = bonistas_info.get(iid, {}).get("price_usd") or series_mid
+                bon_px = bonistas_info.get(iid, {}).get("price_usd")
+                if bon_px and 0.15 <= bon_px <= 2.0 and 0.80 <= bon_px / max(series_mid, 1e-6) <= 1.20:
+                    mid = bon_px
+                else:
+                    mid = series_mid
                 bid = mid * (1.0 - hs_bps / 10000.0)
                 ask = mid * (1.0 + hs_bps / 10000.0)
                 src = "Yahoo/BYMA_Hist + HalfSpread"
@@ -568,33 +638,7 @@ class MarketDataEngine:
                 "spread_bps": round(((ask - bid) / max(mid, 1e-8)) * 10000.0, 2),
                 "source": src,
             }
-
-        # Convert price history to compact JSON-serializable dict
-        dates = [d.strftime("%Y-%m-%d") for d in df_usd.index]
-        price_history = {col: [round(float(v), 6) for v in df_usd[col].values] for col in df_usd.columns}
-
-        headlines = [f"[{h['source']}] {h['title']}" for h in bb_news] + yahoo_news
-        vix_latest = float(df_usd["^VIX"].iloc[-1]) if "^VIX" in df_usd.columns else 18.0
-        tnx_latest = float(df_usd["^TNX"].iloc[-1]) if "^TNX" in df_usd.columns else 4.2
-
-        snapshot = {
-            "fetched_at": now_art().isoformat(),
-            "dates": dates,
-            "price_history": price_history,
-            "quotes": quotes,
-            "fx_macro": {
-                **{k: v for k, v in fx.items() if k != "mep_history"},
-                "vix": round(vix_latest, 2),
-                "us10y_yield": round(tnx_latest, 2),
-            },
-            "fundamentals": fundamentals,
-            "bonistas": bonistas_info,
-            "google_finance_check": gf_check,
-            "headlines": headlines[:18],
-            "source_audit": list(self.source_audit.values()),
-        }
-        save_json(cache_path, snapshot, indent=2)
-        return snapshot
+        return quotes, price_anomalies_blocked
 
     @staticmethod
     def history_to_dataframe(snapshot: Dict[str, Any]) -> pd.DataFrame:

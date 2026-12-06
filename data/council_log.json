@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-04T23:57:18.262243-03:00",
+  "run_at": "2026-12-06T09:04:46.293570-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -13,33 +13,31 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M10, M08, M09. Ensemble CAGR: 18.81% | Peor 1Y: 7.81%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 13.96% | Peor 1Y: 6.67%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 984 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo y la tasa del Tesoro estadounidense en el 5.02% exigen cautela extrema en nuestra cartera en USD. A nivel local, el riesgo país en 984 puntos y las proyecciones de crecimiento menor al 1% para 2026 refuerzan la necesidad de priorizar activos líquidos y dolarizados. No obstante, las inversiones apalancadas bajo el RIGI en el sector de litio muestran resiliencia y potencial estratégico a largo plazo.",
+      "narrative_es": "El régimen defensivo y las tasas de EE.UU. en máximos exigen cautela frente a la volatilidad global y el riesgo país local en 923 puntos. A pesar de esto, se observan oportunidades específicas en sectores estratégicos de recursos naturales y proyectos con financiamiento internacional en Argentina.",
       "key_risks": [
-        "Tasa de los US10Y en niveles elevados (5.02%) generando presión sobre emergentes.",
-        "Riesgo país argentino en 984 puntos básicos limitando el acceso genuino al mercado de deuda."
+        "Tasas de EE.UU. elevadas con US10Y en 5.02% presionando a los activos de riesgo.",
+        "Riesgo país elevado en 923 pb limitando el acceso a financiamiento internacional soberano."
       ],
       "opportunity_sectors": [
-        "Litio y Minería (Régimen RIGI)",
-        "Obligaciones Negociables corporativas en USD"
+        "Litio y Minería",
+        "Energía y Oil & Gas"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -5.30% (límite -25.0%). Volatilidad anualizada: 6.76% | Riesgo Argentina: 1.0%.",
-      "decision": "VETO_AJUSTADO",
-      "notes": [
-        "Freno de emergencia por Drawdown (-89.9% <= -21.0%): exposición riesgosa reducida al 20%."
-      ]
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -15.90% (límite -25.0%). Volatilidad anualizada: 10.04% | Riesgo Argentina: 3.1%.",
+      "decision": "APROBADO",
+      "notes": []
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
@@ -50,20 +48,20 @@
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 43.7,
-          "health_score": 61.3
-        },
-        {
-          "model_id": "M09_BARBELL_ASYMMETRIC",
-          "name": "M09 · Barbell Asimétrico",
-          "allocation_pct": 32.8,
-          "health_score": 61.6
+          "allocation_pct": 36.7,
+          "health_score": 57.7
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 23.6,
-          "health_score": 65.6
+          "allocation_pct": 32.6,
+          "health_score": 65.2
+        },
+        {
+          "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
+          "name": "M10 · Cobertura de Cola & Carry",
+          "allocation_pct": 30.7,
+          "health_score": 64.6
         }
       ]
     },
@@ -79,7 +77,7 @@
       "status": "OK",
       "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
       "evolved": false,
-      "version": "1.1.0"
+      "version": "1.0.2"
     }
   ]
 }

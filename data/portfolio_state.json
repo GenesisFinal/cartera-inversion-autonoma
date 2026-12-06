@@ -2,18 +2,18 @@
   "portfolio_name": "Alpha Argentina USD — Cartera Autónoma Multi-Agente",
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
-  "cash_usd": 1598.2327,
-  "positions_value_usd": 18182.1877,
-  "nav_usd": 19780.4204,
-  "peak_nav_usd": 196244.4496,
-  "current_drawdown_pct": -89.92,
-  "total_return_pct": -80.22,
-  "unrealized_pnl_usd": -41254.055,
-  "realized_pnl_usd": -38965.5231,
-  "cumulative_fees_usd": 461.8384,
+  "cash_usd": 1.2043,
+  "positions_value_usd": 99434.5614,
+  "nav_usd": 99435.7657,
+  "peak_nav_usd": 100000.0,
+  "current_drawdown_pct": -0.56,
+  "total_return_pct": -0.56,
+  "unrealized_pnl_usd": -564.222,
+  "realized_pnl_usd": 0.0,
+  "cumulative_fees_usd": 396.7961,
   "monthly_volume_by_broker_usd": {
-    "BALANZ": 10450.36,
-    "IOL": 136857.15,
+    "BALANZ": 5580.0,
+    "IOL": 94022.0,
     "CONSULTATIO": 0.0
   },
   "positions": {
@@ -22,219 +22,266 @@
       "name": "SPDR S&P 500 ETF (CEDEAR)",
       "asset_class": "CEDEAR_ETF",
       "broker": "IOL",
-      "quantity": 27.926585,
-      "avg_cost_usd": 734.266729,
-      "last_price_usd": 12.975,
-      "bid_usd": 12.94,
-      "ask_usd": 13.01,
-      "market_value_usd": 362.3474,
-      "unrealized_pnl_usd": -20143.2148,
-      "unrealized_pnl_pct": -98.23,
+      "quantity": 27.565507,
+      "avg_cost_usd": 734.024778,
+      "last_price_usd": 728.080017,
+      "bid_usd": 726.987897,
+      "ask_usd": 729.172137,
+      "market_value_usd": 20069.8948,
+      "unrealized_pnl_usd": -163.8704,
+      "unrealized_pnl_pct": -0.81,
       "models": [
         "M01"
       ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 1.83
-    },
-    "XLV": {
-      "id": "XLV",
-      "name": "Health Care Select Sector SPDR (CEDEAR)",
-      "asset_class": "CEDEAR_ETF",
-      "broker": "IOL",
-      "quantity": 35.234879,
-      "avg_cost_usd": 184.811121,
-      "last_price_usd": 6.785,
-      "bid_usd": 6.73,
-      "ask_usd": 6.84,
-      "market_value_usd": 239.0687,
-      "unrealized_pnl_usd": -6272.7288,
-      "unrealized_pnl_pct": -96.33,
-      "models": [
-        "M08"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 1.21
-    },
-    "BALANZ_AHORRO_USD": {
-      "id": "BALANZ_AHORRO_USD",
-      "name": "FCI Balanz Ahorro en Dólares - Clase A",
-      "asset_class": "FCI",
-      "broker": "BALANZ",
-      "quantity": 7.457451,
-      "avg_cost_usd": 1401.331227,
-      "last_price_usd": 1404.075,
-      "bid_usd": 1404.075,
-      "ask_usd": 1404.075,
-      "market_value_usd": 10470.8205,
-      "unrealized_pnl_usd": 20.4616,
-      "unrealized_pnl_pct": 0.2,
-      "models": [
-        "M08",
-        "M09"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 52.94
-    },
-    "AAPL": {
-      "id": "AAPL",
-      "name": "Apple Inc (CEDEAR)",
-      "asset_class": "CEDEAR_STOCK",
-      "broker": "IOL",
-      "quantity": 11.211999,
-      "avg_cost_usd": 360.088732,
-      "last_price_usd": 18.315,
-      "bid_usd": 18.24,
-      "ask_usd": 18.39,
-      "market_value_usd": 205.3478,
-      "unrealized_pnl_usd": -3831.9667,
-      "unrealized_pnl_pct": -94.91,
-      "models": [
-        "M09"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 1.04
-    },
-    "JPM": {
-      "id": "JPM",
-      "name": "JPMorgan Chase & Co (CEDEAR)",
-      "asset_class": "CEDEAR_STOCK",
-      "broker": "IOL",
-      "quantity": 12.447208,
-      "avg_cost_usd": 324.355025,
-      "last_price_usd": 22.54,
-      "bid_usd": 22.46,
-      "ask_usd": 22.62,
-      "market_value_usd": 280.5601,
-      "unrealized_pnl_usd": -3756.7544,
-      "unrealized_pnl_pct": -93.05,
-      "models": [
-        "M09"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 1.42
-    },
-    "LLY": {
-      "id": "LLY",
-      "name": "Eli Lilly and Co (CEDEAR)",
-      "asset_class": "CEDEAR_STOCK",
-      "broker": "IOL",
-      "quantity": 2.887107,
-      "avg_cost_usd": 1398.394425,
-      "last_price_usd": 26.94,
-      "bid_usd": 26.71,
-      "ask_usd": 27.17,
-      "market_value_usd": 77.7787,
-      "unrealized_pnl_usd": -3959.5357,
-      "unrealized_pnl_pct": -98.07,
-      "models": [
-        "M09"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 0.39
-    },
-    "V": {
-      "id": "V",
-      "name": "Visa Inc (CEDEAR)",
-      "asset_class": "CEDEAR_STOCK",
-      "broker": "IOL",
-      "quantity": 8.420897,
-      "avg_cost_usd": 431.415501,
-      "last_price_usd": 25.245,
-      "bid_usd": 25.06,
-      "ask_usd": 25.43,
-      "market_value_usd": 212.5855,
-      "unrealized_pnl_usd": -3420.32,
-      "unrealized_pnl_pct": -94.15,
-      "models": [
-        "M09"
-      ],
-      "opened_at": "2026-11-27T16:45:00-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 1.07
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 20.18
     },
     "EEM": {
       "id": "EEM",
       "name": "iShares MSCI Emerging Markets ETF (CEDEAR)",
       "asset_class": "CEDEAR_ETF",
       "broker": "IOL",
-      "quantity": 42.930303,
-      "avg_cost_usd": 12.652923,
-      "last_price_usd": 12.555,
-      "bid_usd": 12.5,
-      "ask_usd": 12.61,
-      "market_value_usd": 538.99,
-      "unrealized_pnl_usd": -4.2039,
-      "unrealized_pnl_pct": -0.77,
+      "quantity": 264.105782,
+      "avg_cost_usd": 59.469487,
+      "last_price_usd": 59.130001,
+      "bid_usd": 59.041306,
+      "ask_usd": 59.218696,
+      "market_value_usd": 15616.5752,
+      "unrealized_pnl_usd": -89.6602,
+      "unrealized_pnl_pct": -0.57,
       "models": [
         "M01"
       ],
-      "opened_at": "2026-12-02T11:28:53.893409-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 2.72
-    },
-    "SHY": {
-      "id": "SHY",
-      "name": "iShares 1-3 Year Treasury Bond ETF (USD Cash Proxy)",
-      "asset_class": "CEDEAR_ETF",
-      "broker": "IOL",
-      "quantity": 35.278566,
-      "avg_cost_usd": 81.404185,
-      "last_price_usd": 81.239998,
-      "bid_usd": 81.118138,
-      "ask_usd": 81.361858,
-      "market_value_usd": 2866.0306,
-      "unrealized_pnl_usd": -5.7923,
-      "unrealized_pnl_pct": -0.2,
-      "models": [
-        "ENSEMBLE"
-      ],
-      "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 14.49
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 15.71
     },
     "GLD": {
       "id": "GLD",
       "name": "SPDR Gold Shares ETF (CEDEAR)",
       "asset_class": "CEDEAR_ETF",
       "broker": "IOL",
-      "quantity": 397.106232,
-      "avg_cost_usd": 7.072814,
-      "last_price_usd": 7.375,
-      "bid_usd": 7.35,
-      "ask_usd": 7.4,
-      "market_value_usd": 2928.6585,
-      "unrealized_pnl_usd": 119.9999,
-      "unrealized_pnl_pct": 4.27,
+      "quantity": 36.496522,
+      "avg_cost_usd": 348.901737,
+      "last_price_usd": 346.910004,
+      "bid_usd": 346.389639,
+      "ask_usd": 347.430369,
+      "market_value_usd": 12661.0086,
+      "unrealized_pnl_usd": -72.6913,
+      "unrealized_pnl_pct": -0.57,
       "models": [
-        "M09"
-      ],
-      "opened_at": "2026-12-02T12:46:43.096066-03:00",
-      "last_updated": "2026-12-04T23:57:18.185855-03:00",
-      "weight_pct": 14.81
-    }
-  },
-  "pending_orders": [
-    {
-      "instrument_id": "GLD",
-      "side": "BUY",
-      "notional_usd": 1567.43,
-      "current_weight_pct": 14.81,
-      "target_weight_pct": 22.73,
-      "model_attribution": [
         "M01",
         "M09"
       ],
-      "rationale_note": "Se incrementa la posición en oro para mitigar la volatilidad global derivada de tasas elevadas en EE.UU. y asegurar cobertura frente a riesgos sistémicos locales.",
-      "queued_at": "2026-12-04T20:57:43.266301-03:00",
-      "scheduled_for_open": "2026-12-09T11:05:00-03:00"
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 12.73
+    },
+    "XLE": {
+      "id": "XLE",
+      "name": "Energy Select Sector SPDR (CEDEAR)",
+      "asset_class": "CEDEAR_ETF",
+      "broker": "IOL",
+      "quantity": 129.197398,
+      "avg_cost_usd": 63.271188,
+      "last_price_usd": 62.91,
+      "bid_usd": 62.815635,
+      "ask_usd": 63.004365,
+      "market_value_usd": 8127.8083,
+      "unrealized_pnl_usd": -46.6645,
+      "unrealized_pnl_pct": -0.57,
+      "models": [
+        "M08"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 8.17
+    },
+    "XLF": {
+      "id": "XLF",
+      "name": "Financial Select Sector SPDR (CEDEAR)",
+      "asset_class": "CEDEAR_ETF",
+      "broker": "IOL",
+      "quantity": 143.982429,
+      "avg_cost_usd": 56.7741,
+      "last_price_usd": 56.450001,
+      "bid_usd": 56.365326,
+      "ask_usd": 56.534676,
+      "market_value_usd": 8127.8083,
+      "unrealized_pnl_usd": -46.6646,
+      "unrealized_pnl_pct": -0.57,
+      "models": [
+        "M08"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 8.17
+    },
+    "XLV": {
+      "id": "XLV",
+      "name": "Health Care Select Sector SPDR (CEDEAR)",
+      "asset_class": "CEDEAR_ETF",
+      "broker": "IOL",
+      "quantity": 43.84404,
+      "avg_cost_usd": 186.444337,
+      "last_price_usd": 185.380005,
+      "bid_usd": 185.101935,
+      "ask_usd": 185.658075,
+      "market_value_usd": 8127.8084,
+      "unrealized_pnl_usd": -46.6646,
+      "unrealized_pnl_pct": -0.57,
+      "models": [
+        "M08"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 8.17
+    },
+    "BALANZ_AHORRO_USD": {
+      "id": "BALANZ_AHORRO_USD",
+      "name": "FCI Balanz Ahorro en Dólares - Clase A",
+      "asset_class": "FCI",
+      "broker": "BALANZ",
+      "quantity": 3.969293,
+      "avg_cost_usd": 1405.792,
+      "last_price_usd": 1405.792,
+      "bid_usd": 1405.792,
+      "ask_usd": 1405.792,
+      "market_value_usd": 5580.0003,
+      "unrealized_pnl_usd": 0.0,
+      "unrealized_pnl_pct": 0.0,
+      "models": [
+        "M08",
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 5.61
+    },
+    "YMCHO": {
+      "id": "YMCHO",
+      "name": "ON YPF S.A. Hard Dollar 9% 2026/2029",
+      "asset_class": "CORP_BOND_ON",
+      "broker": "IOL",
+      "quantity": 27126.647536,
+      "avg_cost_usd": 0.159587,
+      "last_price_usd": 0.15854,
+      "bid_usd": 0.157827,
+      "ask_usd": 0.159253,
+      "market_value_usd": 4300.6587,
+      "unrealized_pnl_usd": -28.4016,
+      "unrealized_pnl_pct": -0.66,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 4.33
+    },
+    "AAPL": {
+      "id": "AAPL",
+      "name": "Apple Inc (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 9.949971,
+      "avg_cost_usd": 347.363998,
+      "last_price_usd": 345.869995,
+      "bid_usd": 345.00532,
+      "ask_usd": 346.73467,
+      "market_value_usd": 3441.3964,
+      "unrealized_pnl_usd": -14.8653,
+      "unrealized_pnl_pct": -0.43,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 3.46
+    },
+    "JPM": {
+      "id": "JPM",
+      "name": "JPMorgan Chase & Co (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 10.827109,
+      "avg_cost_usd": 319.222976,
+      "last_price_usd": 317.850006,
+      "bid_usd": 317.055381,
+      "ask_usd": 318.644631,
+      "market_value_usd": 3441.3967,
+      "unrealized_pnl_usd": -14.8653,
+      "unrealized_pnl_pct": -0.43,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 3.46
+    },
+    "LLY": {
+      "id": "LLY",
+      "name": "Eli Lilly and Co (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 2.416592,
+      "avg_cost_usd": 1430.22129,
+      "last_price_usd": 1424.069946,
+      "bid_usd": 1420.509771,
+      "ask_usd": 1427.630121,
+      "market_value_usd": 3441.396,
+      "unrealized_pnl_usd": -14.8653,
+      "unrealized_pnl_pct": -0.43,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 3.46
+    },
+    "V": {
+      "id": "V",
+      "name": "Visa Inc (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 7.985234,
+      "avg_cost_usd": 432.831598,
+      "last_price_usd": 430.970001,
+      "bid_usd": 429.892576,
+      "ask_usd": 432.047426,
+      "market_value_usd": 3441.3963,
+      "unrealized_pnl_usd": -14.8653,
+      "unrealized_pnl_pct": -0.43,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 3.46
+    },
+    "XLK": {
+      "id": "XLK",
+      "name": "Technology Select Sector SPDR (CEDEAR)",
+      "asset_class": "CEDEAR_ETF",
+      "broker": "IOL",
+      "quantity": 19.012583,
+      "avg_cost_usd": 161.343519,
+      "last_price_usd": 160.809998,
+      "bid_usd": 160.568783,
+      "ask_usd": 161.051213,
+      "market_value_usd": 3057.4134,
+      "unrealized_pnl_usd": -10.1436,
+      "unrealized_pnl_pct": -0.33,
+      "models": [
+        "M09"
+      ],
+      "opened_at": "2026-12-04T16:45:00-03:00",
+      "last_updated": "2026-12-06T09:04:46.248916-03:00",
+      "weight_pct": 3.07
     }
-  ],
-  "created_at": "2026-11-27T16:45:00-03:00",
-  "last_valuation_at": "2026-12-04T23:57:18.185855-03:00"
+  },
+  "pending_orders": [],
+  "created_at": "2026-12-04T16:45:00-03:00",
+  "last_valuation_at": "2026-12-06T09:04:46.248916-03:00",
+  "price_anomalies_blocked": []
 }

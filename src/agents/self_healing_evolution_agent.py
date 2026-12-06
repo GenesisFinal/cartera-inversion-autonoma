@@ -149,6 +149,21 @@ class SelfHealingEvolutionAgent:
             "detail": f"{len(portfolio_state.get('positions', {}))} posiciones activas | NAV=${nav:,.2f} USD.",
         })
 
+        # 11. Price scale sanity check (no CEDEAR ratio or ARS/USD mismatch)
+        val_blocked = portfolio_state.get("price_anomalies_blocked", [])
+        snap_blocked = snapshot.get("price_anomalies_blocked", [])
+        scale_ok = len(val_blocked) == 0 and len(snap_blocked) == 0
+        checks.append({
+            "id": "CHK_11_PRICE_SANITY",
+            "name": "Sanidad de Escala de Precios (Sin Descalce CEDEAR/FX)",
+            "passed": scale_ok,
+            "detail": (
+                "Sin anomalías ni saltos de escala entre fuentes USD/BYMA."
+                if scale_ok
+                else f"Anomalías bloqueadas: {val_blocked + snap_blocked}"
+            ),
+        })
+
         passed_count = sum(1 for c in checks if c["passed"])
         return {
             "checked_at": now_art().isoformat(),
