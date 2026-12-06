@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-06T09:06:07.722457-03:00",
-  "passed_count": 11,
-  "total_checks": 11,
+  "checked_at": "2026-12-06T09:13:41.568086-03:00",
+  "passed_count": 12,
+  "total_checks": 12,
   "all_passed": true,
   "checks": [
     {
@@ -69,6 +69,12 @@
       "name": "Sanidad de Escala de Precios (Sin Descalce CEDEAR/FX)",
       "passed": true,
       "detail": "Sin anomalías ni saltos de escala entre fuentes USD/BYMA."
+    },
+    {
+      "id": "CHK_12_ANTI_CHURN_WHIPSAW",
+      "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
+      "passed": true,
+      "detail": "13 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
     }
   ]
 }

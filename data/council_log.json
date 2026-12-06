@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T09:06:07.725446-03:00",
+  "run_at": "2026-12-06T09:13:41.579508-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo actual se ve agravado por tasas del Tesoro estadounidense en máximos del 5.02% y un riesgo país elevado en 923 puntos básicos. A pesar de este contexto global adverso y la caída de activos digitales, el sector litífero local muestra resiliencia con anuncios de inversión estratégica.",
+      "narrative_es": "El régimen defensivo actual, marcado por un rendimiento del Tesoro estadounidense en 5.02% y un riesgo país elevado en 923 puntos básicos, exige extrema cautela en activos argentinos denominados en dólares. La dinámica cambiaria muestra una brecha contenida, pero el contexto externo adverso y la volatilidad global limitan la expansión de riesgos en el corto plazo.",
       "key_risks": [
-        "Compresión de valuaciones globales ante tasas de UST 10Y en 5.02%",
-        "Volatilidad cambiaria y persistencia del riesgo país en niveles restrictivos"
+        "Tasas de interés globales persistentemente altas (US10Y en 5.02%) presionando la valuación de emergentes.",
+        "Persistencia de un riesgo país elevado (923 pb) que restringe el acceso soberano y corporativo al financiamiento externo."
       ],
       "opportunity_sectors": [
-        "Minería de litio",
-        "Energía y Oil & Gas"
+        "Minería y Litio (impulsado por inversiones estructurales y proyectos de escala como Lithium Argentina).",
+        "Energía y Oil & Gas (activos con generación de flujo en dólares y cobertura natural frente a la macro local)."
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",

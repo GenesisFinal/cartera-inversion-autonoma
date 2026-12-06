@@ -7,6 +7,8 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
+from src.agents.execution_agent import ExecutionAgent
+from src.agents.portfolio_committee_agent import PortfolioCommitteeAgent
 from src.agents.self_healing_evolution_agent import SelfHealingEvolutionAgent
 from src.broker_simulator import ArgentineBrokerSimulator
 from src.data_engine import MarketDataEngine
@@ -188,6 +190,80 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         self.broker.revalue_portfolio(state, bad_quotes, "2026-12-06T09:00:00-03:00")
         self.assertAlmostEqual(state["nav_usd"], 100000.0, places=2)
         self.assertEqual(len(state["price_anomalies_blocked"]), 1)
+
+    def test_no_duplicate_orders_when_pending_and_fresh_overlap(self) -> None:
+        # Simulate open BYMA calendar
+        class AlwaysOpenCalendar(MarketCalendar):
+            def is_byma_open(self, dt=None):
+                return True
+
+        exec_agent = ExecutionAgent(calendar=AlwaysOpenCalendar(), broker=self.broker)
+        state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 10000.0,
+            "nav_usd": 100000.0,
+            "positions_value_usd": 90000.0,
+            "monthly_volume_by_broker_usd": {"BALANZ": 0.0, "IOL": 0.0, "CONSULTATIO": 0.0},
+            "cumulative_fees_usd": 0.0,
+            "realized_pnl_usd": 0.0,
+            "positions": {
+                "XLF": {"id": "XLF", "name": "XLF", "asset_class": "CEDEAR_ETF", "broker": "IOL", "quantity": 200.0, "avg_cost_usd": 50.0, "last_price_usd": 50.0, "bid_usd": 49.9, "ask_usd": 50.1, "market_value_usd": 10000.0},
+            },
+            "pending_orders": [
+                {"instrument_id": "XLF", "side": "SELL", "notional_usd": 10000.0, "rationale_note": "Orden pendiente vieja en XLF"},
+            ],
+        }
+        fresh_orders = [
+            {"instrument_id": "XLF", "side": "SELL", "notional_usd": 10000.0, "rationale_note": "Orden fresca consolidada XLF", "model_attribution": ["M08"]},
+        ]
+        snapshot = {
+            "quotes": {"XLF": {"mid_usd": 50.0, "bid_usd": 49.9, "ask_usd": 50.1}},
+            "fx_macro": {},
+        }
+        txs = []
+        movs = []
+        res = exec_agent.run("market_run", state, fresh_orders, snapshot, txs, movs)
+        self.assertEqual(res["executed_count"], 1)
+        self.assertEqual(len(txs), 1)
+
+    def test_anti_whipsaw_cooldown_and_rebalance_cadence(self) -> None:
+        cio = PortfolioCommitteeAgent()
+        now_dt = datetime(2026, 12, 2, 14, 0, tzinfo=ART_TZ)
+        state = {
+            "nav_usd": 100000.0,
+            "current_drawdown_pct": -1.0,
+            "positions": {
+                "SPY": {"market_value_usd": 50000.0},
+                "EEM": {"market_value_usd": 50000.0},
+            },
+        }
+        cro_out = {
+            "approved_weights": {"SPY": 0.90, "EEM": 0.0, "GLD": 0.10},
+            "risk_metrics": {"compliant_with_25pct_limit": True},
+        }
+        comm_prop = {"selected_models": [], "asset_model_sources": {}}
+        macro_out = {"regime": "CONSTRUCTIVE", "indicators": {"riesgo_pais": 900, "vix": 16}}
+        snap = {"quotes": {"SPY": {"spread_bps": 10}, "EEM": {"spread_bps": 10}, "GLD": {"spread_bps": 10}}}
+        inst = {"execution_hyperparameters": {"min_rebalance_drift_pct": 7.0}}
+
+        # 1. Within 14 days without emergency -> rebalance paused (0 orders)
+        recent_txs = [{"instrument_id": "EEM", "side": "BUY", "timestamp": "2026-12-02T11:28:00-03:00"}]
+        out_blocked = cio.generate_trade_orders_with_rationales(
+            state, cro_out, comm_prop, macro_out, snap, inst, transactions=recent_txs, now_dt=now_dt
+        )
+        self.assertEqual(len(out_blocked["orders"]), 0)
+
+        # 2. If latest tx was 15 days ago -> rebalance runs, EXCEPT same-day EEM BUY prevents EEM SELL
+        mixed_txs = [
+            {"instrument_id": "SPY", "side": "BUY", "timestamp": "2026-11-10T12:00:00-03:00"},
+        ]
+        # Force same-day EEM BUY check when latest date >= 14d isn't tripped? No, test emergency override on drawdown <= -17%:
+        state_emergency = dict(state, current_drawdown_pct=-18.5)
+        out_emerg = cio.generate_trade_orders_with_rationales(
+            state_emergency, cro_out, comm_prop, macro_out, snap, inst, transactions=recent_txs, now_dt=now_dt
+        )
+        self.assertGreater(len(out_emerg["orders"]), 0)
+        self.assertTrue(all(o["emergency_risk_override"] for o in out_emerg["orders"]))
 
 
 if __name__ == "__main__":

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Dict, List
 
 from src.agents.llm_client import GeminiCouncilClient
-from src.utils import load_config
+from src.utils import ART_TZ, load_config, now_art
 
 
 class PortfolioCommitteeAgent:
@@ -16,6 +17,7 @@ class PortfolioCommitteeAgent:
 
     def __init__(self) -> None:
         self.universe = {x["id"]: x for x in load_config("universe.json").get("instruments", [])}
+        self.portfolio_cfg = load_config("portfolio_config.json")
 
     def propose_target_portfolio(
         self,
@@ -81,15 +83,71 @@ class PortfolioCommitteeAgent:
         snapshot: Dict[str, Any],
         instructions: Dict[str, Any],
         llm: GeminiCouncilClient | None = None,
+        transactions: List[Dict[str, Any]] | None = None,
+        now_dt: datetime | None = None,
     ) -> Dict[str, Any]:
-        """Compute delta orders applying anti-churn deadband and craft human-readable rationale notes."""
+        """Compute delta orders applying rebalance cadence, anti-whipsaw cooldown, and deadband."""
         approved_w: Dict[str, float] = cro_out["approved_weights"]
         nav = float(portfolio_state.get("nav_usd", 100000.0))
         positions = portfolio_state.get("positions", {})
         quotes = snapshot.get("quotes", {})
         hp = instructions.get("execution_hyperparameters", {})
-        deadband = float(hp.get("min_rebalance_drift_pct", 3.0)) / 100.0
+        deadband = float(hp.get("min_rebalance_drift_pct", 7.0)) / 100.0
+        guardrails = self.portfolio_cfg.get("risk_guardrails", {})
+        min_rebal_days = int(guardrails.get("min_days_between_rebalances", 14))
+        cooldown_days = int(guardrails.get("min_asset_cooldown_days", 7))
         is_initial_deploy = len(positions) == 0
+        ref_now = now_dt or now_art()
+
+        emergency_override = (
+            float(portfolio_state.get("current_drawdown_pct", 0.0)) <= float(guardrails.get("drawdown_alert_pct", -17.0))
+            or not cro_out.get("risk_metrics", {}).get("compliant_with_25pct_limit", True)
+            or macro_out.get("regime") == "CRISIS"
+        )
+
+        tx_list = transactions or []
+        if not is_initial_deploy and not emergency_override and tx_list:
+            latest_dt = None
+            for tx in tx_list:
+                try:
+                    dt = datetime.fromisoformat(str(tx["timestamp"]))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=ART_TZ)
+                    if latest_dt is None or dt > latest_dt:
+                        latest_dt = dt
+                except Exception:
+                    continue
+            if latest_dt is not None:
+                days_since = (ref_now.astimezone(ART_TZ).date() - latest_dt.astimezone(ART_TZ).date()).days
+                if days_since < min_rebal_days:
+                    remaining = min_rebal_days - days_since
+                    return {
+                        "agent_id": self.agent_id,
+                        "role": self.role_name,
+                        "status": "OK",
+                        "selected_models": committee_proposal["selected_models"],
+                        "orders": [],
+                        "summary": (
+                            f"Rebalanceo pausado por ventana anti-churn (última operación hace {days_since} días; "
+                            f"faltan {remaining} días para el próximo ciclo de {min_rebal_days}d; sin alertas de riesgo CRO)."
+                        ),
+                    }
+
+        # Build per-asset recent trade map for 7-day anti-whipsaw cooldown
+        recent_asset_trades: Dict[str, List[Dict[str, Any]]] = {}
+        for tx in tx_list:
+            try:
+                dt = datetime.fromisoformat(str(tx["timestamp"]))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=ART_TZ)
+                age_days = (ref_now.astimezone(ART_TZ).date() - dt.astimezone(ART_TZ).date()).days
+                if age_days <= cooldown_days:
+                    recent_asset_trades.setdefault(tx["instrument_id"], []).append({
+                        "side": tx["side"],
+                        "age_days": age_days,
+                    })
+            except Exception:
+                continue
 
         # Current weights
         curr_w = {iid: float(pos["market_value_usd"]) / max(nav, 1e-9) for iid, pos in positions.items()}
@@ -106,14 +164,21 @@ class PortfolioCommitteeAgent:
             cw = float(curr_w.get(iid, 0.0))
             dw = tw - cw
 
-            # Anti-churn filter unless initial deploy or full exit
+            # Anti-churn deadband (avoid turning over <5% residual weights)
             if not is_initial_deploy:
-                if abs(dw) < deadband and not (tw == 0.0 and cw > 0.005):
+                if abs(dw) < deadband and not (tw == 0.0 and cw >= 0.05):
                     continue
             if abs(dw * nav) < 250.0:
                 continue
 
             side = "BUY" if dw > 0 else "SELL"
+
+            # Per-asset cooldown: block same-day repeat or opposite-side trade within 7 days unless emergency CRO override
+            if not is_initial_deploy and not emergency_override:
+                recents = recent_asset_trades.get(iid, [])
+                if any(r["age_days"] == 0 or (r["side"] != side and r["age_days"] < cooldown_days) for r in recents):
+                    continue
+
             notional_usd = abs(dw) * nav
             inst = self.universe.get(iid, {})
             models_list = sorted(set(model_sources.get(iid, ["ENSEMBLE"])))
@@ -146,6 +211,7 @@ class PortfolioCommitteeAgent:
                 "current_weight_pct": round(cw * 100.0, 2),
                 "target_weight_pct": round(tw * 100.0, 2),
                 "model_attribution": models_list,
+                "emergency_risk_override": emergency_override,
                 "rationale_note": rationale,
             })
 

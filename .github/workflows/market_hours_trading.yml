@@ -2,14 +2,16 @@ name: Rueda BYMA - Ejecución Autónoma de Cartera
 
 on:
   schedule:
-    # 11:35 ART (14:35 UTC), 14:15 ART (17:15 UTC), 16:35 ART (19:35 UTC) Lunes a Viernes
-    - cron: '35 14 * * 1-5'
+    # 14:15 ART (17:15 UTC) Lunes a Viernes - Ventana óptima con BYMA y NYSE/Nasdaq abiertos
     - cron: '15 17 * * 1-5'
-    - cron: '35 19 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: portfolio-state-write
+  cancel-in-progress: false
 
 jobs:
   market-hours-run:

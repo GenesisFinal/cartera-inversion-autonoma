@@ -164,6 +164,30 @@ class SelfHealingEvolutionAgent:
             ),
         })
 
+        # 12. Anti-churn / same-day whipsaw & duplicate order integrity
+        seen_minute_asset = set()
+        dup_execs: List[str] = []
+        day_sides: Dict[tuple, set] = {}
+        for tx in transactions:
+            ts_str = str(tx.get("timestamp", ""))
+            key_min = (ts_str[:16], tx.get("instrument_id"))
+            if key_min in seen_minute_asset:
+                dup_execs.append(f"{tx.get('instrument_id')}@{ts_str[:16]}")
+            seen_minute_asset.add(key_min)
+            day_sides.setdefault((ts_str[:10], tx.get("instrument_id")), set()).add(tx.get("side"))
+        whipsaws = [f"{iid}@{day}" for (day, iid), sides in day_sides.items() if "BUY" in sides and "SELL" in sides]
+        anti_churn_ok = len(dup_execs) == 0 and len(whipsaws) == 0
+        checks.append({
+            "id": "CHK_12_ANTI_CHURN_WHIPSAW",
+            "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
+            "passed": anti_churn_ok,
+            "detail": (
+                f"{len(transactions)} transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
+                if anti_churn_ok
+                else f"Duplicados={dup_execs}, Whipsaws={whipsaws}"
+            ),
+        })
+
         passed_count = sum(1 for c in checks if c["passed"])
         return {
             "checked_at": now_art().isoformat(),

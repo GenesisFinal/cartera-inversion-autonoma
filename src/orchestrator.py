@@ -118,7 +118,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         instructions=instructions,
     )
 
-    if mode in ("bootstrap", "market_run", "weekly_evolve") or len(portfolio_state.get("positions", {})) == 0:
+    if mode in ("bootstrap", "market_run") or len(portfolio_state.get("positions", {})) == 0:
         ag5_orders = ag5.generate_trade_orders_with_rationales(
             portfolio_state=portfolio_state,
             cro_out=ag4,
@@ -127,6 +127,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
             snapshot=snapshot,
             instructions=instructions,
             llm=llm,
+            transactions=transactions,
         )
         orders_to_send = ag5_orders["orders"]
     else:
@@ -136,7 +137,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
             "status": "OK",
             "selected_models": committee_prop["selected_models"],
             "orders": [],
-            "summary": "Modo EOD Review: valuación de cierre sin generar nuevas órdenes fuera de rueda.",
+            "summary": f"Modo {mode}: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
         }
         orders_to_send = []
 

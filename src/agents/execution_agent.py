@@ -46,14 +46,16 @@ class ExecutionAgent:
         new_movements: List[Dict[str, Any]] = []
         pending_orders = list(portfolio_state.get("pending_orders", []))
 
-        # Combine queued pending orders (when market opens) with newly approved orders
-        work_orders = []
-        if can_execute_now and pending_orders:
-            work_orders.extend(pending_orders)
+        # Never stack stale pending_orders on top of freshly computed delta orders
+        work_orders_map: Dict[str, Dict[str, Any]] = {}
+        if can_execute_now:
+            source_orders = orders if orders else pending_orders
             pending_orders = []
-        work_orders.extend(orders)
+            for o in source_orders:
+                work_orders_map[o["instrument_id"]] = dict(o)
+        work_orders = list(work_orders_map.values()) if can_execute_now else list(orders)
 
-        if not work_orders:
+        if not work_orders and not (can_execute_now is False and orders):
             self.broker.revalue_portfolio(portfolio_state, quotes, now_art().isoformat())
             return {
                 "agent_id": self.agent_id,
@@ -67,7 +69,7 @@ class ExecutionAgent:
             }
 
         if not can_execute_now:
-            # Strictly respect real BYMA operating hours: queue orders for next open
+            # Strictly respect real BYMA operating hours: queue orders for next open (1 per instrument)
             existing_ids = {o["instrument_id"]: o for o in pending_orders}
             for o in orders:
                 o_copy = dict(o)
@@ -90,18 +92,30 @@ class ExecutionAgent:
                 ),
             }
 
+        # Same-day opposite-side anti-whipsaw guard inside ExecutionDesk
+        exec_day = exec_ts[:10]
+        same_day_sides: Dict[str, set] = {}
+        for t in transactions:
+            if str(t.get("timestamp", ""))[:10] == exec_day:
+                same_day_sides.setdefault(t["instrument_id"], set()).add(t["side"])
+
         # Execute SELLs first, then BUYs
         work_orders.sort(key=lambda o: (0 if o["side"] == "SELL" else 1, -float(o.get("notional_usd", 0.0))))
         session_fees = 0.0
         for o in work_orders:
             iid = o["instrument_id"]
+            side = o["side"].upper()
+            prior_sides = same_day_sides.get(iid, set())
+            if not o.get("emergency_risk_override", False):
+                if (side == "BUY" and "SELL" in prior_sides) or (side == "SELL" and "BUY" in prior_sides) or (side in prior_sides):
+                    continue
             q = quotes.get(iid)
             if not q:
                 continue
             tx, movs = self.broker.execute_order(
                 portfolio_state=portfolio_state,
                 instrument_id=iid,
-                side=o["side"],
+                side=side,
                 notional_usd=float(o["notional_usd"]),
                 quote=q,
                 rationale_note=o["rationale_note"],
@@ -113,6 +127,7 @@ class ExecutionAgent:
             if tx:
                 executed_txs.append(tx)
                 transactions.append(tx)
+                same_day_sides.setdefault(iid, set()).add(side)
                 new_movements.extend(movs)
                 movements.extend(movs)
                 session_fees += float(tx["total_cost_usd"])

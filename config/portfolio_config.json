@@ -19,7 +19,9 @@
     "max_argentina_risk_weight_pct": 35.0,
     "min_cash_and_mm_floor_pct": 3.0,
     "min_rebalance_drift_deadband_pct": 3.0,
-    "min_expected_alpha_cost_multiple": 2.5
+    "min_expected_alpha_cost_multiple": 2.5,
+    "min_days_between_rebalances": 14,
+    "min_asset_cooldown_days": 7
   },
   "broker_routing_mode": "best_execution",
   "primary_broker": "BALANZ",
