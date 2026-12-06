@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T09:13:41.579508-03:00",
+  "run_at": "2026-12-06T09:15:07.329610-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo actual, marcado por un rendimiento del Tesoro estadounidense en 5.02% y un riesgo país elevado en 923 puntos básicos, exige extrema cautela en activos argentinos denominados en dólares. La dinámica cambiaria muestra una brecha contenida, pero el contexto externo adverso y la volatilidad global limitan la expansión de riesgos en el corto plazo.",
+      "narrative_es": "El régimen defensivo y el rendimiento de los bonos del Tesoro estadounidense en el 5.02% exigen cautela extrema en nuestra cartera en dólares. Localmente, el riesgo país en 923 puntos básicos y una brecha cambiaria contenida reflejan estabilidad transitoria pero escaso margen para riesgos soberanos agresivos.",
       "key_risks": [
-        "Tasas de interés globales persistentemente altas (US10Y en 5.02%) presionando la valuación de emergentes.",
-        "Persistencia de un riesgo país elevado (923 pb) que restringe el acceso soberano y corporativo al financiamiento externo."
+        "Tasas de interés globales elevadas presionando la valuación de activos emergentes y de riesgo",
+        "Volatilidad en la dinámica de deuda soberana argentina con un riesgo país persistentemente alto"
       ],
       "opportunity_sectors": [
-        "Minería y Litio (impulsado por inversiones estructurales y proyectos de escala como Lithium Argentina).",
-        "Energía y Oil & Gas (activos con generación de flujo en dólares y cobertura natural frente a la macro local)."
+        "Litio y minería con proyectos estratégicos de inversión extranjera",
+        "Activos dolarizados de corto plazo con cobertura cambiaria"
       ]
     },
     {
