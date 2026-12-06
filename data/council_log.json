@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T09:04:46.293570-03:00",
+  "run_at": "2026-12-06T09:06:07.725446-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -21,13 +21,13 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo y las tasas de EE.UU. en máximos exigen cautela frente a la volatilidad global y el riesgo país local en 923 puntos. A pesar de esto, se observan oportunidades específicas en sectores estratégicos de recursos naturales y proyectos con financiamiento internacional en Argentina.",
+      "narrative_es": "El régimen defensivo actual se ve agravado por tasas del Tesoro estadounidense en máximos del 5.02% y un riesgo país elevado en 923 puntos básicos. A pesar de este contexto global adverso y la caída de activos digitales, el sector litífero local muestra resiliencia con anuncios de inversión estratégica.",
       "key_risks": [
-        "Tasas de EE.UU. elevadas con US10Y en 5.02% presionando a los activos de riesgo.",
-        "Riesgo país elevado en 923 pb limitando el acceso a financiamiento internacional soberano."
+        "Compresión de valuaciones globales ante tasas de UST 10Y en 5.02%",
+        "Volatilidad cambiaria y persistencia del riesgo país en niveles restrictivos"
       ],
       "opportunity_sectors": [
-        "Litio y Minería",
+        "Minería de litio",
         "Energía y Oil & Gas"
       ]
     },
