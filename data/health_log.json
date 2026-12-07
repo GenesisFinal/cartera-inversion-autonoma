@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T09:15:07.280880-03:00",
+  "checked_at": "2026-12-07T00:59:02.084974-03:00",
   "passed_count": 12,
   "total_checks": 12,
   "all_passed": true,
@@ -50,13 +50,13 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +6.18 pp | vs Dow +11.98 pp | vs Nasdaq +0.44 pp."
+      "detail": "Alpha neto: vs S&P500 +17.85 pp | vs Dow +22.96 pp | vs Nasdaq +12.88 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
       "name": "Integridad de Instrucciones Evolutivas y Priors",
       "passed": true,
-      "detail": "Versión v1.0.2 | 10 modelos | suma priors=1.000."
+      "detail": "Versión v1.1.0 | 10 modelos | suma priors=1.000."
     },
     {
       "id": "CHK_10_PORTFOLIO_ACTIVE",

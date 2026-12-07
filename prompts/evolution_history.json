@@ -27,5 +27,16 @@
     "changes": [
       "Deadband elevado 7.0% -> 7.5% para reducir arrastre de comisiones (5.11%)."
     ]
+  },
+  {
+    "version": "1.1.0",
+    "timestamp": "2026-12-07T00:59:02.084466-03:00",
+    "trigger": "WEEKLY_EVOLVE",
+    "summary": "[Auto-Aprendizaje v1.1.0] El ensemble demuestra un rendimiento superior al S&P500 con menor volatilidad y un estricto control de riesgo, destacando el modelo de fuerza relativa sectorial por su alta eficiencia y bajo drawdown.",
+    "ensemble_cagr_pct": 18.69,
+    "ensemble_worst_1y_pct": 12.65,
+    "changes": [
+      "Recalibración bayesiana de pesos hacia líderes: M08 (22.1% CAGR), M01 (14.5% CAGR), M04 (11.5% CAGR)."
+    ]
   }
 ]

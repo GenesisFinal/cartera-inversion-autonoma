@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-06T09:15:07.329610-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-07T00:59:02.086541-03:00",
+  "mode": "weekly_evolve",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 13.96% | Peor 1Y: 6.67%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 18.69% | Peor 1Y: 12.65%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,21 +21,21 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.7 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo y el rendimiento de los bonos del Tesoro estadounidense en el 5.02% exigen cautela extrema en nuestra cartera en dólares. Localmente, el riesgo país en 923 puntos básicos y una brecha cambiaria contenida reflejan estabilidad transitoria pero escaso margen para riesgos soberanos agresivos.",
+      "narrative_es": "El régimen defensivo actual se ve agravado por un rendimiento del Tesoro estadounidense en el 5.02% y un riesgo país elevado en 923 puntos básicos, lo que limita el acceso al financiamiento externo. En el plano local, la estabilidad cambiaria con una brecha contenida en 0.34% convive con un entorno internacional volátil y tasas altas que presionan los activos de riesgo.",
       "key_risks": [
-        "Tasas de interés globales elevadas presionando la valuación de activos emergentes y de riesgo",
-        "Volatilidad en la dinámica de deuda soberana argentina con un riesgo país persistentemente alto"
+        "Tasas de interés de EE.UU. sostenidas en niveles elevados (US10Y en 5.02%)",
+        "Alto costo de financiamiento soberano reflejado en un riesgo país superior a los 900 puntos"
       ],
       "opportunity_sectors": [
-        "Litio y minería con proyectos estratégicos de inversión extranjera",
-        "Activos dolarizados de corto plazo con cobertura cambiaria"
+        "Litio y minería con proyectos estratégicos en desarrollo",
+        "Activos de renta fija en USD con retornos atractivos por compresión de spreads"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -15.90% (límite -25.0%). Volatilidad anualizada: 10.04% | Riesgo Argentina: 3.1%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.48% (límite -25.0%). Volatilidad anualizada: 10.20% | Riesgo Argentina: 2.7%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Modo weekly_evolve: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
-        {
-          "model_id": "M01_DUAL_MOMENTUM_GEM",
-          "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 36.7,
-          "health_score": 57.7
-        },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 32.6,
-          "health_score": 65.2
+          "allocation_pct": 38.9,
+          "health_score": 75.5
+        },
+        {
+          "model_id": "M01_DUAL_MOMENTUM_GEM",
+          "name": "M01 · Dual Momentum Global (GEM)",
+          "allocation_pct": 34.1,
+          "health_score": 57.8
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 30.7,
-          "health_score": 64.6
+          "allocation_pct": 27.1,
+          "health_score": 62.8
         }
       ]
     },
@@ -75,9 +75,9 @@
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
-      "evolved": false,
-      "version": "1.0.2"
+      "summary": "Instrucciones evolucionadas a v1.1.0. [Auto-Aprendizaje v1.1.0] El ensemble demuestra un rendimiento superior al S&P500 con menor volatilidad y un estricto control de riesgo, destacando el modelo de fuerza relativa sectorial por su alta eficiencia y bajo drawdown.",
+      "evolved": true,
+      "version": "1.1.0"
     }
   ]
 }
