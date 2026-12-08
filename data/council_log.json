@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-08T02:42:55.778722-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-08T04:10:03.357902-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 23.3 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto global de alta volatilidad, marcado por tasas de los Treasuries al 5% y correcciones en Wall Street. Localmente, los bonos soberanos sufren retrocesos y el riesgo país repunta hacia los 923 puntos, reflejando cautela en los activos argentinos.",
+      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto de alta volatilidad global con el rendimiento del Tesoro estadounidense en el 5% y el S&P 500 operando por debajo de su media de 200 ruedas. A nivel local, los bonos argentinos muestran retrocesos en Wall Street y el riesgo país repunta hasta los 923 puntos básicos, reflejando cautela en la plaza financiera.",
       "key_risks": [
-        "Aumento de tasas en EE.UU. con el rendimiento del bono a 10 años en 5%",
-        "Mayor volatilidad y caída en los activos locales con compresión de precios en Wall Street"
+        "Aumento sostenido de las tasas de interés globales y presión sobre la deuda soberana argentina.",
+        "Compresión de múltiplos en mercados internacionales bajo el régimen DEFENSIVE."
       ],
       "opportunity_sectors": [
-        "Energía y Petróleo",
-        "Renta Fija en USD de Corto Plazo"
+        "Energía y Oil & Gas con cobertura de flujos en dólares.",
+        "Activos de renta fija soberana corta con retornos atractivos ante el castigo actual."
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 4 días; faltan 10 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
