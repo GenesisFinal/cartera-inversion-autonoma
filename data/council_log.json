@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-08T04:10:03.357902-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-08T23:40:55.608699-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-07."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-08."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M10, M01, M04. Ensemble CAGR: 13.05% | Peor 1Y: 2.57%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 16.36% | Peor 1Y: 9.77%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 23.3 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 21.8 | Riesgo País 951 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto de alta volatilidad global con el rendimiento del Tesoro estadounidense en el 5% y el S&P 500 operando por debajo de su media de 200 ruedas. A nivel local, los bonos argentinos muestran retrocesos en Wall Street y el riesgo país repunta hasta los 923 puntos básicos, reflejando cautela en la plaza financiera.",
+      "narrative_es": "El régimen defensivo se consolida ante tasas del Tesoro en 5% y un VIX elevado, mientras el mercado argentino muestra tensiones con un riesgo país en 951 puntos. Los inversores incrementan la cobertura en bonos soberanos ante la persistente volatilidad cambiaria.",
       "key_risks": [
-        "Aumento sostenido de las tasas de interés globales y presión sobre la deuda soberana argentina.",
-        "Compresión de múltiplos en mercados internacionales bajo el régimen DEFENSIVE."
+        "Aumento sostenido de los rendimientos globales en EE. UU.",
+        "Ampliación del riesgo país y mayores necesidades de cobertura local"
       ],
       "opportunity_sectors": [
-        "Energía y Oil & Gas con cobertura de flujos en dólares.",
-        "Activos de renta fija soberana corta con retornos atractivos ante el castigo actual."
+        "Renta fija soberana con cobertura en dólares",
+        "Activos de refugio de baja beta"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -15.66% (límite -25.0%). Volatilidad anualizada: 10.07% | Riesgo Argentina: 3.2%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.71% (límite -25.0%). Volatilidad anualizada: 10.63% | Riesgo Argentina: 2.9%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 4 días; faltan 10 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
       "selected_models": [
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 36.5,
+          "health_score": 71.2
+        },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 39.1,
-          "health_score": 61.5
+          "allocation_pct": 34.1,
+          "health_score": 59.9
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 32.1,
-          "health_score": 66.2
-        },
-        {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 28.8,
-          "health_score": 59.4
+          "allocation_pct": 29.4,
+          "health_score": 65.7
         }
       ]
     },
