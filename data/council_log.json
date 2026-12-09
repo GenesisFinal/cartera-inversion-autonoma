@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-08T23:40:55.608699-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-09T02:55:06.552496-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 21.8 | Riesgo País 951 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo se consolida ante tasas del Tesoro en 5% y un VIX elevado, mientras el mercado argentino muestra tensiones con un riesgo país en 951 puntos. Los inversores incrementan la cobertura en bonos soberanos ante la persistente volatilidad cambiaria.",
+      "narrative_es": "El régimen defensivo actual se ve agravado por un rendimiento del Tesoro estadounidense en el 5% y un VIX elevado en 21.83, lo que presuja un entorno adverso para activos de riesgo globales. En Argentina, el riesgo país en 951 puntos básicos y la brecha cambiaria negativa reflejan tensiones macroeconómicas locales bajo una compresión de liquidez en dólares.",
       "key_risks": [
-        "Aumento sostenido de los rendimientos globales en EE. UU.",
-        "Ampliación del riesgo país y mayores necesidades de cobertura local"
+        "Aumento de tasas globales con US10Y en 5% afectando la valuación de activos de riesgo y deuda emergente.",
+        "Riesgo país elevado en 951 bps limitando el acceso a financiamiento internacional para la Argentina."
       ],
       "opportunity_sectors": [
-        "Renta fija soberana con cobertura en dólares",
-        "Activos de refugio de baja beta"
+        "Renta fija soberana argentina de corta duración ante potenciales rebotes técnicos por compresión de spreads.",
+        "Activos defensivos en dólares con alta liquidez y baja correlación con el S&P 500."
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 4 días; faltan 10 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
