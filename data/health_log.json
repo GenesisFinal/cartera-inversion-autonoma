@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T03:55:48.389169-03:00",
+  "checked_at": "2026-12-10T06:46:56.868728-03:00",
   "passed_count": 12,
   "total_checks": 12,
   "all_passed": true,
@@ -50,7 +50,7 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +15.13 pp | vs Dow +19.59 pp | vs Nasdaq +10.66 pp."
+      "detail": "Alpha neto: vs S&P500 +15.05 pp | vs Dow +19.51 pp | vs Nasdaq +10.58 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
