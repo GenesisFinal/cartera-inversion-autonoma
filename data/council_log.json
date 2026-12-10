@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-09T02:55:06.552496-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-10T03:55:48.401160-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-08."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-09."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M10, M01. Ensemble CAGR: 16.36% | Peor 1Y: 9.77%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.31% | Peor 1Y: 8.91%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 21.8 | Riesgo País 951 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 20.7 | Riesgo País 898 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo actual se ve agravado por un rendimiento del Tesoro estadounidense en el 5% y un VIX elevado en 21.83, lo que presuja un entorno adverso para activos de riesgo globales. En Argentina, el riesgo país en 951 puntos básicos y la brecha cambiaria negativa reflejan tensiones macroeconómicas locales bajo una compresión de liquidez en dólares.",
+      "narrative_es": "El régimen defensivo persiste en un contexto de tasas estadounidenses elevadas y alta volatilidad global, mientras que a nivel local los bonos soberanos continúan en el foco por la compresión del riesgo país y el atractivo de Vaca Muerta. La brecha cambiaria se mantiene comprimida, pero la caída de la actividad industrial sugiere prudencia en la asignación de liquidez en dólares.",
       "key_risks": [
-        "Aumento de tasas globales con US10Y en 5% afectando la valuación de activos de riesgo y deuda emergente.",
-        "Riesgo país elevado en 951 bps limitando el acceso a financiamiento internacional para la Argentina."
+        "Sostenibilidad de tasas altas en EE.UU. (US10Y en 4.94%) afectando activos de riesgo.",
+        "Contracción de la actividad industrial y debilidad en ciertos sectores de la economía real local."
       ],
       "opportunity_sectors": [
-        "Renta fija soberana argentina de corta duración ante potenciales rebotes técnicos por compresión de spreads.",
-        "Activos defensivos en dólares con alta liquidez y baja correlación con el S&P 500."
+        "Energía y Oil & Gas (Vaca Muerta / Infraestructura de exportación)",
+        "Bono soberano en USD (arbitraje por compresión de Riesgo País)"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.71% (límite -25.0%). Volatilidad anualizada: 10.63% | Riesgo Argentina: 2.9%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -15.70% (límite -25.0%). Volatilidad anualizada: 9.70% | Riesgo Argentina: 3.2%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 6 días; faltan 8 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.5,
-          "health_score": 71.2
-        },
-        {
-          "model_id": "M01_DUAL_MOMENTUM_GEM",
-          "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 34.1,
-          "health_score": 59.9
+          "allocation_pct": 36.4,
+          "health_score": 67.8
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 29.4,
+          "allocation_pct": 32.1,
           "health_score": 65.7
+        },
+        {
+          "model_id": "M01_DUAL_MOMENTUM_GEM",
+          "name": "M01 · Dual Momentum Global (GEM)",
+          "allocation_pct": 31.5,
+          "health_score": 54.1
         }
       ]
     },
