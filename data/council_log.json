@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-11T05:34:12.252238-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-11T07:58:14.470906-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -19,16 +19,16 @@
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 27.7 | Riesgo País 911 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 26.1 | Riesgo País 911 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo se consolida ante un mercado global afectado por ventas masivas, un VIX elevado en 27.67 y tasas de los US10Y cerca del 4.93%. A nivel local, el riesgo país en 911 puntos y la estabilidad de los dólares financieros contrastan con catalizadores positivos como las nuevas inversiones bajo el régimen RIGI en Vaca Muerta.",
+      "narrative_es": "El régimen defensivo se consolida ante un VIX elevado en 26.09 y tasas de EE. UU. en 4.93%, mientras Wall Street sufre una ola de ventas masiva y el dólar global toca máximos. Localmente, el riesgo país en 911 puntos y los dólares financieros estables reflejan un clima de cautela y selectividad.",
       "key_risks": [
-        "Aversión al riesgo global y fortaleza global del dólar que presionan los activos emergentes.",
-        "Riesgo país elevado en 911 puntos básicos que limita el acceso soberano y corporativo a los mercados internacionales de crédito."
+        "Aumento sostenido de tasas globales y fortaleza del dólar afectando activos de riesgo.",
+        "Persistencia de la compresión en los bonos soberanos argentinos (riesgo país en 911 bps)."
       ],
       "opportunity_sectors": [
-        "Energía y Oil & Gas (impulsado por inversiones RIGI en Vaca Muerta)",
-        "Agroindustria y fertilizantes (con proyectos estratégicos de exportación y sustitución de importaciones)"
+        "Energía y Gas (Infraestructura y proyectos en Patagonia)",
+        "Agroindustria y Fertilizantes (Proyectos de urea y exportación regional)"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 7 días; faltan 7 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
