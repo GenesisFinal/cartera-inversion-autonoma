@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T06:46:56.868728-03:00",
+  "checked_at": "2026-12-11T05:34:12.250376-03:00",
   "passed_count": 12,
   "total_checks": 12,
   "all_passed": true,
@@ -8,7 +8,7 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$1.20 + Pos=$99,442.89 vs NAV=$99,444.10 (Δ=$0.0002)"
+      "detail": "Cash=$1.20 + Pos=$96,761.56 vs NAV=$96,762.77 (Δ=$0.0000)"
     },
     {
       "id": "CHK_02_BID_ASK",
@@ -26,7 +26,7 @@
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
       "passed": true,
-      "detail": "Peor escenario proyectado/histórico: -19.51% (tope -25.00%)."
+      "detail": "Peor escenario proyectado/histórico: -19.50% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
@@ -50,7 +50,7 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +15.05 pp | vs Dow +19.51 pp | vs Nasdaq +10.58 pp."
+      "detail": "Alpha neto: vs S&P500 +15.77 pp | vs Dow +20.35 pp | vs Nasdaq +11.58 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "13 posiciones activas | NAV=$99,444.10 USD."
+      "detail": "13 posiciones activas | NAV=$96,762.77 USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",

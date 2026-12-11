@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-10T06:46:56.871635-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-11T05:34:12.252238-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-10."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-11."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.24% | Peor 1Y: 8.93%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 16.04% | Peor 1Y: 7.93%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 21.5 | Riesgo País 898 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 27.7 | Riesgo País 911 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto internacional complejo, marcado por tasas de los Treasuries en 4.94% y un S&P 500 operando por debajo de su media de 200 ruedas. A nivel local, el riesgo país en 898 puntos básicos y la estabilidad de las brechas cambiarias reflejan un mercado cauto pero atento a los flujos de inversión real y anuncios estructurales de mediano plazo.",
+      "narrative_es": "El régimen defensivo se consolida ante un mercado global afectado por ventas masivas, un VIX elevado en 27.67 y tasas de los US10Y cerca del 4.93%. A nivel local, el riesgo país en 911 puntos y la estabilidad de los dólares financieros contrastan con catalizadores positivos como las nuevas inversiones bajo el régimen RIGI en Vaca Muerta.",
       "key_risks": [
-        "Aumento sostenido de la tasa de los Treasuries (US10Y en 4.94%) afectando el apetito por riesgo emergente",
-        "Recesión de la economía real local y contracción industrial reportada en octubre"
+        "Aversión al riesgo global y fortaleza global del dólar que presionan los activos emergentes.",
+        "Riesgo país elevado en 911 puntos básicos que limita el acceso soberano y corporativo a los mercados internacionales de crédito."
       ],
       "opportunity_sectors": [
-        "Energía y Gas",
-        "Minería"
+        "Energía y Oil & Gas (impulsado por inversiones RIGI en Vaca Muerta)",
+        "Agroindustria y fertilizantes (con proyectos estratégicos de exportación y sustitución de importaciones)"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.29% (límite -25.0%). Volatilidad anualizada: 10.27% | Riesgo Argentina: 3.2%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.13% (límite -25.0%). Volatilidad anualizada: 10.25% | Riesgo Argentina: 3.3%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 7 días; faltan 7 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.3,
-          "health_score": 67.8
+          "allocation_pct": 36.4,
+          "health_score": 66.4
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 32.0,
-          "health_score": 65.7
+          "allocation_pct": 32.9,
+          "health_score": 64.6
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 31.8,
-          "health_score": 54.8
+          "allocation_pct": 30.7,
+          "health_score": 52.6
         }
       ]
     },
