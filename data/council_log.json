@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-12T05:48:13.317980-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-12T08:14:11.275902-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M09, M08, M10. Ensemble CAGR: 15.43% | Peor 1Y: 7.38%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 15.47% | Peor 1Y: 7.04%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen DEFENSIVE | VIX 23.2 | Riesgo País 923 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo defensivo y el aumento de la tasa del Tesoro estadounidense a 4.88% reflejan un entorno externo adverso y mayor volatilidad global. Localmente, a pesar de que el riesgo país se ubica en 923 puntos básicos y el Tesoro renueva exitosamente el 90% de sus vencimientos, la compresión de la brecha y el rally previo exigen máxima cautela. La estrategia prioriza la liquidez en dólares y la cobertura frente a un escenario internacional contractivo.",
+      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto global de tasas de los US10Y elevadas al 4.88% y alta volatilidad (VIX en 23.25). A nivel local, el Tesoro logró renovar gran parte de los vencimientos mientras el riesgo país se ubica en 923 puntos básicos, consolidando una dinámica financiera desafiante pero con selectas oportunidades corporativas.",
       "key_risks": [
-        "Aumento sostenido de la tasa del US10Y por encima del 4.8% generando salidas de flujos emergentes.",
-        "Riesgo de refinanciación y menor demanda estacional de pesos ante los próximos vencimientos del Tesoro."
+        "Alta volatilidad global y persistencia de tasas altas en Estados Unidos",
+        "Presión sobre la liquidez local y los desafíos de refinanciación del Tesoro"
       ],
       "opportunity_sectors": [
-        "Servicios Públicos y Energía (con movimientos corporativos recientes como Edenor/MetroGas)",
-        "Obligaciones Negociables (ONs) corporativas en USD con retornos atractivos y bajo riesgo sistémico"
+        "Energía y Gas",
+        "Servicios Públicos y Regulados"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 8 días; faltan 6 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
