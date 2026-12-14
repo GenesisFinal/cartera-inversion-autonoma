@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "last_updated": "2026-12-07T00:59:02.083962-03:00",
+  "version": "1.2.0",
+  "last_updated": "2026-12-14T07:26:28.802950-03:00",
   "objective": "Superar en USD netos de comisiones, derechos de mercado, IVA y spreads bid/ask a los tres benchmarks (S&P 500, Dow Jones Industrial y Nasdaq Composite), operando exclusivamente activos regulados en Argentina vía Balanz, IOL o Consultatio, manteniendo la peor pérdida anual proyectada y realizada estrictamente dentro del límite del -25.0%.",
   "model_priors": {
     "M08_SECTOR_RELATIVE_STRENGTH": 0.2571,
@@ -54,8 +54,8 @@
     "Priorizar líderes de momentum y calidad en CEDEARs (AVGO, GOOGL, AAPL, LLY, V, JPM, NVDA, MSFT) y ETFs XLK/QQQ/XLE cuando la tendencia de 200 días sea alcista y el VIX se mantenga controlado.",
     "Rotar tácticamente hacia activos argentinos de alto carry o alfa (YMCHO, PNDCD, GD30D, AL30D, YPF, VIST) únicamente cuando el Riesgo País muestre compresión y la tendencia sea positiva, respetando el tope del 35% de riesgo argentino.",
     "Evitar sobreoperación (churn) por costos argentinos: rebalancear trimestralmente salvo quiebres severos de tendencia y exigir desvío mínimo >= 7.0% por especie.",
-    "[Auto-Aprendizaje v1.0.1] Priorizar la asignación hacia modelos de fortaleza relativa sectorial para maximizar el Sharpe y mitigar el drawdown, controlando el impacto de las comisiones.",
     "[Auto-Aprendizaje v1.0.2] Aumentar el deadband al 7.5% mitiga el arrastre por comisiones del 5.11% priorizando modelos con baja rotación como M08.",
-    "[Auto-Aprendizaje v1.1.0] El ensemble demuestra un rendimiento superior al S&P500 con menor volatilidad y un estricto control de riesgo, destacando el modelo de fuerza relativa sectorial por su alta eficiencia y bajo drawdown."
+    "[Auto-Aprendizaje v1.1.0] El ensemble demuestra un rendimiento superior al S&P500 con menor volatilidad y un estricto control de riesgo, destacando el modelo de fuerza relativa sectorial por su alta eficiencia y bajo drawdown.",
+    "[Auto-Aprendizaje v1.2.0] El ensamble demuestra una robusta generación de alfa superior al S&P 500 y Dow Jones con un control estricto del drawdown, validando la preservación de los priors actuales del modelo."
   ]
 }

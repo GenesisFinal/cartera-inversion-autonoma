@@ -38,5 +38,16 @@
     "changes": [
       "Recalibración bayesiana de pesos hacia líderes: M08 (22.1% CAGR), M01 (14.5% CAGR), M04 (11.5% CAGR)."
     ]
+  },
+  {
+    "version": "1.2.0",
+    "timestamp": "2026-12-14T07:26:28.803570-03:00",
+    "trigger": "WEEKLY_EVOLVE",
+    "summary": "[Auto-Aprendizaje v1.2.0] El ensamble demuestra una robusta generación de alfa superior al S&P 500 y Dow Jones con un control estricto del drawdown, validando la preservación de los priors actuales del modelo.",
+    "ensemble_cagr_pct": 18.1,
+    "ensemble_worst_1y_pct": 8.01,
+    "changes": [
+      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 17.45% vs base 18.10%)."
+    ]
   }
 ]
