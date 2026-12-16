@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-16T06:32:03.591846-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-16T20:27:33.722464-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
@@ -13,29 +13,29 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M06, M02. Ensemble CAGR: 17.58% | Peor 1Y: 8.83%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M06, M02. Ensemble CAGR: 17.16% | Peor 1Y: 8.10%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 24.2 | Riesgo País 971 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 23.8 | Riesgo País 947 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen defensivo global y la suba de tasas del Tesoro estadounidense a 4.86% contrastan con la compresión del riesgo país argentino hacia los 971 puntos y la renovación del swap con EE.UU. gestionada por Caputo. En el plano local, la economía muestra incipientes señales de salida de la recesión técnica, aunque la compresión de la brecha cambiaria y la volatilidad en Wall Street exigen cautela en la asignación de dólares.",
+      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto de alta volatilidad global, con tasas de los US10Y en 4.89% y el S&P 500 operando bajo su SMA200. A nivel local, el riesgo país en 947 puntos y los dólares financieros estables contrastan con catalizadores positivos en Vaca Muerta y grandes inversiones corporativas en infraestructura.",
       "key_risks": [
-        "Aumento de tasas globales y volatilidad en el S&P 500 bajo un régimen defensivo.",
-        "Sostenibilidad de la recuperación económica local frente a un contexto financiero internacional adverso."
+        "Aumento sostenido de las tasas de los bonos del Tesoro estadounidense (US10Y) afectando activos de riesgo",
+        "Restricciones de liquidez y persistencia del riesgo país elevado que limitan el acceso al mercado de capitales"
       ],
       "opportunity_sectors": [
-        "Bonos soberanos en dólares (hard dollar) ante la compresión del riesgo país.",
-        "Servicios profesionales y tecnología orientados a la exportación con salarios competitivos en dólares."
+        "Energía y Oil & Gas",
+        "Infraestructura y Petroquímica"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.49% (límite -25.0%). Volatilidad anualizada: 10.35% | Riesgo Argentina: 3.0%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.67% (límite -25.0%). Volatilidad anualizada: 10.81% | Riesgo Argentina: 3.0%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 12 días; faltan 2 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.2,
-          "health_score": 70.6
+          "allocation_pct": 35.3,
+          "health_score": 69.4
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 33.9,
-          "health_score": 59.8
+          "allocation_pct": 34.9,
+          "health_score": 60.9
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
           "allocation_pct": 29.8,
-          "health_score": 65.5
+          "health_score": 65.1
         }
       ]
     },
