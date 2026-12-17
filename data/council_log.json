@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-16T20:27:33.722464-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-16T22:49:43.511794-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,18 +13,18 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M06, M02. Ensemble CAGR: 17.16% | Peor 1Y: 8.10%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M10, M08. Ensemble CAGR: 12.09% | Peor 1Y: 4.50%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 23.8 | Riesgo País 947 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene defensivo en un contexto de alta volatilidad global, con tasas de los US10Y en 4.89% y el S&P 500 operando bajo su SMA200. A nivel local, el riesgo país en 947 puntos y los dólares financieros estables contrastan con catalizadores positivos en Vaca Muerta y grandes inversiones corporativas en infraestructura.",
+      "summary": "Régimen CRISIS | VIX 23.8 | Riesgo País 947 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "CRISIS",
+      "narrative_es": "El régimen cuantitativo de crisis, combinado con un rendimiento del US10Y en 4.89% y un riesgo país elevado en 947 puntos básicos, exige máxima cautela en la asignación de activos en USD. A pesar de este contexto adverso, la economía real muestra resiliencia a través de catalizadores clave como el desarrollo energético en Vaca Muerta y grandes inversiones en infraestructura como el proyecto de Pampa Energía. La estrategia prioriza la preservación de capital en un entorno de alta volatilidad internacional y compresión de múltiplos en mercados desarrollados.",
       "key_risks": [
-        "Aumento sostenido de las tasas de los bonos del Tesoro estadounidense (US10Y) afectando activos de riesgo",
-        "Restricciones de liquidez y persistencia del riesgo país elevado que limitan el acceso al mercado de capitales"
+        "Aumento sostenido de las tasas de interés en Estados Unidos (US10Y en 4.89%) que presiona a la baja los activos de riesgo globales.",
+        "Persistencia del riesgo país elevado (947 pb) que limita el acceso genuino de Argentina a los mercados internacionales de crédito."
       ],
       "opportunity_sectors": [
         "Energía y Oil & Gas",
@@ -35,7 +35,7 @@
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -16.67% (límite -25.0%). Volatilidad anualizada: 10.81% | Riesgo Argentina: 3.0%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -5.04% (límite -25.0%). Volatilidad anualizada: 5.01% | Riesgo Argentina: 7.2%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 12 días; faltan 2 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 35.3,
-          "health_score": 69.4
+          "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
+          "name": "M10 · Cobertura de Cola & Carry",
+          "allocation_pct": 51.6,
+          "health_score": 65.6
+        },
+        {
+          "model_id": "M07_ALL_WEATHER_RISK_PARITY",
+          "name": "M07 · All-Weather Risk Parity",
+          "allocation_pct": 27.9,
+          "health_score": 54.2
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 34.9,
-          "health_score": 60.9
-        },
-        {
-          "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
-          "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 29.8,
-          "health_score": 65.1
+          "allocation_pct": 20.5,
+          "health_score": 56.9
         }
       ]
     },
