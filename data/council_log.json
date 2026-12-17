@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-16T22:49:43.511794-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-17T18:17:26.119603-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-16."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-17."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M10, M08. Ensemble CAGR: 12.09% | Peor 1Y: 4.50%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 13.51% | Peor 1Y: 5.93%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CRISIS | VIX 23.8 | Riesgo País 947 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "CRISIS",
-      "narrative_es": "El régimen cuantitativo de crisis, combinado con un rendimiento del US10Y en 4.89% y un riesgo país elevado en 947 puntos básicos, exige máxima cautela en la asignación de activos en USD. A pesar de este contexto adverso, la economía real muestra resiliencia a través de catalizadores clave como el desarrollo energético en Vaca Muerta y grandes inversiones en infraestructura como el proyecto de Pampa Energía. La estrategia prioriza la preservación de capital en un entorno de alta volatilidad internacional y compresión de múltiplos en mercados desarrollados.",
+      "summary": "Régimen DEFENSIVE | VIX 20.2 | Riesgo País 877 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "DEFENSIVE",
+      "narrative_es": "El régimen cuantitativo defensivo y las tasas de los Treasuries en máximos de 4,97% exigen cautela en activos globales, a pesar del repunte tecnológico en Wall Street. En el plano local, el ingreso de desembolsos del FMI y la aclaración oficial sobre el uso del swap sostienen la estabilidad cambiaria con una brecha contenida, mientras el riesgo país se ubica en 877 puntos básicos.",
       "key_risks": [
-        "Aumento sostenido de las tasas de interés en Estados Unidos (US10Y en 4.89%) que presiona a la baja los activos de riesgo globales.",
-        "Persistencia del riesgo país elevado (947 pb) que limita el acceso genuino de Argentina a los mercados internacionales de crédito."
+        "Alta volatilidad global y tasas de interés en EE.UU. elevadas afectando los flujos hacia mercados emergentes.",
+        "Incertidumbre política y económica de cara al sendero electoral hacia 2027 en Argentina."
       ],
       "opportunity_sectors": [
-        "Energía y Oil & Gas",
-        "Infraestructura y Petroquímica"
+        "Energía y Petróleo & Gas",
+        "Renta Fija soberana en USD de corto plazo"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -5.04% (límite -25.0%). Volatilidad anualizada: 5.01% | Riesgo Argentina: 7.2%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.45% (límite -25.0%). Volatilidad anualizada: 12.44% | Riesgo Argentina: 3.0%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,25 +43,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 13 días; faltan 1 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
       "selected_models": [
-        {
-          "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
-          "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 51.6,
-          "health_score": 65.6
-        },
-        {
-          "model_id": "M07_ALL_WEATHER_RISK_PARITY",
-          "name": "M07 · All-Weather Risk Parity",
-          "allocation_pct": 27.9,
-          "health_score": 54.2
-        },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 20.5,
-          "health_score": 56.9
+          "allocation_pct": 38.1,
+          "health_score": 64.3
+        },
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 32.3,
+          "health_score": 66.4
+        },
+        {
+          "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
+          "name": "M10 · Cobertura de Cola & Carry",
+          "allocation_pct": 29.6,
+          "health_score": 65.5
         }
       ]
     },
