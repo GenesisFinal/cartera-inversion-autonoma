@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T18:17:26.116643-03:00",
+  "checked_at": "2026-12-17T21:44:56.853919-03:00",
   "passed_count": 12,
   "total_checks": 12,
   "all_passed": true,
@@ -8,7 +8,7 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$1.20 + Pos=$96,741.52 vs NAV=$96,742.72 (Δ=$0.0001)"
+      "detail": "Cash=$1.20 + Pos=$96,742.19 vs NAV=$96,743.39 (Δ=$0.0001)"
     },
     {
       "id": "CHK_02_BID_ASK",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "13 posiciones activas | NAV=$96,742.72 USD."
+      "detail": "13 posiciones activas | NAV=$96,743.39 USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",

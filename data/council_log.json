@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-17T18:17:26.119603-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-17T21:44:56.856263-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -19,16 +19,16 @@
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 20.2 | Riesgo País 877 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 20.4 | Riesgo País 877 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo defensivo y las tasas de los Treasuries en máximos de 4,97% exigen cautela en activos globales, a pesar del repunte tecnológico en Wall Street. En el plano local, el ingreso de desembolsos del FMI y la aclaración oficial sobre el uso del swap sostienen la estabilidad cambiaria con una brecha contenida, mientras el riesgo país se ubica en 877 puntos básicos.",
+      "narrative_es": "El régimen cuantitativo defensivo y las tasas de EE.UU. en 4.97% exigen cautela, a pesar de la aprobación del Presupuesto 2027 y el alivio temporal en las reservas del BCRA por desembolsos del FMI. La compresión del riesgo país a 877 puntos básicos contrasta con la caída de reservas por pagos previos y la presión sobre la liquidez local.",
       "key_risks": [
-        "Alta volatilidad global y tasas de interés en EE.UU. elevadas afectando los flujos hacia mercados emergentes.",
-        "Incertidumbre política y económica de cara al sendero electoral hacia 2027 en Argentina."
+        "Caída de reservas netas del BCRA tras pagos al FMI y tensiones de liquidez local",
+        "Volatilidad externa por tasas altas en EE.UU. (US10Y en 4.97%) y régimen de mercado defensivo"
       ],
       "opportunity_sectors": [
-        "Energía y Petróleo & Gas",
-        "Renta Fija soberana en USD de corto plazo"
+        "Bancos argentinos",
+        "Energía y Oil & Gas"
       ]
     },
     {
@@ -43,7 +43,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 13 días; faltan 1 días para el próximo ciclo de 14d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
