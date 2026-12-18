@@ -702,5 +702,275 @@
       "M09"
     ],
     "rationale_note": "Exposición selectiva al sector tecnológico para capturar eficiencias estructurales bajo una gestión prudente de riesgos."
+  },
+  {
+    "tx_id": "TX-20261218-8338B8",
+    "timestamp": "2026-12-18T16:51:24.035785-03:00",
+    "side": "SELL",
+    "instrument_id": "EEM",
+    "instrument_name": "iShares MSCI Emerging Markets ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 264.105782,
+    "mid_price_usd": 57.185001,
+    "bid_price_usd": 57.137767,
+    "ask_price_usd": 57.232236,
+    "execution_price_usd": 57.137767,
+    "gross_usd": 15090.4146,
+    "commission_usd": 15.0904,
+    "byma_fee_usd": 7.5452,
+    "iva_usd": 4.7535,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 12.4748,
+    "total_cost_usd": 27.3891,
+    "net_cash_impact_usd": 15063.0255,
+    "net_usd": 15063.0255,
+    "realized_pnl_usd": -643.2098,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 75.5144,
+        "byma_fee_usd": 7.5514,
+        "iva_usd": 17.4438,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 100.5097,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 15.1029,
+        "byma_fee_usd": 7.5514,
+        "iva_usd": 4.7574,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 27.4117,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 75.5144,
+        "byma_fee_usd": 7.5514,
+        "iva_usd": 17.4438,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 100.5097,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "ENSEMBLE"
+    ],
+    "rationale_note": "Desinversión total en mercados emergentes para mitigar riesgos globales derivados de tasas estadounidenses elevadas y tensiones financieras."
+  },
+  {
+    "tx_id": "TX-20261218-7B9C0D",
+    "timestamp": "2026-12-18T16:51:24.035785-03:00",
+    "side": "SELL",
+    "instrument_id": "GLD",
+    "instrument_name": "SPDR Gold Shares ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 29.803839,
+    "mid_price_usd": 334.700012,
+    "bid_price_usd": 334.226746,
+    "ask_price_usd": 335.173278,
+    "execution_price_usd": 334.226746,
+    "gross_usd": 9961.24,
+    "commission_usd": 9.9612,
+    "byma_fee_usd": 4.9806,
+    "iva_usd": 3.1378,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 14.1051,
+    "total_cost_usd": 18.0797,
+    "net_cash_impact_usd": 9943.1603,
+    "net_usd": 9943.1603,
+    "realized_pnl_usd": -455.4508,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 49.8062,
+        "byma_fee_usd": 4.9806,
+        "iva_usd": 11.5052,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 66.2921,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 9.9612,
+        "byma_fee_usd": 4.9806,
+        "iva_usd": 3.1378,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 18.0797,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 49.8062,
+        "byma_fee_usd": 4.9806,
+        "iva_usd": 11.5052,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 66.2921,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M10"
+    ],
+    "rationale_note": "Reducción táctica de la exposición a oro para capitalizar liquidez y reasignar capital hacia sectores tecnológicos de mayor resiliencia."
+  },
+  {
+    "tx_id": "TX-20261218-1B8483",
+    "timestamp": "2026-12-18T16:51:24.035785-03:00",
+    "side": "SELL",
+    "instrument_id": "SPY",
+    "instrument_name": "SPDR S&P 500 ETF (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 9.535101,
+    "mid_price_usd": 726.75,
+    "bid_price_usd": 726.386625,
+    "ask_price_usd": 727.113375,
+    "execution_price_usd": 726.386625,
+    "gross_usd": 6926.17,
+    "commission_usd": 6.9262,
+    "byma_fee_usd": 3.4631,
+    "iva_usd": 2.1817,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 3.4648,
+    "total_cost_usd": 12.571,
+    "net_cash_impact_usd": 6913.599,
+    "net_usd": 6913.599,
+    "realized_pnl_usd": -85.4016,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 34.6309,
+        "byma_fee_usd": 3.4631,
+        "iva_usd": 7.9997,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 46.0937,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 6.9262,
+        "byma_fee_usd": 3.4631,
+        "iva_usd": 2.1817,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 12.571,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 34.6309,
+        "byma_fee_usd": 3.4631,
+        "iva_usd": 7.9997,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 46.0937,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Disminución de posiciones en el S&P 500 para ajustar la cartera a un perfil defensivo ante vencimientos récord y volatilidad en Wall Street."
+  },
+  {
+    "tx_id": "TX-20261218-043FC2",
+    "timestamp": "2026-12-18T16:51:24.035785-03:00",
+    "side": "BUY",
+    "instrument_id": "XLK",
+    "instrument_name": "Technology Select Sector SPDR (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 81.209192,
+    "mid_price_usd": 167.848999,
+    "bid_price_usd": 167.413599,
+    "ask_price_usd": 168.284399,
+    "execution_price_usd": 168.284399,
+    "gross_usd": 13666.24,
+    "commission_usd": 13.6662,
+    "byma_fee_usd": 6.8331,
+    "iva_usd": 4.3049,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 35.3585,
+    "total_cost_usd": 24.8042,
+    "net_cash_impact_usd": -13691.0442,
+    "net_usd": 13691.0442,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 68.3312,
+        "byma_fee_usd": 6.8331,
+        "iva_usd": 15.7845,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 90.9488,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 13.6662,
+        "byma_fee_usd": 6.8331,
+        "iva_usd": 4.3049,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 24.8042,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 68.3312,
+        "byma_fee_usd": 6.8331,
+        "iva_usd": 15.7845,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 90.9488,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Incremento de la asignación en el sector tecnológico (XLK) para capturar valor y posicionarse estratégicamente frente a caídas recientes."
+  },
+  {
+    "tx_id": "TX-20261218-D3F0A0",
+    "timestamp": "2026-12-18T16:51:24.035785-03:00",
+    "side": "BUY",
+    "instrument_id": "QQQ",
+    "instrument_name": "Invesco QQQ Trust Nasdaq 100 (CEDEAR)",
+    "asset_class": "CEDEAR_ETF",
+    "broker": "IOL",
+    "quantity": 11.068825,
+    "mid_price_usd": 676.440002,
+    "bid_price_usd": 676.101782,
+    "ask_price_usd": 676.778222,
+    "execution_price_usd": 676.778222,
+    "gross_usd": 7491.14,
+    "commission_usd": 7.4911,
+    "byma_fee_usd": 3.7456,
+    "iva_usd": 2.3597,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 3.7437,
+    "total_cost_usd": 13.5964,
+    "net_cash_impact_usd": -7504.7364,
+    "net_usd": 7504.7364,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 37.4557,
+        "byma_fee_usd": 3.7456,
+        "iva_usd": 8.6523,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 49.8535,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 7.4911,
+        "byma_fee_usd": 3.7456,
+        "iva_usd": 2.3597,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 13.5964,
+        "effective_bps": 18.15
+      },
+      "CONSULTATIO": {
+        "commission_usd": 37.4557,
+        "byma_fee_usd": 3.7456,
+        "iva_usd": 8.6523,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 49.8535,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M01"
+    ],
+    "rationale_note": "Compra focalizada en el ETF Nasdaq 100 para aprovechar precios de entrada atractivos en líderes tecnológicos dentro de un marco de cautela."
   }
 ]

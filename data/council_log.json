@@ -1,41 +1,41 @@
 {
-  "run_at": "2026-12-17T21:44:56.856263-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-18T16:51:24.148933-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-17."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-18."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 13.51% | Peor 1Y: 5.93%."
+      "summary": "Auditoría neta de costos completada (534 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 14.14% | Peor 1Y: 5.93%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen DEFENSIVE | VIX 20.4 | Riesgo País 877 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen DEFENSIVE | VIX 17.8 | Riesgo País 816 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "DEFENSIVE",
-      "narrative_es": "El régimen cuantitativo defensivo y las tasas de EE.UU. en 4.97% exigen cautela, a pesar de la aprobación del Presupuesto 2027 y el alivio temporal en las reservas del BCRA por desembolsos del FMI. La compresión del riesgo país a 877 puntos básicos contrasta con la caída de reservas por pagos previos y la presión sobre la liquidez local.",
+      "narrative_es": "El régimen defensivo se consolida ante tasas estadounidenses elevadas y tensiones en Wall Street por vencimientos récord y caídas tecnológicas. En el plano local, la aprobación de normas clave en el Senado y los ambiciosos anuncios de inversión en GNL de YPF ofrecen un contrapeso optimista pese al alto riesgo país.",
       "key_risks": [
-        "Caída de reservas netas del BCRA tras pagos al FMI y tensiones de liquidez local",
-        "Volatilidad externa por tasas altas en EE.UU. (US10Y en 4.97%) y régimen de mercado defensivo"
+        "Tasa de los US10Y en niveles restrictivos cercanos al 5%",
+        "Alta volatilidad y presión bajista en los mercados globales de renta variable"
       ],
       "opportunity_sectors": [
-        "Bancos argentinos",
-        "Energía y Oil & Gas"
+        "Energía y Oil & Gas (YPF y proyectos RIGI)",
+        "Deuda soberana y corporativa en USD (captura de tasa con cobertura)"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.45% (límite -25.0%). Volatilidad anualizada: 12.44% | Riesgo Argentina: 3.0%.",
+      "summary": "Dictamen CRO: APROBADO. Pérdida máxima proyectada (peor escenario anual): -19.58% (límite -25.0%). Volatilidad anualizada: 12.45% | Riesgo Argentina: 2.9%.",
       "decision": "APROBADO",
       "notes": []
     },
@@ -43,24 +43,24 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 5 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 38.1,
-          "health_score": 64.3
+          "allocation_pct": 38.5,
+          "health_score": 65.1
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 32.3,
-          "health_score": 66.4
+          "allocation_pct": 32.4,
+          "health_score": 67.0
         },
         {
           "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
           "name": "M10 · Cobertura de Cola & Carry",
-          "allocation_pct": 29.6,
+          "allocation_pct": 29.0,
           "health_score": 65.5
         }
       ]
@@ -69,7 +69,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "summary": "Ejecutadas 5 órdenes en horario válido BYMA (2026-12-18T16:51 ART) vía IOL a precios reales Ask/Bid. Costos totales: $96.44 USD."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
