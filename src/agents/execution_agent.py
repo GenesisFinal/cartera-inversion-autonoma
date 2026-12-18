@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Dict, List
 
 from src.broker_simulator import ArgentineBrokerSimulator
 from src.market_calendar import MarketCalendar
-from src.utils import now_art
+from src.utils import ART_TZ, now_art
 
 
 class ExecutionAgent:
@@ -32,15 +33,34 @@ class ExecutionAgent:
         transactions: List[Dict[str, Any]],
         movements: List[Dict[str, Any]],
         routing_mode: str = "best_execution",
+        now_dt: datetime | None = None,
     ) -> Dict[str, Any]:
-        cal_status = self.calendar.status_summary()
+        ref_now = (now_dt.replace(tzinfo=ART_TZ) if (now_dt and now_dt.tzinfo is None) else (now_dt.astimezone(ART_TZ) if now_dt else now_art()))
+        cal_status = self.calendar.status_summary(ref_now)
         is_open = cal_status["is_byma_open"]
         quotes = snapshot.get("quotes", {})
         fx_macro = snapshot.get("fx_macro", {})
 
-        # Bootstrap initializes the simulated account at the most recent valid BYMA closing session
-        can_execute_now = is_open or (mode == "bootstrap" and len(transactions) == 0)
-        exec_ts = now_art().isoformat() if is_open else cal_status["last_valid_session_art"]
+        # Allow execution when:
+        # 1. Inside live BYMA operating hours (11:00-17:00 ART, Mon-Fri, non-holiday)
+        # 2. Initial bootstrap deploy (stamped at last valid BYMA closing session)
+        # 3. Delayed GitHub Actions cron on a valid BYMA trading day within 18h of last close (stamped at 16:45 ART)
+        delayed_cron_fill = False
+        last_sess = datetime.fromisoformat(cal_status["last_valid_session_art"])
+        age_since_last_sess_s = (ref_now - last_sess).total_seconds()
+        if is_open:
+            can_execute_now = True
+            exec_ts = ref_now.isoformat()
+        elif mode == "bootstrap" and len(transactions) == 0:
+            can_execute_now = True
+            exec_ts = cal_status["last_valid_session_art"]
+        elif mode == "market_run" and cal_status["is_trading_day"] and 0 <= age_since_last_sess_s <= 18 * 3600:
+            can_execute_now = True
+            delayed_cron_fill = True
+            exec_ts = cal_status["last_valid_session_art"]
+        else:
+            can_execute_now = False
+            exec_ts = cal_status["last_valid_session_art"]
 
         executed_txs: List[Dict[str, Any]] = []
         new_movements: List[Dict[str, Any]] = []
@@ -136,18 +156,20 @@ class ExecutionAgent:
         self.broker.revalue_portfolio(portfolio_state, quotes, now_art().isoformat())
 
         brokers_used = sorted({t["broker"] for t in executed_txs})
+        delay_note = " (cierre BYMA 16:45 ART por demora de cron GitHub)" if delayed_cron_fill else ""
         return {
             "agent_id": self.agent_id,
             "role": self.role_name,
             "status": "OK",
             "market_open": is_open,
+            "delayed_cron_fill": delayed_cron_fill,
             "execution_timestamp": exec_ts,
             "executed_count": len(executed_txs),
             "queued_count": 0,
             "brokers_used": brokers_used,
             "total_fees_session_usd": round(session_fees, 2),
             "summary": (
-                f"Ejecutadas {len(executed_txs)} órdenes en horario válido BYMA ({exec_ts[:16]} ART) "
+                f"Ejecutadas {len(executed_txs)} órdenes en horario válido BYMA ({exec_ts[:16]} ART){delay_note} "
                 f"vía {', '.join(brokers_used) or 'N/A'} a precios reales Ask/Bid. Costos totales: ${session_fees:,.2f} USD."
             ),
         }

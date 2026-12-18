@@ -150,6 +150,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         movements=movements,
         routing_mode=cfg.get("broker_routing_mode", "best_execution"),
     )
+    portfolio_state["last_macro_regime"] = ag3.get("regime")
 
     # Compute live risk & Monte Carlo projection on actual post-execution weights
     nav_now = max(float(portfolio_state["nav_usd"]), 1.0)

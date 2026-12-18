@@ -2,8 +2,9 @@ name: Rueda BYMA - Ejecución Autónoma de Cartera
 
 on:
   schedule:
-    # 14:15 ART (17:15 UTC) Lunes a Viernes - Ventana óptima con BYMA y NYSE/Nasdaq abiertos
-    - cron: '15 17 * * 1-5'
+    # 11:05 ART (14:05 UTC) y 13:30 ART (16:30 UTC) Lunes a Viernes — absorbe colas de GitHub Actions
+    - cron: '05 14 * * 1-5'
+    - cron: '30 16 * * 1-5'
   workflow_dispatch:
 
 permissions:

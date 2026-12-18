@@ -99,14 +99,22 @@ class PortfolioCommitteeAgent:
         is_initial_deploy = len(positions) == 0
         ref_now = now_dt or now_art()
 
+        regime = macro_out.get("regime", "CONSTRUCTIVE")
+        prev_regime = portfolio_state.get("last_macro_regime")
+        regime_shift_defensive = (
+            prev_regime is not None
+            and prev_regime != regime
+            and regime in ("DEFENSIVE", "CRISIS")
+        )
+
         emergency_override = (
             float(portfolio_state.get("current_drawdown_pct", 0.0)) <= float(guardrails.get("drawdown_alert_pct", -17.0))
             or not cro_out.get("risk_metrics", {}).get("compliant_with_25pct_limit", True)
-            or macro_out.get("regime") == "CRISIS"
+            or regime == "CRISIS"
         )
 
         tx_list = transactions or []
-        if not is_initial_deploy and not emergency_override and tx_list:
+        if not is_initial_deploy and not emergency_override and not regime_shift_defensive and tx_list:
             latest_dt = None
             for tx in tx_list:
                 try:

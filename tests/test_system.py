@@ -246,24 +246,69 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         snap = {"quotes": {"SPY": {"spread_bps": 10}, "EEM": {"spread_bps": 10}, "GLD": {"spread_bps": 10}}}
         inst = {"execution_hyperparameters": {"min_rebalance_drift_pct": 7.0}}
 
-        # 1. Within 14 days without emergency -> rebalance paused (0 orders)
+        # 1. Within 7 days without emergency or regime shift -> rebalance paused (0 orders)
         recent_txs = [{"instrument_id": "EEM", "side": "BUY", "timestamp": "2026-12-02T11:28:00-03:00"}]
         out_blocked = cio.generate_trade_orders_with_rationales(
             state, cro_out, comm_prop, macro_out, snap, inst, transactions=recent_txs, now_dt=now_dt
         )
         self.assertEqual(len(out_blocked["orders"]), 0)
 
-        # 2. If latest tx was 15 days ago -> rebalance runs, EXCEPT same-day EEM BUY prevents EEM SELL
-        mixed_txs = [
-            {"instrument_id": "SPY", "side": "BUY", "timestamp": "2026-11-10T12:00:00-03:00"},
-        ]
-        # Force same-day EEM BUY check when latest date >= 14d isn't tripped? No, test emergency override on drawdown <= -17%:
+        # 2. Macro regime shift CONSTRUCTIVE -> DEFENSIVE bypasses 7d cadence, while STILL blocking same-day EEM opposite trade
+        state_shift = dict(state, last_macro_regime="CONSTRUCTIVE")
+        macro_def = {"regime": "DEFENSIVE", "indicators": {"riesgo_pais": 900, "vix": 23}}
+        out_shift = cio.generate_trade_orders_with_rationales(
+            state_shift, cro_out, comm_prop, macro_def, snap, inst, transactions=recent_txs, now_dt=now_dt
+        )
+        order_ids_shift = {o["instrument_id"] for o in out_shift["orders"]}
+        self.assertIn("SPY", order_ids_shift)
+        self.assertNotIn("EEM", order_ids_shift)  # blocked by same-day anti-whipsaw lock
+
+        # 3. Emergency override on drawdown <= -17% allows immediate full risk adjustment
         state_emergency = dict(state, current_drawdown_pct=-18.5)
         out_emerg = cio.generate_trade_orders_with_rationales(
             state_emergency, cro_out, comm_prop, macro_out, snap, inst, transactions=recent_txs, now_dt=now_dt
         )
         self.assertGreater(len(out_emerg["orders"]), 0)
         self.assertTrue(all(o["emergency_risk_override"] for o in out_emerg["orders"]))
+
+    def test_delayed_cron_executes_at_valid_byma_close_on_trading_day(self) -> None:
+        exec_agent = ExecutionAgent(calendar=self.calendar, broker=self.broker)
+        base_state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 50000.0,
+            "nav_usd": 100000.0,
+            "positions_value_usd": 50000.0,
+            "monthly_volume_by_broker_usd": {"BALANZ": 0.0, "IOL": 0.0, "CONSULTATIO": 0.0},
+            "cumulative_fees_usd": 0.0,
+            "realized_pnl_usd": 0.0,
+            "positions": {},
+            "pending_orders": [],
+        }
+        orders = [
+            {"instrument_id": "GLD", "side": "BUY", "notional_usd": 5000.0, "rationale_note": "Cobertura test", "model_attribution": ["M01"]},
+        ]
+        snap = {"quotes": {"GLD": {"mid_usd": 250.0, "bid_usd": 249.5, "ask_usd": 250.5}}, "fx_macro": {}}
+
+        # Weekday 2026-12-18 19:30 ART (delayed cron after 17:00) -> executes stamped at 2026-12-18 16:45 ART
+        txs_wd, movs_wd = [], []
+        st_wd = dict(base_state, positions={}, pending_orders=[])
+        res_wd = exec_agent.run(
+            "market_run", st_wd, orders, snap, txs_wd, movs_wd, now_dt=datetime(2026, 12, 18, 19, 30, tzinfo=ART_TZ)
+        )
+        self.assertEqual(res_wd["executed_count"], 1)
+        self.assertTrue(res_wd["delayed_cron_fill"])
+        self.assertEqual(res_wd["execution_timestamp"][:16], "2026-12-18T16:45")
+        self.assertTrue(self.calendar.is_byma_open(datetime.fromisoformat(txs_wd[0]["timestamp"])))
+
+        # Sunday 2026-12-20 14:00 ART -> strictly queued, 0 executions
+        txs_su, movs_su = [], []
+        st_su = dict(base_state, positions={}, pending_orders=[])
+        res_su = exec_agent.run(
+            "market_run", st_su, orders, snap, txs_su, movs_su, now_dt=datetime(2026, 12, 20, 14, 0, tzinfo=ART_TZ)
+        )
+        self.assertEqual(res_su["status"], "QUEUED_MARKET_CLOSED")
+        self.assertEqual(res_su["executed_count"], 0)
+        self.assertEqual(len(st_su["pending_orders"]), 1)
 
 
 if __name__ == "__main__":
