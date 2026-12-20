@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-19T23:59:34.154666-03:00",
+  "run_at": "2026-12-20T00:13:58.367958-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.4 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta volatilidad global con rendimientos de bonos estadounidenses firmes en 4.98% y un riesgo país argentino en 805 puntos básicos. Las brechas cambiarias operan comprimidas mientras los mercados globales evalúan tensiones geopolíticas y datos macroeconómicos mixtos en la región.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas estadounidenses elevadas y alta volatilidad global. En el plano local, el riesgo país en 805 puntos básicos y la estabilidad en las brechas cambiarias reflejan cautela, mientras los mercados internacionales digieren tensiones geopolíticas y datos macroeconómicos mixtos.",
       "key_risks": [
-        "Tasa de los Treasuries de EE.UU. en niveles elevados de 4.98%",
-        "Volatilidad geopolítica global y su impacto en flujos hacia emergentes"
+        "Sostenimiento de tasas altas en EE.UU. (US10Y en 4.98%) afectando flujos hacia emergentes",
+        "Volatilidad geopolítica global e impacto en precios de commodities"
       ],
       "opportunity_sectors": [
-        "Fintech y comercio electrónico en América Latina",
-        "Activos soberanos argentinos en moneda dura"
+        "Fintech y servicios financieros en América Latina",
+        "Deuda soberana argentina en moneda dura bajo estrategia de compresión de spreads"
       ]
     },
     {

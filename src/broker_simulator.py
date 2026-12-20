@@ -162,6 +162,11 @@ class ArgentineBrokerSimulator:
         if exec_px <= 0:
             return None, []
 
+        # Reset monthly broker volume tiers at the start of each calendar month (e.g., IOL escalafones)
+        tx_month = str(execution_ts)[:7]
+        if portfolio_state.get("monthly_volume_month") != tx_month:
+            portfolio_state["monthly_volume_by_broker_usd"] = {"BALANZ": 0.0, "IOL": 0.0, "CONSULTATIO": 0.0}
+            portfolio_state["monthly_volume_month"] = tx_month
         vols = portfolio_state.get("monthly_volume_by_broker_usd", {"BALANZ": 0.0, "IOL": 0.0, "CONSULTATIO": 0.0})
         if routing_mode == "best_execution":
             broker, broker_comp = self.compare_all_brokers(instrument_id, notional_usd, vols, fx_macro)

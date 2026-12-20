@@ -108,6 +108,18 @@
         </div>
       </div>
 
+      <!-- LIVE FORWARD TRACK RECORD CHART -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Seguimiento Real en Vivo · Cartera vs S&amp;P 500, Dow Jones y Nasdaq (Base 100 desde Inicio)</h3>
+            <p class="text-xs text-slate-400">Evolución diaria auditada con precios reales, puntas Bid/Ask y costos efectivos desde el lanzamiento</p>
+          </div>
+          <div id="live-nav-badges" class="flex flex-wrap gap-1.5 text-[11px] font-mono"></div>
+        </div>
+        <div class="h-60"><canvas id="chart-live-nav"></canvas></div>
+      </div>
+
       <!-- ALLOCATIONS + MACRO BRIEF -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="glass rounded-2xl p-4">
@@ -367,7 +379,7 @@
     <section id="tab-salud" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="glass rounded-2xl p-4">
-          <h2 class="text-sm font-bold text-white mb-1">Auditoría de Autocuración (10 Controles Automáticos)</h2>
+          <h2 class="text-sm font-bold text-white mb-1">Auditoría de Autocuración (<span id="health-checks-title">Controles Automáticos</span>)</h2>
           <p class="text-xs text-slate-400 mb-3">Verificación contable, microestructura, horarios BYMA, límite -25% y consistencia</p>
           <div id="health-checks-list" class="space-y-2"></div>
         </div>
@@ -436,8 +448,11 @@
       mktEl.className = "px-2.5 py-1 rounded-full font-medium " + (cal.is_byma_open ? "badge-green" : "badge-amber");
       document.getElementById("hdr-regime").textContent = "Régimen: " + (macroAg.regime || "NEUTRAL");
       const hEl = document.getElementById("hdr-health");
-      hEl.textContent = `Salud: ${hl.passed_count || 0}/${hl.total_checks || 10} OK`;
+      const totalChecks = hl.total_checks || 12;
+      hEl.textContent = `Salud: ${hl.passed_count || 0}/${totalChecks} OK`;
       hEl.className = "px-2.5 py-1 rounded-full font-medium " + (hl.all_passed ? "badge-green" : "badge-amber");
+      const hTitle = document.getElementById("health-checks-title");
+      if (hTitle) hTitle.textContent = `${totalChecks} Controles Automáticos`;
       document.getElementById("hdr-updated").textContent = "Act: " + (DATA.generated_at_art || "").slice(0, 16).replace("T", " ") + " ART";
 
       document.getElementById("fx-mep").textContent = "$" + Number(fx.mep_mid || 0).toFixed(2);
@@ -534,6 +549,42 @@
           },
         },
       });
+
+      // Live Forward Track Record Chart (Base 100)
+      const nh = DATA.nav_history || [];
+      destroyChart("live_nav");
+      if (nh.length > 0) {
+        const b0 = nh[0];
+        const norm = (arr, k) => arr.map(pt => Number(b0[k]) > 0 ? Number(((pt[k] / b0[k]) * 100).toFixed(2)) : 100);
+        const navN = norm(nh, "nav_usd"), spN = norm(nh, "sp500_level"), dowN = norm(nh, "dow_level"), nqN = norm(nh, "nasdaq_level");
+        const last = nh.length - 1;
+        document.getElementById("live-nav-badges").innerHTML = [
+          ["Cartera", navN[last] - 100, "badge-blue"],
+          ["S&P 500", spN[last] - 100, "badge-green"],
+          ["Dow", dowN[last] - 100, "badge-amber"],
+          ["Nasdaq", nqN[last] - 100, "badge-blue"],
+        ].map(([lbl, v, cls]) => `<span class="px-2 py-0.5 rounded ${cls}">${lbl}: ${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`).join("");
+        CHARTS.live_nav = new Chart(document.getElementById("chart-live-nav"), {
+          type: "line",
+          data: {
+            labels: nh.map(pt => pt.date),
+            datasets: [
+              { label: "Cartera Real (Base 100)", data: navN, borderColor: "#38bdf8", borderWidth: 2.5, pointRadius: 2.5, tension: 0.15 },
+              { label: "Nasdaq (Base 100)", data: nqN, borderColor: "#a855f7", borderWidth: 1.5, borderDash: [4,3], pointRadius: 0 },
+              { label: "S&P 500 (Base 100)", data: spN, borderColor: "#10b981", borderWidth: 1.5, borderDash: [4,3], pointRadius: 0 },
+              { label: "Dow Jones (Base 100)", data: dowN, borderColor: "#f59e0b", borderWidth: 1.5, borderDash: [2,2], pointRadius: 0 },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: "#94a3b8", maxTicksLimit: 10 }, grid: { color: "rgba(51,65,85,0.25)" } },
+              y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(51,65,85,0.25)" } },
+            },
+          },
+        });
+      }
 
       // Donuts
       const acMap = (DATA.allocations || {}).by_asset_class || {};

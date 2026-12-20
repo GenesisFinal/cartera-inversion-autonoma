@@ -325,12 +325,12 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
             },
         }
         cro_out = {
-            "approved_weights": {"SPY": 0.50, "XLK": 0.42, "BALANZ_AHORRO_USD": 0.08},
+            "approved_weights": {"SPY": 0.50, "XLK": 0.42, "SHY": 0.03, "BALANZ_AHORRO_USD": 0.05},
             "risk_metrics": {"compliant_with_25pct_limit": True},
         }
         comm_prop = {"selected_models": [], "asset_model_sources": {"XLK": ["M08"]}}
         macro_out = {"regime": "NEUTRAL", "indicators": {"riesgo_pais": 805, "vix": 17.4}}
-        snap = {"quotes": {"SPY": {"spread_bps": 10}, "XLK": {"spread_bps": 10}, "BALANZ_AHORRO_USD": {"spread_bps": 0}}}
+        snap = {"quotes": {"SPY": {"spread_bps": 10}, "XLK": {"spread_bps": 10}, "SHY": {"spread_bps": 10}, "BALANZ_AHORRO_USD": {"spread_bps": 0}}}
         inst = {"execution_hyperparameters": {"min_rebalance_drift_pct": 7.0}}
         # Latest tx was 1 day ago (inside 7-day cadence window) on EEM
         recent_txs = [{"instrument_id": "EEM", "side": "SELL", "timestamp": "2026-12-18T16:51:00-03:00"}]
@@ -339,8 +339,31 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         )
         self.assertGreater(len(out["orders"]), 0)
         self.assertTrue(all(o["side"] == "BUY" for o in out["orders"]))
+        # Small SHY slice (< $3,500) must NOT incur CEDEAR fees — should roll into BALANZ_AHORRO_USD
+        self.assertNotIn("SHY", {o["instrument_id"] for o in out["orders"]})
+        self.assertIn("BALANZ_AHORRO_USD", {o["instrument_id"] for o in out["orders"]})
         total_swept = sum(o["notional_usd"] for o in out["orders"])
         self.assertGreater(total_swept, 8500.0)
+
+    def test_monthly_broker_volume_resets_on_new_month(self) -> None:
+        state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 50000.0,
+            "positions": {},
+            "monthly_volume_month": "2026-12",
+            "monthly_volume_by_broker_usd": {"BALANZ": 5000.0, "IOL": 140000.0, "CONSULTATIO": 0.0},
+            "cumulative_fees_usd": 0.0,
+            "realized_pnl_usd": 0.0,
+        }
+        quote = {"mid_usd": 100.0, "bid_usd": 99.9, "ask_usd": 100.1}
+        tx, _ = self.broker.execute_order(
+            state, "SPY", "BUY", 10000.0, quote, "Test reset mensual de volumen", ["M01"], "2027-01-04T14:00:00-03:00"
+        )
+        self.assertIsNotNone(tx)
+        self.assertEqual(state["monthly_volume_month"], "2027-01")
+        # After reset, base 0.50% commission applies ($50.00 on $10,000), NOT December's 0.10% tier ($10.00)
+        self.assertAlmostEqual(tx["commission_usd"], 50.0, places=2)
+        self.assertLess(state["monthly_volume_by_broker_usd"]["IOL"] + state["monthly_volume_by_broker_usd"]["BALANZ"], 15000.0)
 
     def test_macro_regime_hysteresis_avoids_false_defensive(self) -> None:
         ag3 = MacroSentimentAgent()

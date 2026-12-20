@@ -194,10 +194,13 @@ class PortfolioCommitteeAgent:
             tot_gap = sum(x[1] for x in underweights)
             rem_cash = deployable
             for iid, gap, cw, tw in underweights:
-                if rem_cash < 500.0:
+                if rem_cash < 1200.0:
                     break
                 alloc = min(rem_cash, deployable * (gap / max(tot_gap, 1e-9)), gap * nav)
-                if alloc < 500.0:
+                if alloc < 1200.0:
+                    continue
+                # Avoid paying CEDEAR fees/spread on small SHY slices — let them roll into 0%-fee BALANZ_AHORRO_USD
+                if iid == "SHY" and alloc < 3500.0:
                     continue
                 inst = self.universe.get(iid, {})
                 models_list = sorted(set(model_sources.get(iid, ["ENSEMBLE"])))
@@ -216,8 +219,8 @@ class PortfolioCommitteeAgent:
                     ),
                 })
                 rem_cash -= alloc
-            # Park any remaining excess cash (>= $500) in Balanz Ahorro USD (0% fee, ~5.2% USD carry)
-            if rem_cash >= 500.0 and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
+            # Park any remaining excess cash (>= $1,200) in Balanz Ahorro USD (0% fee, ~5.2% USD carry)
+            if rem_cash >= 1200.0 and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
                 fci_inst = self.universe.get("BALANZ_AHORRO_USD", {})
                 fci_cw = float(curr_w.get("BALANZ_AHORRO_USD", 0.0))
                 sweep_orders.append({
@@ -313,10 +316,12 @@ class PortfolioCommitteeAgent:
             extra_uw.sort(key=lambda x: x[1], reverse=True)
             tot_ex = sum(x[1] for x in extra_uw)
             for iid, gap, cw, tw in extra_uw:
-                if rem_excess < 500.0:
+                if rem_excess < 1200.0:
                     break
                 alloc = min(rem_excess, excess_cash * (gap / max(tot_ex, 1e-9)), gap * nav)
-                if alloc < 500.0:
+                if alloc < 1200.0:
+                    continue
+                if iid == "SHY" and alloc < 3500.0:
                     continue
                 inst = self.universe.get(iid, {})
                 orders.append({
@@ -331,7 +336,7 @@ class PortfolioCommitteeAgent:
                 })
                 ordered_ids.add(iid)
                 rem_excess -= alloc
-            if rem_excess >= 500.0 and "BALANZ_AHORRO_USD" not in ordered_ids and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
+            if rem_excess >= 1200.0 and "BALANZ_AHORRO_USD" not in ordered_ids and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
                 fci_cw = float(curr_w.get("BALANZ_AHORRO_USD", 0.0))
                 orders.append({
                     "instrument_id": "BALANZ_AHORRO_USD",
