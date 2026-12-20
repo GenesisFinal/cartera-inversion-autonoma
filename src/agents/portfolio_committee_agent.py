@@ -114,6 +114,12 @@ class PortfolioCommitteeAgent:
         )
 
         tx_list = transactions or []
+        cash_usd = float(portfolio_state.get("cash_usd", 0.0))
+        idle_cash_ratio = cash_usd / max(nav, 1.0)
+        cadence_paused = False
+        pause_days_since = 0
+        pause_remaining = 0
+
         if not is_initial_deploy and not emergency_override and not regime_shift_defensive and tx_list:
             latest_dt = None
             for tx in tx_list:
@@ -128,18 +134,9 @@ class PortfolioCommitteeAgent:
             if latest_dt is not None:
                 days_since = (ref_now.astimezone(ART_TZ).date() - latest_dt.astimezone(ART_TZ).date()).days
                 if days_since < min_rebal_days:
-                    remaining = min_rebal_days - days_since
-                    return {
-                        "agent_id": self.agent_id,
-                        "role": self.role_name,
-                        "status": "OK",
-                        "selected_models": committee_proposal["selected_models"],
-                        "orders": [],
-                        "summary": (
-                            f"Rebalanceo pausado por ventana anti-churn (última operación hace {days_since} días; "
-                            f"faltan {remaining} días para el próximo ciclo de {min_rebal_days}d; sin alertas de riesgo CRO)."
-                        ),
-                    }
+                    pause_days_since = days_since
+                    pause_remaining = min_rebal_days - days_since
+                    cadence_paused = True
 
         # Build per-asset recent trade map for 7-day anti-whipsaw cooldown
         recent_asset_trades: Dict[str, List[Dict[str, Any]]] = {}
@@ -160,12 +157,92 @@ class PortfolioCommitteeAgent:
         # Current weights
         curr_w = {iid: float(pos["market_value_usd"]) / max(nav, 1e-9) for iid, pos in positions.items()}
         all_ids = sorted(set(approved_w.keys()) | set(curr_w.keys()))
-
-        orders: List[Dict[str, Any]] = []
         model_sources = committee_proposal.get("asset_model_sources", {})
-        regime = macro_out.get("regime", "CONSTRUCTIVE")
         rp = macro_out.get("indicators", {}).get("riesgo_pais", 960)
         vix = macro_out.get("indicators", {}).get("vix", 18.0)
+
+        def _is_in_cooldown(iid: str, side: str) -> bool:
+            if is_initial_deploy or emergency_override:
+                return False
+            recents = recent_asset_trades.get(iid, [])
+            return any(r["age_days"] == 0 or (r["side"] != side and r["age_days"] < cooldown_days) for r in recents)
+
+        # If normal rebalance is paused by 7-day cadence: return [] UNLESS idle cash > 4% (BUY-only sweep!)
+        if cadence_paused:
+            if idle_cash_ratio <= 0.04:
+                return {
+                    "agent_id": self.agent_id,
+                    "role": self.role_name,
+                    "status": "OK",
+                    "selected_models": committee_proposal["selected_models"],
+                    "orders": [],
+                    "summary": (
+                        f"Rebalanceo pausado por ventana anti-churn (última operación hace {pause_days_since} días; "
+                        f"faltan {pause_remaining} días para el próximo ciclo de {min_rebal_days}d; sin alertas de riesgo CRO)."
+                    ),
+                }
+            # BUY-only Idle Cash Sweep (no SELLs, respects same-day & opposite-side anti-whipsaw locks)
+            deployable = max(0.0, cash_usd - 0.015 * nav)
+            sweep_orders: List[Dict[str, Any]] = []
+            underweights = []
+            for iid, tw in approved_w.items():
+                cw = float(curr_w.get(iid, 0.0))
+                gap = float(tw) - cw
+                if gap >= 0.015 and not _is_in_cooldown(iid, "BUY"):
+                    underweights.append((iid, gap, cw, float(tw)))
+            underweights.sort(key=lambda x: x[1], reverse=True)
+            tot_gap = sum(x[1] for x in underweights)
+            rem_cash = deployable
+            for iid, gap, cw, tw in underweights:
+                if rem_cash < 500.0:
+                    break
+                alloc = min(rem_cash, deployable * (gap / max(tot_gap, 1e-9)), gap * nav)
+                if alloc < 500.0:
+                    continue
+                inst = self.universe.get(iid, {})
+                models_list = sorted(set(model_sources.get(iid, ["ENSEMBLE"])))
+                sweep_orders.append({
+                    "instrument_id": iid,
+                    "side": "BUY",
+                    "notional_usd": round(alloc, 2),
+                    "current_weight_pct": round(cw * 100.0, 2),
+                    "target_weight_pct": round(tw * 100.0, 2),
+                    "model_attribution": models_list,
+                    "emergency_risk_override": False,
+                    "rationale_note": (
+                        f"Barrido automático de caja ociosa ({idle_cash_ratio*100:.1f}% sin remunerar): "
+                        f"despliegue de ${alloc:,.2f} USD en {inst.get('name', iid)} (subponderado vs objetivo {tw*100:.1f}%) "
+                        f"sin ventas ni rotación innecesaria."
+                    ),
+                })
+                rem_cash -= alloc
+            # Park any remaining excess cash (>= $500) in Balanz Ahorro USD (0% fee, ~5.2% USD carry)
+            if rem_cash >= 500.0 and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
+                fci_inst = self.universe.get("BALANZ_AHORRO_USD", {})
+                fci_cw = float(curr_w.get("BALANZ_AHORRO_USD", 0.0))
+                sweep_orders.append({
+                    "instrument_id": "BALANZ_AHORRO_USD",
+                    "side": "BUY",
+                    "notional_usd": round(rem_cash, 2),
+                    "current_weight_pct": round(fci_cw * 100.0, 2),
+                    "target_weight_pct": round((fci_cw + rem_cash / max(nav, 1.0)) * 100.0, 2),
+                    "model_attribution": ["CASH_SWEEP"],
+                    "emergency_risk_override": False,
+                    "rationale_note": (
+                        f"Barrido de liquidez remanente (${rem_cash:,.2f} USD) a {fci_inst.get('name', 'BALANZ_AHORRO_USD')} "
+                        f"(0% comisión de suscripción/rescate) para eliminar arrastre de caja al 0%."
+                    ),
+                })
+            return {
+                "agent_id": self.agent_id,
+                "role": self.role_name,
+                "status": "OK",
+                "selected_models": committee_proposal["selected_models"],
+                "orders": sweep_orders,
+                "summary": f"Barrido automático de caja ociosa (${cash_usd:,.2f} USD / {idle_cash_ratio*100:.1f}%): {len(sweep_orders)} órdenes de compra (0 ventas).",
+            }
+
+        orders: List[Dict[str, Any]] = []
 
         for iid in all_ids:
             tw = float(approved_w.get(iid, 0.0))
@@ -182,10 +259,8 @@ class PortfolioCommitteeAgent:
             side = "BUY" if dw > 0 else "SELL"
 
             # Per-asset cooldown: block same-day repeat or opposite-side trade within 7 days unless emergency CRO override
-            if not is_initial_deploy and not emergency_override:
-                recents = recent_asset_trades.get(iid, [])
-                if any(r["age_days"] == 0 or (r["side"] != side and r["age_days"] < cooldown_days) for r in recents):
-                    continue
+            if _is_in_cooldown(iid, side):
+                continue
 
             notional_usd = abs(dw) * nav
             inst = self.universe.get(iid, {})
@@ -222,6 +297,52 @@ class PortfolioCommitteeAgent:
                 "emergency_risk_override": emergency_override,
                 "rationale_note": rationale,
             })
+
+        # Post-rebalance excess cash sweep: avoid leaving >2.5% uninvested cash at 0% yield
+        ordered_ids = {o["instrument_id"] for o in orders}
+        proj_sells = sum(o["notional_usd"] for o in orders if o["side"] == "SELL")
+        proj_buys = sum(o["notional_usd"] for o in orders if o["side"] == "BUY")
+        excess_cash = cash_usd + proj_sells - proj_buys - 0.015 * nav
+        if not is_initial_deploy and excess_cash > 0.025 * nav:
+            rem_excess = excess_cash
+            extra_uw = [
+                (iid, float(tw) - float(curr_w.get(iid, 0.0)), float(curr_w.get(iid, 0.0)), float(tw))
+                for iid, tw in approved_w.items()
+                if iid not in ordered_ids and (float(tw) - float(curr_w.get(iid, 0.0))) >= 0.015 and not _is_in_cooldown(iid, "BUY")
+            ]
+            extra_uw.sort(key=lambda x: x[1], reverse=True)
+            tot_ex = sum(x[1] for x in extra_uw)
+            for iid, gap, cw, tw in extra_uw:
+                if rem_excess < 500.0:
+                    break
+                alloc = min(rem_excess, excess_cash * (gap / max(tot_ex, 1e-9)), gap * nav)
+                if alloc < 500.0:
+                    continue
+                inst = self.universe.get(iid, {})
+                orders.append({
+                    "instrument_id": iid,
+                    "side": "BUY",
+                    "notional_usd": round(alloc, 2),
+                    "current_weight_pct": round(cw * 100.0, 2),
+                    "target_weight_pct": round(tw * 100.0, 2),
+                    "model_attribution": sorted(set(model_sources.get(iid, ["CASH_SWEEP"]))),
+                    "emergency_risk_override": emergency_override,
+                    "rationale_note": f"Reinvierte excedente proyectado de caja (${alloc:,.2f} USD) en {inst.get('name', iid)} para evitar efectivo ocioso.",
+                })
+                ordered_ids.add(iid)
+                rem_excess -= alloc
+            if rem_excess >= 500.0 and "BALANZ_AHORRO_USD" not in ordered_ids and not _is_in_cooldown("BALANZ_AHORRO_USD", "BUY"):
+                fci_cw = float(curr_w.get("BALANZ_AHORRO_USD", 0.0))
+                orders.append({
+                    "instrument_id": "BALANZ_AHORRO_USD",
+                    "side": "BUY",
+                    "notional_usd": round(rem_excess, 2),
+                    "current_weight_pct": round(fci_cw * 100.0, 2),
+                    "target_weight_pct": round((fci_cw + rem_excess / max(nav, 1.0)) * 100.0, 2),
+                    "model_attribution": ["CASH_SWEEP"],
+                    "emergency_risk_override": emergency_override,
+                    "rationale_note": f"Colocación automática de caja remanente (${rem_excess:,.2f} USD) en FCI Balanz Ahorro en Dólares (0% comisión).",
+                })
 
         # Sort SELLs before BUYs so cash is freed before buying
         orders.sort(key=lambda o: (0 if o["side"] == "SELL" else 1, -o["notional_usd"]))

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from src.agents.execution_agent import ExecutionAgent
+from src.agents.macro_sentiment_agent import MacroSentimentAgent
 from src.agents.portfolio_committee_agent import PortfolioCommitteeAgent
 from src.agents.self_healing_evolution_agent import SelfHealingEvolutionAgent
 from src.broker_simulator import ArgentineBrokerSimulator
@@ -309,6 +310,59 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         self.assertEqual(res_su["status"], "QUEUED_MARKET_CLOSED")
         self.assertEqual(res_su["executed_count"], 0)
         self.assertEqual(len(st_su["pending_orders"]), 1)
+
+    def test_idle_cash_sweep_deploys_excess_cash_without_selling(self) -> None:
+        cio = PortfolioCommitteeAgent()
+        now_dt = datetime(2026, 12, 19, 12, 0, tzinfo=ART_TZ)
+        state = {
+            "nav_usd": 97061.69,
+            "cash_usd": 10725.21,  # 11.05% idle cash
+            "current_drawdown_pct": -2.94,
+            "last_macro_regime": "NEUTRAL",
+            "positions": {
+                "SPY": {"market_value_usd": 50000.0},
+                "XLK": {"market_value_usd": 36336.48},
+            },
+        }
+        cro_out = {
+            "approved_weights": {"SPY": 0.50, "XLK": 0.42, "BALANZ_AHORRO_USD": 0.08},
+            "risk_metrics": {"compliant_with_25pct_limit": True},
+        }
+        comm_prop = {"selected_models": [], "asset_model_sources": {"XLK": ["M08"]}}
+        macro_out = {"regime": "NEUTRAL", "indicators": {"riesgo_pais": 805, "vix": 17.4}}
+        snap = {"quotes": {"SPY": {"spread_bps": 10}, "XLK": {"spread_bps": 10}, "BALANZ_AHORRO_USD": {"spread_bps": 0}}}
+        inst = {"execution_hyperparameters": {"min_rebalance_drift_pct": 7.0}}
+        # Latest tx was 1 day ago (inside 7-day cadence window) on EEM
+        recent_txs = [{"instrument_id": "EEM", "side": "SELL", "timestamp": "2026-12-18T16:51:00-03:00"}]
+        out = cio.generate_trade_orders_with_rationales(
+            state, cro_out, comm_prop, macro_out, snap, inst, transactions=recent_txs, now_dt=now_dt
+        )
+        self.assertGreater(len(out["orders"]), 0)
+        self.assertTrue(all(o["side"] == "BUY" for o in out["orders"]))
+        total_swept = sum(o["notional_usd"] for o in out["orders"])
+        self.assertGreater(total_swept, 8500.0)
+
+    def test_macro_regime_hysteresis_avoids_false_defensive(self) -> None:
+        ag3 = MacroSentimentAgent()
+        dates = pd.bdate_range("2026-01-01", periods=210)
+        # SPY -0.71% below SMA200 with calm VIX 17.4 -> NEUTRAL (not DEFENSIVE)
+        spy_vals = np.full(210, 732.0)
+        spy_vals[-1] = 727.0
+        qqq_vals = np.full(210, 675.0)
+        df_calm = pd.DataFrame({"SPY": spy_vals, "QQQ": qqq_vals}, index=dates)
+        out_calm = ag3.run(df_calm, {"fx_macro": {"vix": 17.4, "us10y_yield": 4.2, "riesgo_pais": 805, "mep_mid": 1650}})
+        self.assertEqual(out_calm["regime"], "NEUTRAL")
+
+        # SPY -3.5% below SMA200 -> DEFENSIVE
+        spy_drop = spy_vals.copy()
+        spy_drop[-1] = 705.0
+        df_drop = pd.DataFrame({"SPY": spy_drop, "QQQ": qqq_vals}, index=dates)
+        out_drop = ag3.run(df_drop, {"fx_macro": {"vix": 17.4, "us10y_yield": 4.2, "riesgo_pais": 805, "mep_mid": 1650}})
+        self.assertEqual(out_drop["regime"], "DEFENSIVE")
+
+        # High VIX 24.5 -> DEFENSIVE even if SPY > SMA200
+        out_vix = ag3.run(df_calm, {"fx_macro": {"vix": 24.5, "us10y_yield": 4.2, "riesgo_pais": 805, "mep_mid": 1650}})
+        self.assertEqual(out_vix["regime"], "DEFENSIVE")
 
 
 if __name__ == "__main__":

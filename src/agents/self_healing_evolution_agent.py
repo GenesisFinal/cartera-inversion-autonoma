@@ -240,13 +240,15 @@ class SelfHealingEvolutionAgent:
             styles[mid] = m.get("style", "balanced")
             mt = m.get("metrics", {})
             sharpe = max(0.05, float(mt.get("sharpe", 0.3)))
+            cagr = float(mt.get("cagr_pct", 0.0))
             avg_alpha = (
                 float(mt.get("alpha_vs_sp500_pct", 0.0))
                 + float(mt.get("alpha_vs_dow_pct", 0.0))
                 + float(mt.get("alpha_vs_nasdaq_pct", 0.0))
             ) / 3.0
             w1y = float(mt.get("worst_rolling_1y_pct", -15.0))
-            sig = max(0.15, sharpe + max(0.0, avg_alpha / 25.0))
+            # Reward Sharpe + absolute CAGR + net Alpha vs 3 benchmarks so cash-heavy models don't crowd out leaders
+            sig = max(0.15, sharpe * 0.6 + max(0.0, cagr / 22.0) + max(0.0, avg_alpha / 18.0))
             if w1y < -25.0:
                 sig *= 0.35
             perf_signals[mid] = sig

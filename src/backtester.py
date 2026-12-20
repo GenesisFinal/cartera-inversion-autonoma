@@ -246,17 +246,17 @@ class WalkForwardBacktester:
             ens_peak_nav = max(ens_peak_nav, curr_nav)
             curr_dd_pct = ((curr_nav / ens_peak_nav) - 1.0) * 100.0
 
-            # Classify regime strictly from trailing data up to `idx`
+            # Classify regime strictly from trailing data up to `idx` (with 2.5% SMA200 hysteresis)
             spy_px = float(df["SPY"].iloc[idx])
             spy_sma200 = float(df["SPY"].iloc[max(0, idx - 200) : idx + 1].mean())
             vix_val = float(df["^VIX"].iloc[idx]) if "^VIX" in df.columns else 18.0
             if vix_val > 28 or spy_px < spy_sma200 * 0.94:
                 reg = "CRISIS"
-            elif vix_val > 22 or spy_px < spy_sma200:
+            elif vix_val > 23 or spy_px < spy_sma200 * 0.975:
                 reg = "DEFENSIVE"
-            elif spy_px > spy_sma200 * 1.04 and vix_val < 18:
+            elif spy_px > spy_sma200 * 1.03 and vix_val < 18.5:
                 reg = "RISK_ON"
-            elif spy_px > spy_sma200:
+            elif spy_px >= spy_sma200 * 0.995 and vix_val < 21:
                 reg = "CONSTRUCTIVE"
             else:
                 reg = "NEUTRAL"

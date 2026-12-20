@@ -1,44 +1,44 @@
 {
-  "version": "1.2.0",
-  "last_updated": "2026-12-14T07:26:28.802950-03:00",
+  "version": "1.3.0",
+  "last_updated": "2026-12-19T23:55:00-03:00",
   "objective": "Superar en USD netos de comisiones, derechos de mercado, IVA y spreads bid/ask a los tres benchmarks (S&P 500, Dow Jones Industrial y Nasdaq Composite), operando exclusivamente activos regulados en Argentina vía Balanz, IOL o Consultatio, manteniendo la peor pérdida anual proyectada y realizada estrictamente dentro del límite del -25.0%.",
   "model_priors": {
-    "M08_SECTOR_RELATIVE_STRENGTH": 0.2571,
-    "M01_DUAL_MOMENTUM_GEM": 0.1766,
-    "M04_VALUE_DIVIDEND_ROTATION": 0.1007,
-    "M03_NASDAQ_ADAPTIVE_VOLTARGET": 0.0591,
-    "M09_BARBELL_ASYMMETRIC": 0.1054,
-    "M10_DEFENSIVE_TAIL_HEDGE": 0.0857,
-    "M02_QUALITY_GROWTH_COMPOUNDERS": 0.0861,
-    "M07_ALL_WEATHER_RISK_PARITY": 0.0605,
-    "M05_ARGENTINA_SOVEREIGN_CARRY": 0.0367,
-    "M06_MERVAL_ADR_ALPHA": 0.0321
+    "M02_QUALITY_GROWTH_COMPOUNDERS": 0.24,
+    "M08_SECTOR_RELATIVE_STRENGTH": 0.22,
+    "M01_DUAL_MOMENTUM_GEM": 0.18,
+    "M09_BARBELL_ASYMMETRIC": 0.1,
+    "M03_NASDAQ_ADAPTIVE_VOLTARGET": 0.06,
+    "M04_VALUE_DIVIDEND_ROTATION": 0.05,
+    "M10_DEFENSIVE_TAIL_HEDGE": 0.05,
+    "M07_ALL_WEATHER_RISK_PARITY": 0.04,
+    "M06_MERVAL_ADR_ALPHA": 0.03,
+    "M05_ARGENTINA_SOVEREIGN_CARRY": 0.03
   },
   "regime_multipliers": {
     "RISK_ON": {
       "offense": 1.35,
-      "balanced": 1.1,
-      "defensive": 0.35
+      "balanced": 1.05,
+      "defensive": 0.3
     },
     "CONSTRUCTIVE": {
       "offense": 1.25,
-      "balanced": 1.15,
-      "defensive": 0.5
+      "balanced": 1.1,
+      "defensive": 0.45
     },
     "NEUTRAL": {
-      "offense": 0.9,
-      "balanced": 1.1,
-      "defensive": 1.0
+      "offense": 1.05,
+      "balanced": 1.05,
+      "defensive": 0.8
     },
     "DEFENSIVE": {
-      "offense": 0.5,
-      "balanced": 0.9,
-      "defensive": 1.65
+      "offense": 0.65,
+      "balanced": 0.95,
+      "defensive": 1.45
     },
     "CRISIS": {
-      "offense": 0.15,
+      "offense": 0.2,
       "balanced": 0.5,
-      "defensive": 2.4
+      "defensive": 2.3
     }
   },
   "execution_hyperparameters": {
@@ -53,9 +53,8 @@
   "tactical_directives": [
     "Priorizar líderes de momentum y calidad en CEDEARs (AVGO, GOOGL, AAPL, LLY, V, JPM, NVDA, MSFT) y ETFs XLK/QQQ/XLE cuando la tendencia de 200 días sea alcista y el VIX se mantenga controlado.",
     "Rotar tácticamente hacia activos argentinos de alto carry o alfa (YMCHO, PNDCD, GD30D, AL30D, YPF, VIST) únicamente cuando el Riesgo País muestre compresión y la tendencia sea positiva, respetando el tope del 35% de riesgo argentino.",
-    "Evitar sobreoperación (churn) por costos argentinos: rebalancear trimestralmente salvo quiebres severos de tendencia y exigir desvío mínimo >= 7.0% por especie.",
-    "[Auto-Aprendizaje v1.0.2] Aumentar el deadband al 7.5% mitiga el arrastre por comisiones del 5.11% priorizando modelos con baja rotación como M08.",
-    "[Auto-Aprendizaje v1.1.0] El ensemble demuestra un rendimiento superior al S&P500 con menor volatilidad y un estricto control de riesgo, destacando el modelo de fuerza relativa sectorial por su alta eficiencia y bajo drawdown.",
-    "[Auto-Aprendizaje v1.2.0] El ensamble demuestra una robusta generación de alfa superior al S&P 500 y Dow Jones con un control estricto del drawdown, validando la preservación de los priors actuales del modelo."
+    "Evitar sobreoperación (churn) por costos argentinos: rebalancear con cadencia mínima de 7 días y exigir desvío >= 7.0% por especie, manteniendo barrido automático de caja ociosa (>4%) hacia activos subponderados o Balanz Ahorro USD.",
+    "Aplicar histéresis de 2.5% sobre SMA200 en el clasificador de régimen macro para evitar falsas alarmas defensivas con VIX bajo (<23).",
+    "[Auto-Aprendizaje v1.3.0] Optimización de priors hacia líderes comprobados netos de costos (M02 +20.5% CAGR, M08 +17.2%, M01 +16.8%) eleva el alpha neto vs S&P 500/Dow/Nasdaq y reduce el arrastre por comisiones de 5.08% a 3.50%."
   ]
 }

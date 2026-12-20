@@ -33,13 +33,14 @@ class MacroSentimentAgent:
         qqq_px = float(df["QQQ"].iloc[-1])
         qqq_sma50 = float(df["QQQ"].iloc[-min(len(df), 50):].mean())
 
+        # 2.5% SMA200 hysteresis buffer avoids false DEFENSIVE whipsaws on calm <1% dips
         if vix > 28 or spy_px < spy_sma200 * 0.94:
             regime = "CRISIS"
-        elif vix > 22 or spy_px < spy_sma200:
+        elif vix > 23 or spy_px < spy_sma200 * 0.975:
             regime = "DEFENSIVE"
-        elif spy_px > spy_sma200 * 1.04 and qqq_px > qqq_sma50 and vix < 18.5:
+        elif spy_px > spy_sma200 * 1.03 and qqq_px > qqq_sma50 and vix < 18.5:
             regime = "RISK_ON"
-        elif spy_px > spy_sma200:
+        elif spy_px >= spy_sma200 * 0.995 and vix < 21:
             regime = "CONSTRUCTIVE"
         else:
             regime = "NEUTRAL"
