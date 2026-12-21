@@ -268,10 +268,34 @@
         <div id="models-guide-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- 7 AGENTS COUNCIL -->
+      <!-- 7+1 AGENTS COUNCIL -->
       <div class="glass rounded-2xl p-4">
-        <h3 class="text-sm font-bold text-white mb-3">Mesa de Coordinación de los 7 Agentes Autónomos</h3>
+        <h3 class="text-sm font-bold text-white mb-3">Mesa de Coordinación de los 8 Agentes Autónomos</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="council-grid"></div>
+      </div>
+
+      <!-- ADVERSARIAL COMMITTEE CARD -->
+      <div class="glass rounded-2xl p-4 border border-slate-700/60" id="adversarial-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Comité Adversarial (4 Mandatos &amp; Auditoría de Sesgos)</h3>
+            <p class="text-[11px] text-slate-400">Filtro pre-ejecución de rendimiento/riesgo, solapamiento Tech y rotación mensual</p>
+          </div>
+          <span id="adv-verdict-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full badge-amber">--</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-xs" id="adv-metrics-row"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3" id="adv-votes-grid"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Sesgo principal detectado</div>
+            <p id="adv-bias" class="text-slate-200 leading-relaxed">--</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold mb-1">Pre-Mortem a 12 meses</div>
+            <p id="adv-premortem" class="text-slate-300 leading-relaxed">--</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3" id="adv-links"></div>
       </div>
 
       <!-- SELF-EVOLUTION -->
@@ -755,6 +779,47 @@
           <p class="text-xs text-slate-300 leading-relaxed">${a.summary || "--"}</p>
         </div>
       `).join("");
+
+      // Adversarial Committee Card
+      const adv = DATA.adversarial_committee || {};
+      const advCard = document.getElementById("adversarial-card");
+      if (advCard && adv.verdict) {
+        const vBadge = document.getElementById("adv-verdict-badge");
+        vBadge.textContent = "Veredicto: " + adv.verdict;
+        vBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + (adv.verdict === "APROBAR" ? "badge-green" : "badge-amber");
+        const lt = adv.look_through_exposures || {};
+        const techCap = adv.max_effective_tech_weight_pct || 30;
+        const turnCap = adv.max_monthly_turnover_pct || 80;
+        document.getElementById("adv-metrics-row").innerHTML = [
+          ["Tech look-through", `${(lt.tech_effective_pct ?? 0).toFixed(1)}% / ${techCap}%`, (lt.tech_effective_pct ?? 0) > techCap ? "text-rose-400" : "text-emerald-400"],
+          ["Riesgo Argentina Total", `${(lt.argentina_total_exposure_pct ?? 0).toFixed(1)}% (créd. ${(lt.argentina_credit_pct ?? 0).toFixed(1)}% + liq. ${(lt.argentina_local_liquidity_pct ?? 0).toFixed(1)}%)`, "text-sky-300"],
+          ["Rotación mensual", `${(adv.monthly_turnover_pct ?? 0).toFixed(1)}% / ${turnCap}%`, (adv.monthly_turnover_pct ?? 0) > turnCap ? "text-rose-400" : "text-emerald-400"],
+        ].map(([lbl, val, col]) => `
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${lbl}</div>
+            <div class="font-bold mt-0.5 ${col}">${val}</div>
+          </div>
+        `).join("");
+        document.getElementById("adv-votes-grid").innerHTML = (adv.votes || []).map(v => {
+          const cls = v.postura === "APROBAR" ? "badge-green" : (v.postura === "RECHAZAR" ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "badge-amber");
+          return `
+            <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-bold text-white">${v.mandato}</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${cls}">${v.postura}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-snug">${v.razon || ""}</p>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("adv-bias").textContent = adv.sesgo_principal || "--";
+        document.getElementById("adv-premortem").textContent = adv.premortem_resumen || "--";
+        const wl = adv.workspace_links || {};
+        const linksHtml = [];
+        if (wl.doc_url) linksHtml.push(`<a href="${wl.doc_url}" target="_blank" rel="noopener" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300">📄 Memorándum Google Docs (${wl.last_committee_date || "último"})</a>`);
+        if (wl.sheet_url) linksHtml.push(`<a href="${wl.sheet_url}" target="_blank" rel="noopener" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300">📊 Registro de Decisiones y Sesgos (Sheets)</a>`);
+        document.getElementById("adv-links").innerHTML = linksHtml.join("");
+      }
 
       // Directives & Evolution
       const inst = DATA.instructions || {};

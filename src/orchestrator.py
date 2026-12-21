@@ -6,6 +6,7 @@ import argparse
 import sys
 from typing import Any, Dict, List
 
+from src.agents.adversarial_committee_agent import AdversarialCommitteeAgent
 from src.agents.execution_agent import ExecutionAgent
 from src.agents.llm_client import GeminiCouncilClient
 from src.agents.macro_sentiment_agent import MacroSentimentAgent
@@ -141,10 +142,22 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         }
         orders_to_send = []
 
+    ag8 = AdversarialCommitteeAgent(cfg, risk_engine).run(
+        portfolio_state=portfolio_state,
+        orders=orders_to_send,
+        cro_out=ag4,
+        macro_out=ag3,
+        snapshot=snapshot,
+        instructions=instructions,
+        transactions=transactions,
+        llm=llm,
+        mode=mode,
+    )
+
     ag6 = ExecutionAgent(calendar, broker).run(
         mode=mode,
         portfolio_state=portfolio_state,
-        orders=orders_to_send,
+        orders=ag8["approved_orders"],
         snapshot=snapshot,
         transactions=transactions,
         movements=movements,
@@ -227,6 +240,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
             {"id": ag5_orders["agent_id"], "role": ag5_orders["role"], "status": ag5_orders["status"], "summary": ag5_orders["summary"], "selected_models": ag5_orders["selected_models"]},
             {"id": ag6["agent_id"], "role": ag6["role"], "status": ag6["status"], "summary": ag6["summary"]},
             {"id": evo_out["agent_id"], "role": evo_out["role"], "status": "OK", "summary": evo_out["summary"], "evolved": evo_out["evolved"], "version": evo_out["version"]},
+            {"id": ag8["agent_id"], "role": ag8["role"], "status": ag8["status"], "summary": ag8["summary"], "verdict": ag8["verdict"]},
         ],
     }
     save_json(DATA_DIR / "council_log.json", council_log, indent=2)
@@ -248,6 +262,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         instructions=instructions,
         evolution_history=load_json(PROMPTS_DIR / "evolution_history.json", default=[]),
         analyst_out=ag2,
+        adversarial_committee=ag8,
     )
     save_json(DATA_DIR / "dashboard_data.json", dashboard_payload, indent=2)
     js_path = DATA_DIR / "dashboard_data.js"
@@ -265,6 +280,7 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         "health_passed": f"{health_log['passed_count']}/{health_log['total_checks']}",
         "ensemble_cagr_pct": backtest_results["ensemble_metrics"].get("cagr_pct"),
         "worst_case_annual_loss_pct": live_risk_metrics["worst_case_annual_loss_pct"],
+        "adversarial_verdict": ag8["verdict"],
     }
 
 

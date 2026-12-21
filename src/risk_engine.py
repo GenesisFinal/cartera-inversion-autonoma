@@ -13,6 +13,11 @@ from src.utils import load_config
 class RiskEngine:
     """Enforces the hard -25.0% worst-case annual loss limit and projects forward scenarios."""
 
+    PURE_TECH_IDS = {"XLK", "QQQ", "AAPL", "NVDA", "MSFT", "AVGO", "GOOGL", "META", "AMZN"}
+    PURE_FIN_IDS = {"XLF", "JPM", "V", "MA", "BRK-B"}
+    PURE_HEALTH_IDS = {"XLV", "LLY", "UNH", "JNJ"}
+    ARG_LOCAL_LIQ_IDS = {"BALANZ_AHORRO_USD", "CAUCION_USD_7D"}
+
     def __init__(self, portfolio_cfg: Dict[str, Any] | None = None, universe_cfg: Dict[str, Any] | None = None) -> None:
         self.cfg = portfolio_cfg or load_config("portfolio_config.json")
         self.universe = universe_cfg or load_config("universe.json")
@@ -20,6 +25,24 @@ class RiskEngine:
         self.guardrails = self.cfg.get("risk_guardrails", {})
         self.max_loss_pct = float(self.cfg.get("max_worst_case_annual_loss_pct", -25.0))
         self.safety_target_pct = float(self.cfg.get("safety_target_annual_loss_pct", -23.5))
+
+    def compute_look_through_exposures(self, weights: Dict[str, float]) -> Dict[str, float]:
+        """Compute effective look-through sector exposures and total Argentina exposure (credit + local liquidity)."""
+        spy_w = float(weights.get("SPY", 0.0))
+        tech = sum(float(w) for iid, w in weights.items() if iid in self.PURE_TECH_IDS and w > 0) + 0.32 * max(0.0, spy_w)
+        fin = sum(float(w) for iid, w in weights.items() if iid in self.PURE_FIN_IDS and w > 0) + 0.13 * max(0.0, spy_w)
+        health = sum(float(w) for iid, w in weights.items() if iid in self.PURE_HEALTH_IDS and w > 0) + 0.11 * max(0.0, spy_w)
+        arg_credit = sum(float(w) for iid, w in weights.items() if w > 0 and self.inst_by_id.get(iid, {}).get("argentina_risk", False))
+        arg_local_liq = sum(float(w) for iid, w in weights.items() if w > 0 and iid in self.ARG_LOCAL_LIQ_IDS)
+        arg_total = arg_credit + arg_local_liq
+        return {
+            "tech_effective_pct": round(tech * 100.0, 2),
+            "financials_effective_pct": round(fin * 100.0, 2),
+            "healthcare_effective_pct": round(health * 100.0, 2),
+            "argentina_credit_pct": round(arg_credit * 100.0, 2),
+            "argentina_local_liquidity_pct": round(arg_local_liq * 100.0, 2),
+            "argentina_total_exposure_pct": round(arg_total * 100.0, 2),
+        }
 
     def portfolio_daily_returns(self, df: pd.DataFrame, weights: Dict[str, float], lookback: int = 504) -> pd.Series:
         """Compute historical daily USD returns of a weighted portfolio over trailing `lookback` days."""
@@ -129,8 +152,9 @@ class RiskEngine:
         # Conservative composite worst-case annual loss metric
         worst_case_annual_loss_pct = round(min(worst_stress_pct, cvar_99_annual_pct, worst_hist_1y_pct), 2)
 
-        # Aggregate Argentina risk weight
+        # Aggregate Argentina risk weight & look-through exposures
         arg_weight = sum(w for iid, w in weights.items() if self.inst_by_id.get(iid, {}).get("argentina_risk", False))
+        look_through = self.compute_look_through_exposures(weights)
 
         # Concentration check
         top_pos = max(weights.items(), key=lambda kv: kv[1]) if weights else ("CASH_USD", 1.0)
@@ -151,6 +175,8 @@ class RiskEngine:
             "beta_sp500": round(beta_sp500, 2),
             "beta_nasdaq": round(beta_nasdaq, 2),
             "argentina_risk_weight_pct": round(arg_weight * 100.0, 2),
+            "argentina_total_exposure_pct": look_through["argentina_total_exposure_pct"],
+            "look_through_exposures": look_through,
             "top_concentration": {"id": top_pos[0], "weight_pct": round(top_pos[1] * 100.0, 2)},
             "stress_tests": stress_tests,
         }
@@ -188,6 +214,28 @@ class RiskEngine:
                 notes.append(f"Tope de concentración aplicado en {iid} ({cap*100:.0f}%).")
         if excess > 0:
             w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + excess
+
+        # 1b. Look-through Tech effective weight cap (reallocate excess 70% carry USD / 30% GLD)
+        max_eff_tech = float(hp.get("max_effective_tech_weight_pct", self.guardrails.get("max_effective_tech_weight_pct", 30.0))) / 100.0
+        spy_tech = 0.32 * max(0.0, w.get("SPY", 0.0))
+        pure_tech_sum = sum(v for k, v in w.items() if k in self.PURE_TECH_IDS and v > 0)
+        eff_tech = pure_tech_sum + spy_tech
+        if eff_tech > max_eff_tech and pure_tech_sum > 1e-6:
+            target_pure_tech = max(0.0, max_eff_tech - spy_tech)
+            scale_tech = target_pure_tech / pure_tech_sum
+            freed_tech = 0.0
+            for k in list(w.keys()):
+                if k in self.PURE_TECH_IDS and w[k] > 0:
+                    old = w[k]
+                    w[k] = old * scale_tech
+                    freed_tech += old - w[k]
+            if freed_tech > 1e-6:
+                w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + freed_tech * 0.70
+                w["GLD"] = w.get("GLD", 0.0) + freed_tech * 0.30
+                notes.append(
+                    f"Tope look-through Tech aplicado: {eff_tech*100:.1f}% → {max_eff_tech*100:.1f}% "
+                    f"(reasignado 70% carry USD / 30% GLD)."
+                )
 
         # 2. Argentina risk aggregate cap
         arg_sum = sum(v for k, v in w.items() if self.inst_by_id.get(k, {}).get("argentina_risk", False))

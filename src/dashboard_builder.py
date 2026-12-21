@@ -23,6 +23,7 @@ def build_dashboard_payload(
     instructions: Dict[str, Any],
     evolution_history: List[Dict[str, Any]],
     analyst_out: Dict[str, Any],
+    adversarial_committee: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Assemble compact, self-contained JSON payload powering index.html."""
     positions = sorted(
@@ -115,6 +116,7 @@ def build_dashboard_payload(
         "risk_metrics": live_risk_metrics,
         "monte_carlo": monte_carlo,
         "council_log": council_log,
+        "adversarial_committee": adversarial_committee or {},
         "transactions": list(reversed(transactions))[:250],
         "broker_cost_comparison_totals": counterfactual_totals,
         "movements": list(reversed(movements))[:400],

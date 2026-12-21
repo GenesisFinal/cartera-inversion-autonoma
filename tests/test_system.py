@@ -7,6 +7,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
+from src.agents.adversarial_committee_agent import AdversarialCommitteeAgent
 from src.agents.execution_agent import ExecutionAgent
 from src.agents.macro_sentiment_agent import MacroSentimentAgent
 from src.agents.portfolio_committee_agent import PortfolioCommitteeAgent
@@ -386,6 +387,87 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         # High VIX 24.5 -> DEFENSIVE even if SPY > SMA200
         out_vix = ag3.run(df_calm, {"fx_macro": {"vix": 24.5, "us10y_yield": 4.2, "riesgo_pais": 805, "mep_mid": 1650}})
         self.assertEqual(out_vix["regime"], "DEFENSIVE")
+
+    def test_risk_engine_look_through_tech_cap_and_argentina_total_exposure(self) -> None:
+        rng = np.random.default_rng(42)
+        dates = pd.bdate_range("2025-01-01", periods=260)
+        cols = ["XLK", "QQQ", "AAPL", "SPY", "XLF", "XLV", "YMCHO", "BALANZ_AHORRO_USD", "GLD", "BENCH_SP500", "BENCH_NASDAQ"]
+        data = {c: 100.0 * np.exp(np.cumsum(rng.normal(0.0002, 0.008, size=len(dates)))) for c in cols}
+        df = pd.DataFrame(data, index=dates)
+
+        raw_w = {"XLK": 0.25, "QQQ": 0.15, "AAPL": 0.10, "SPY": 0.20, "YMCHO": 0.10, "BALANZ_AHORRO_USD": 0.10, "GLD": 0.10}
+        lt_pre = self.risk.compute_look_through_exposures(raw_w)
+        # Tech = 25 + 15 + 10 + 0.32*20 = 56.4%
+        self.assertAlmostEqual(lt_pre["tech_effective_pct"], 56.4, places=1)
+        # Argentina total = YMCHO (10%) + BALANZ_AHORRO_USD (10%) = 20%
+        self.assertAlmostEqual(lt_pre["argentina_total_exposure_pct"], 20.0, places=1)
+
+        adj_w, post_metrics, notes = self.risk.enforce_risk_budget(df, raw_w, current_drawdown_pct=0.0)
+        lt_post = post_metrics["look_through_exposures"]
+        self.assertLessEqual(lt_post["tech_effective_pct"], 30.05)
+        self.assertTrue(any("look-through Tech" in n for n in notes))
+        self.assertGreater(adj_w.get("GLD", 0.0), 0.10)
+
+    def test_adversarial_committee_blocks_overtrading_and_tech_overlap(self) -> None:
+        ag8 = AdversarialCommitteeAgent(risk_engine=self.risk)
+        portfolio_state = {
+            "nav_usd": 100000.0,
+            "cash_usd": 12000.0,
+            "cumulative_fees_usd": 500.0,
+            "monthly_volume_by_broker_usd": {"IOL": 120000.0, "BALANZ": 5000.0, "CONSULTATIO": 0.0},
+            "positions": {
+                "XLK": {"market_value_usd": 20000.0},
+                "QQQ": {"market_value_usd": 10000.0},
+                "SPY": {"market_value_usd": 15000.0},
+            },
+        }
+        orders = [
+            {"instrument_id": "AAPL", "side": "BUY", "notional_usd": 5000.0, "emergency_risk_override": False},
+            {"instrument_id": "BALANZ_AHORRO_USD", "side": "BUY", "notional_usd": 4000.0, "emergency_risk_override": False},
+        ]
+        out = ag8.run(
+            portfolio_state=portfolio_state,
+            orders=orders,
+            cro_out={"risk_metrics": {"worst_case_annual_loss_pct": -19.0}},
+            macro_out={"regime": "NEUTRAL", "indicators": {"us10y": 4.9, "vix": 17.5, "riesgo_pais": 800}},
+            snapshot={"fx_macro": {"us10y_yield": 4.9, "vix": 17.5, "riesgo_pais": 800, "canje_ccl_mep_pct": 5.0}},
+            instructions={"execution_hyperparameters": {"max_effective_tech_weight_pct": 30.0, "max_monthly_turnover_pct": 80.0}},
+        )
+        # Overtrading blocks AAPL, allows 0%-fee BALANZ_AHORRO_USD park
+        self.assertEqual(len(out["blocked_orders"]), 1)
+        self.assertEqual(out["blocked_orders"][0]["instrument_id"], "AAPL")
+        self.assertEqual(len(out["approved_orders"]), 1)
+        self.assertEqual(out["approved_orders"][0]["instrument_id"], "BALANZ_AHORRO_USD")
+        self.assertEqual(out["verdict"], "APROBAR_CON_CONDICIONES")
+
+    def test_adversarial_committee_approves_clean_non_overlapping_trade(self) -> None:
+        ag8 = AdversarialCommitteeAgent(risk_engine=self.risk)
+        portfolio_state = {
+            "nav_usd": 100000.0,
+            "cash_usd": 8000.0,
+            "cumulative_fees_usd": 40.0,
+            "monthly_volume_by_broker_usd": {"IOL": 10000.0, "BALANZ": 0.0, "CONSULTATIO": 0.0},
+            "positions": {
+                "SPY": {"market_value_usd": 30000.0},
+                "XLV": {"market_value_usd": 20000.0},
+                "XLF": {"market_value_usd": 20000.0},
+                "GLD": {"market_value_usd": 22000.0},
+            },
+        }
+        orders = [
+            {"instrument_id": "XLE", "side": "BUY", "notional_usd": 4000.0, "emergency_risk_override": False},
+        ]
+        out = ag8.run(
+            portfolio_state=portfolio_state,
+            orders=orders,
+            cro_out={"risk_metrics": {"worst_case_annual_loss_pct": -15.0}},
+            macro_out={"regime": "CONSTRUCTIVE", "indicators": {"us10y": 4.1, "vix": 14.5, "riesgo_pais": 650}},
+            snapshot={"fx_macro": {"us10y_yield": 4.1, "vix": 14.5, "riesgo_pais": 650, "canje_ccl_mep_pct": 2.0}},
+            instructions={"execution_hyperparameters": {"max_effective_tech_weight_pct": 30.0, "max_monthly_turnover_pct": 80.0}},
+        )
+        self.assertEqual(len(out["blocked_orders"]), 0)
+        self.assertEqual(len(out["approved_orders"]), 1)
+        self.assertEqual(out["verdict"], "APROBAR")
 
 
 if __name__ == "__main__":

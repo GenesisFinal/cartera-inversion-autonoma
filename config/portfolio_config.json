@@ -17,6 +17,8 @@
     "max_single_stock_weight_pct": 12.0,
     "max_single_etf_weight_pct": 28.0,
     "max_argentina_risk_weight_pct": 35.0,
+    "max_effective_tech_weight_pct": 30.0,
+    "max_monthly_turnover_pct": 80.0,
     "min_cash_and_mm_floor_pct": 3.0,
     "min_rebalance_drift_deadband_pct": 3.0,
     "min_expected_alpha_cost_multiple": 2.5,

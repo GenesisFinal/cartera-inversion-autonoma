@@ -1,69 +1,69 @@
 {
-  "run_at": "2026-12-20T22:48:06.754918-03:00",
-  "mode": "weekly_evolve",
-  "llm_active": true,
+  "run_at": "2026-12-21T14:45:53.146419-03:00",
+  "mode": "eod_review",
+  "llm_active": false,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-18."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-21."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 15.92% | Peor 1Y: 5.17%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.77% | Peor 1Y: 7.45%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen NEUTRAL | VIX 17.4 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas de Estados Unidos elevadas (US10Y en 4.98%) y un riesgo país argentino en 805 puntos básicos. Las condiciones financieras globales reflejan cautela mientras los inversores evalúan la renta variable latinoamericana y la estabilidad cambiaria local con brechas acotadas.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 17.8 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "CONSTRUCTIVE",
+      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera -0.3% respecto de su media móvil de 200 ruedas con VIX en 17.8 y tasa US10Y en 5.01%. En el frente local, el Riesgo País marca 805 pb, dólar MEP en $1664.85 (brecha 0.6%), manteniendo postura CONSTRUCTIVO en activos locales.",
       "key_risks": [
-        "Tasa de referencia de EE.UU. en niveles restrictivos que presionan los activos de riesgo globales.",
-        "Volatilidad en la compresión del riesgo país argentino y sostenibilidad de los flujos externos."
+        "Volatilidad implícita (VIX 17.8) y sensibilidad de valuaciones tech a tasas (5.01%).",
+        "Dinámica de Riesgo País (805 pb) y canje CCL/MEP (5.5%)."
       ],
       "opportunity_sectors": [
-        "Tecnología y Fintech en América Latina (Nu, Mercado Libre)",
-        "Deuda soberana y corporativa emergente con atractivo retorno por yield"
+        "CEDEARs Quality Growth & Semiconductores/IA",
+        "Bonos Soberanos/ONs USD y Energía Vaca Muerta (VIST/YPF)"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -21.01% (límite -25.0%). Volatilidad anualizada: 12.98% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.11% (límite -25.0%). Volatilidad anualizada: 13.43% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "CRO desescaló riesgo en 1 paso(s) para garantizar pérdida máxima proyectada (-21.01%) dentro del límite -25.0%."
+        "Tope look-through Tech aplicado: 38.4% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo weekly_evolve: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 40.8,
+          "allocation_pct": 42.2,
           "health_score": 72.0
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 34.8,
+          "allocation_pct": 35.9,
           "health_score": 69.7
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 24.4,
-          "health_score": 63.1
+          "allocation_pct": 21.8,
+          "health_score": 62.6
         }
       ]
     },
@@ -77,9 +77,16 @@
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Instrucciones evolucionadas a v1.4.0. [Auto-Aprendizaje v1.4.0] El ensemble demuestra resiliencia superior con un DD menor al 14% y alfa positivo frente al S&P500, validando la retención de los priors actuales frente al candidato conservador.",
-      "evolved": true,
+      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
+      "evolved": false,
       "version": "1.4.0"
+    },
+    {
+      "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
+      "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
+      "status": "OK",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 10.2% | Rotación 157.2% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "verdict": "DIFERIR"
     }
   ]
 }
