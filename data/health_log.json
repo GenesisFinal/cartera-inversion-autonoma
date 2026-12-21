@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T18:59:10.586317-03:00",
+  "checked_at": "2026-12-21T20:13:39.450386-03:00",
   "passed_count": 12,
   "total_checks": 12,
   "all_passed": true,
@@ -8,37 +8,37 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$6,291.36 + Pos=$91,032.97 vs NAV=$97,324.33 (Δ=$0.0001)"
+      "detail": "Cash=$5,022.89 + Pos=$92,285.34 vs NAV=$97,308.23 (Δ=$0.0001)"
     },
     {
       "id": "CHK_02_BID_ASK",
       "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
       "passed": true,
-      "detail": "19 transacciones verificadas, 0 anomalías de punta."
+      "detail": "20 transacciones verificadas, 0 anomalías de punta."
     },
     {
       "id": "CHK_03_MARKET_HOURS",
       "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
       "passed": true,
-      "detail": "100% de las 19 operaciones ejecutadas dentro de rueda BYMA."
+      "detail": "100% de las 20 operaciones ejecutadas dentro de rueda BYMA."
     },
     {
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
       "passed": true,
-      "detail": "Peor escenario proyectado/histórico: -20.74% (tope -25.00%)."
+      "detail": "Peor escenario proyectado/histórico: -21.00% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
       "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
       "passed": true,
-      "detail": "19/19 transacciones con nota explicativa completa."
+      "detail": "20/20 transacciones con nota explicativa completa."
     },
     {
       "id": "CHK_06_MOVEMENTS_LEDGER",
       "name": "Conciliación Libro Mayor de Movimientos vs Comisiones",
       "passed": true,
-      "detail": "Movimientos de costos=$493.24 vs Transacciones=$493.24 (Δ=$0.00)."
+      "detail": "Movimientos de costos=$501.62 vs Transacciones=$501.62 (Δ=$0.00)."
     },
     {
       "id": "CHK_07_DATA_SOURCES",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "13 posiciones activas | NAV=$97,324.33 USD."
+      "detail": "14 posiciones activas | NAV=$97,308.23 USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",
@@ -74,7 +74,7 @@
       "id": "CHK_12_ANTI_CHURN_WHIPSAW",
       "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
       "passed": true,
-      "detail": "19 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
+      "detail": "20 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
     }
   ]
 }

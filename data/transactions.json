@@ -1026,5 +1026,59 @@
       "CASH_SWEEP"
     ],
     "rationale_note": "Barrido de liquidez remanente ($4,433.85 USD) a FCI Balanz Ahorro en Dólares - Clase A (0% comisión de suscripción/rescate) para eliminar arrastre de caja al 0%."
+  },
+  {
+    "tx_id": "TX-20261221-9790DF",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "COST",
+    "instrument_name": "Costco Wholesale Corp (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "IOL",
+    "quantity": 1.215232,
+    "mid_price_usd": 1030.560059,
+    "bid_price_usd": 1024.2149,
+    "ask_price_usd": 1036.905217,
+    "execution_price_usd": 1036.905217,
+    "gross_usd": 1260.08,
+    "commission_usd": 6.3004,
+    "byma_fee_usd": 0.63,
+    "iva_usd": 1.4554,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 7.7108,
+    "total_cost_usd": 8.3858,
+    "net_cash_impact_usd": -1268.4658,
+    "net_usd": 1268.4658,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 6.3004,
+        "byma_fee_usd": 0.63,
+        "iva_usd": 1.4554,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 8.3858,
+        "effective_bps": 66.55
+      },
+      "IOL": {
+        "commission_usd": 6.3004,
+        "byma_fee_usd": 0.63,
+        "iva_usd": 1.4554,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 8.3858,
+        "effective_bps": 66.55
+      },
+      "CONSULTATIO": {
+        "commission_usd": 6.3004,
+        "byma_fee_usd": 0.63,
+        "iva_usd": 1.4554,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 8.3858,
+        "effective_bps": 66.55
+      }
+    },
+    "model_attribution": [
+      "M02"
+    ],
+    "rationale_note": "Barrido automático de caja ociosa (6.5% sin remunerar): despliegue de $1,260.08 USD en Costco Wholesale Corp (CEDEAR) (subponderado vs objetivo 6.6%) sin ventas ni rotación innecesaria."
   }
 ]

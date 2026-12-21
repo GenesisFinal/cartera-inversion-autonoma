@@ -768,5 +768,49 @@
     "amount_usd": -4433.85,
     "balance_after_usd": 6291.3585,
     "detail": "Compra 3.1412 u. de BALANZ_AHORRO_USD @ $1411.5200 (Ask)"
+  },
+  {
+    "mov_id": "MOV-D31142A3",
+    "tx_id": "TX-20261221-9790DF",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "COST",
+    "broker": "IOL",
+    "amount_usd": -1260.08,
+    "balance_after_usd": 5031.2785,
+    "detail": "Compra 1.2152 u. de COST @ $1036.9052 (Ask)"
+  },
+  {
+    "mov_id": "MOV-1100E44E",
+    "tx_id": "TX-20261221-9790DF",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "type": "COMISION_BROKER",
+    "instrument_id": "COST",
+    "broker": "IOL",
+    "amount_usd": -6.3004,
+    "balance_after_usd": 5024.9781,
+    "detail": "Comisión IOL (COST)"
+  },
+  {
+    "mov_id": "MOV-6B5AC694",
+    "tx_id": "TX-20261221-9790DF",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "type": "DERECHO_MERCADO_BYMA",
+    "instrument_id": "COST",
+    "broker": "IOL",
+    "amount_usd": -0.63,
+    "balance_after_usd": 5024.3481,
+    "detail": "Derecho de Mercado BYMA (COST)"
+  },
+  {
+    "mov_id": "MOV-7459655E",
+    "tx_id": "TX-20261221-9790DF",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "type": "IVA_21",
+    "instrument_id": "COST",
+    "broker": "IOL",
+    "amount_usd": -1.4554,
+    "balance_after_usd": 5022.8927,
+    "detail": "IVA 21% sobre aranceles (COST)"
   }
 ]

@@ -2,18 +2,18 @@
   "portfolio_name": "Alpha Argentina USD — Cartera Autónoma Multi-Agente",
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
-  "cash_usd": 6291.3585,
-  "positions_value_usd": 91032.9682,
-  "nav_usd": 97324.3267,
+  "cash_usd": 5022.8927,
+  "positions_value_usd": 92285.3378,
+  "nav_usd": 97308.2305,
   "peak_nav_usd": 100000.0,
-  "current_drawdown_pct": -2.68,
-  "total_return_pct": -2.68,
-  "unrealized_pnl_usd": -1491.5983,
+  "current_drawdown_pct": -2.69,
+  "total_return_pct": -2.69,
+  "unrealized_pnl_usd": -1507.6949,
   "realized_pnl_usd": -1184.0622,
-  "cumulative_fees_usd": 493.2365,
+  "cumulative_fees_usd": 501.6223,
   "monthly_volume_by_broker_usd": {
     "BALANZ": 4433.85,
-    "IOL": 0.0,
+    "IOL": 1260.08,
     "CONSULTATIO": 0.0
   },
   "positions": {
@@ -34,7 +34,7 @@
         "M01"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 13.55
     },
     "GLD": {
@@ -55,7 +55,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 2.28
     },
     "XLE": {
@@ -75,7 +75,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.04
     },
     "XLF": {
@@ -95,7 +95,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.13
     },
     "XLV": {
@@ -115,7 +115,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.02
     },
     "BALANZ_AHORRO_USD": {
@@ -137,7 +137,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 10.31
     },
     "YMCHO": {
@@ -157,7 +157,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 4.42
     },
     "AAPL": {
@@ -177,7 +177,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.5
     },
     "JPM": {
@@ -197,7 +197,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.4
     },
     "LLY": {
@@ -217,7 +217,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.26
     },
     "V": {
@@ -237,7 +237,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.55
     },
     "XLK": {
@@ -258,7 +258,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 17.36
     },
     "QQQ": {
@@ -278,13 +278,33 @@
         "M01"
       ],
       "opened_at": "2026-12-18T16:51:24.035785-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 7.71
+    },
+    "COST": {
+      "id": "COST",
+      "name": "Costco Wholesale Corp (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 1.215232,
+      "avg_cost_usd": 1043.805795,
+      "last_price_usd": 1030.560059,
+      "bid_usd": 1024.2149,
+      "ask_usd": 1036.905217,
+      "market_value_usd": 1252.3696,
+      "unrealized_pnl_usd": -16.0966,
+      "unrealized_pnl_pct": -1.27,
+      "models": [
+        "M02"
+      ],
+      "opened_at": "2026-12-21T16:45:00-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
+      "weight_pct": 1.29
     }
   },
   "pending_orders": [],
   "created_at": "2026-12-04T16:45:00-03:00",
-  "last_valuation_at": "2026-12-21T18:59:10.507958-03:00",
+  "last_valuation_at": "2026-12-21T20:13:39.381602-03:00",
   "price_anomalies_blocked": [],
   "last_macro_regime": "CONSTRUCTIVE",
   "monthly_volume_month": "2026-12"

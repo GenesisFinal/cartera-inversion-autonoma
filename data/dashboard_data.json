@@ -1,9 +1,9 @@
 {
-  "generated_at_art": "2026-12-21T18:59:10.590054-03:00",
+  "generated_at_art": "2026-12-21T20:13:39.454239-03:00",
   "portfolio_name": "Alpha Argentina USD — Cartera Autónoma Multi-Agente",
   "prompt_version": "1.4.0",
   "calendar_status": {
-    "checked_at_art": "2026-12-21T18:59:10.589852-03:00",
+    "checked_at_art": "2026-12-21T20:13:39.453955-03:00",
     "is_byma_open": false,
     "is_trading_day": true,
     "last_valid_session_art": "2026-12-21T16:45:00-03:00",
@@ -27,15 +27,15 @@
   },
   "portfolio_summary": {
     "initial_capital_usd": 100000.0,
-    "nav_usd": 97324.3267,
-    "cash_usd": 6291.3585,
-    "positions_value_usd": 91032.9682,
-    "total_return_pct": -2.68,
-    "unrealized_pnl_usd": -1491.5983,
+    "nav_usd": 97308.2305,
+    "cash_usd": 5022.8927,
+    "positions_value_usd": 92285.3378,
+    "total_return_pct": -2.69,
+    "unrealized_pnl_usd": -1507.6949,
     "realized_pnl_usd": -1184.0622,
-    "cumulative_fees_usd": 493.2365,
-    "current_drawdown_pct": -2.68,
-    "positions_count": 13,
+    "cumulative_fees_usd": 501.6223,
+    "current_drawdown_pct": -2.69,
+    "positions_count": 14,
     "pending_orders_count": 0
   },
   "allocations": {
@@ -43,14 +43,14 @@
       "CEDEAR_ETF": 63348.64,
       "FCI": 10036.59,
       "CORP_BOND_ON": 4300.66,
-      "CEDEAR_STOCK": 13347.08,
-      "CASH_USD": 6291.36
+      "CEDEAR_STOCK": 14599.45,
+      "CASH_USD": 5022.89
     },
     "by_broker": {
-      "IOL": 80996.38,
-      "BALANZ": 16327.95
+      "IOL": 82248.75,
+      "BALANZ": 15059.48
     },
-    "nav_usd": 97324.33
+    "nav_usd": 97308.23
   },
   "positions": [
     {
@@ -71,7 +71,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 17.36
     },
     {
@@ -91,7 +91,7 @@
         "M01"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 13.55
     },
     {
@@ -113,7 +113,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 10.31
     },
     {
@@ -133,7 +133,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.13
     },
     {
@@ -153,7 +153,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.04
     },
     {
@@ -173,7 +173,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 8.02
     },
     {
@@ -193,7 +193,7 @@
         "M01"
       ],
       "opened_at": "2026-12-18T16:51:24.035785-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 7.71
     },
     {
@@ -213,7 +213,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 4.42
     },
     {
@@ -233,7 +233,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.55
     },
     {
@@ -253,7 +253,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.5
     },
     {
@@ -273,7 +273,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.4
     },
     {
@@ -293,7 +293,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 3.26
     },
     {
@@ -314,8 +314,28 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-21T18:59:10.507958-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
       "weight_pct": 2.28
+    },
+    {
+      "id": "COST",
+      "name": "Costco Wholesale Corp (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 1.215232,
+      "avg_cost_usd": 1043.805795,
+      "last_price_usd": 1030.560059,
+      "bid_usd": 1024.2149,
+      "ask_usd": 1036.905217,
+      "market_value_usd": 1252.3696,
+      "unrealized_pnl_usd": -16.0966,
+      "unrealized_pnl_pct": -1.27,
+      "models": [
+        "M02"
+      ],
+      "opened_at": "2026-12-21T16:45:00-03:00",
+      "last_updated": "2026-12-21T20:13:39.381602-03:00",
+      "weight_pct": 1.29
     }
   ],
   "pending_orders": [],
@@ -891,28 +911,28 @@
         97928.8,
         96796.62,
         97410.36,
-        97981.34,
+        97981.33,
         97886.79,
         98828.6,
         99363.72,
         99227.75,
         99486.2,
-        99178.57,
+        99178.58,
         99817.02,
-        100045.02,
+        100045.01,
         100149.52,
         100664.54,
         100241.06,
         100743.77,
-        100242.34,
-        100233.08,
+        100242.33,
+        100233.09,
         101173.48,
         100478.58,
         100787.06,
         101437.61,
         100839.17,
         98135.08,
-        98096.1,
+        98096.09,
         98911.67,
         99341.95,
         100222.85,
@@ -941,13 +961,13 @@
         102527.63,
         102232.05,
         102168.34,
-        103032.84,
+        103032.83,
         104123.45,
         104415.52,
         103875.12,
-        104847.99,
+        104848.0,
         104704.21,
-        104640.69,
+        104640.7,
         105550.83,
         105424.81,
         105645.6,
@@ -964,10 +984,10 @@
         101962.13,
         100128.51,
         99890.46,
-        97722.11,
+        97722.1,
         97644.73,
-        98312.28,
-        97368.41,
+        98312.29,
+        97368.42,
         98778.53,
         99291.28,
         98569.27,
@@ -986,12 +1006,12 @@
         92905.92,
         92842.01,
         92364.27,
-        98972.51,
+        98972.52,
         97260.58,
         98561.91,
         98849.63,
         98970.12,
-        97984.21,
+        97984.22,
         98027.92,
         96740.61,
         98215.37,
@@ -1021,19 +1041,19 @@
         106581.41,
         106304.16,
         106840.16,
-        106427.78,
+        106427.77,
         107726.68,
         107970.02,
-        108588.86,
-        108276.64,
+        108588.85,
+        108276.65,
         108440.71,
         108594.73,
         109048.62,
-        109264.63,
+        109264.64,
         109781.15,
         108602.76,
         109230.57,
-        108720.55,
+        108720.56,
         108185.4,
         107838.61,
         108767.07,
@@ -1048,17 +1068,17 @@
         111461.27,
         111201.36,
         111780.78,
-        111841.36,
-        111566.47,
+        111841.37,
+        111566.48,
         111725.29,
         111635.37,
         112041.15,
         112497.91,
         112475.92,
-        113201.13,
+        113201.12,
         113185.22,
         113538.55,
-        113414.05,
+        113414.04,
         113333.5,
         113149.5,
         112924.55,
@@ -1067,7 +1087,7 @@
         111774.01,
         113159.08,
         112721.06,
-        113323.59,
+        113323.6,
         113387.55,
         113952.73,
         113318.87,
@@ -1078,9 +1098,9 @@
         113918.53,
         112999.98,
         113195.86,
-        112893.36,
+        112893.35,
         114087.93,
-        113885.35,
+        113885.34,
         114261.66,
         114268.78,
         114815.76,
@@ -1090,7 +1110,7 @@
         115775.74,
         116742.24,
         117587.31,
-        117710.9,
+        117710.89,
         118515.98,
         118727.63,
         118863.35,
@@ -1101,18 +1121,18 @@
         120054.04,
         121044.16,
         120931.25,
-        120432.04,
+        120432.03,
         120354.17,
         120568.58,
         121509.08,
         122064.15,
         122352.85,
-        122539.99,
+        122539.98,
         122715.57,
         123700.5,
         123637.39,
-        124935.7,
-        124121.16,
+        124935.69,
+        124121.15,
         122575.96,
         125021.08,
         124630.14,
@@ -1124,21 +1144,21 @@
         125250.66,
         125874.24,
         126318.95,
-        125971.17,
+        125971.18,
         126115.0,
         126415.56,
         126049.19,
         125612.19,
         125834.43,
         123994.88,
-        124806.98,
+        124806.99,
         123978.11,
-        124090.67,
+        124090.66,
         126364.31,
         126240.09,
         126825.63,
         125331.93,
-        124790.64,
+        124790.63,
         123563.98,
         123207.31,
         123550.7,
@@ -1150,22 +1170,22 @@
         126488.22,
         126542.54,
         126586.49,
-        126520.52,
-        126889.59,
+        126520.51,
+        126889.58,
         127309.12,
         127391.81,
-        127593.04,
+        127593.03,
         128117.5,
-        128267.17,
+        128267.16,
         126972.76,
         126604.05,
         126658.01,
         125954.1,
         126758.69,
-        127751.85,
-        129102.49,
+        127751.84,
+        129102.48,
         130169.25,
-        130123.82,
+        130123.81,
         130849.61,
         128645.44,
         128740.04,
@@ -1181,12 +1201,12 @@
         132108.23,
         132273.0,
         132060.01,
-        132336.66,
+        132336.65,
         133905.52,
         135440.56,
-        136372.56,
+        136372.55,
         137410.83,
-        139504.31,
+        139504.3,
         141725.67,
         141956.05,
         135775.95,
@@ -1194,28 +1214,28 @@
         136149.78,
         134623.19,
         132818.21,
-        136281.4,
+        136281.39,
         138372.19,
         137670.56,
         138691.26,
         135733.46,
         136717.68,
-        135154.8,
+        135154.79,
         136964.43,
         137026.03,
         138721.48,
         139073.5,
         139284.68,
         140196.74,
-        139661.92,
+        139661.91,
         139831.32,
         140493.68,
         136283.27,
         137506.46,
-        136461.71,
+        136461.7,
         136217.49,
         137395.16,
-        137859.26,
+        137859.25,
         138348.85,
         135900.32,
         134727.98,
@@ -1223,7 +1243,7 @@
         136489.32,
         134008.54,
         132540.89,
-        129318.26,
+        129318.25,
         130086.19,
         129721.62,
         131574.01,
@@ -1232,7 +1252,7 @@
         127687.21,
         131838.9,
         132688.16,
-        131798.04,
+        131798.03,
         132166.99,
         133134.43,
         135854.63,
@@ -1244,7 +1264,7 @@
         140159.74,
         141507.7,
         140723.47,
-        139208.66,
+        139208.65,
         141415.08,
         140049.61,
         142000.65,
@@ -1253,9 +1273,9 @@
         140159.67,
         141214.28,
         141353.91,
-        140600.83,
+        140600.82,
         142198.79,
-        144854.74,
+        144854.73,
         144110.66,
         145967.52,
         146808.39,
@@ -1263,7 +1283,7 @@
         146280.68,
         146928.01,
         144979.9,
-        144890.05,
+        144890.06,
         144206.28,
         145298.99,
         145431.52,
@@ -1272,7 +1292,7 @@
         146691.24,
         146281.79,
         146985.05,
-        147459.71,
+        147459.72,
         148353.52,
         149271.34,
         148855.96,
@@ -1297,8 +1317,8 @@
         143610.55,
         142767.88,
         143990.24,
-        143442.24,
-        144051.37,
+        143442.25,
+        144051.38,
         145173.54,
         145741.44,
         144374.71,
@@ -1324,7 +1344,7 @@
         148560.41,
         148768.45,
         149521.16,
-        149879.22,
+        149879.23,
         149254.2,
         149066.22,
         147517.17,
@@ -1334,7 +1354,7 @@
         148248.46,
         149065.44,
         148719.92,
-        149862.88,
+        149862.89,
         148513.25,
         148323.42,
         147160.17,
@@ -1355,7 +1375,7 @@
         150393.64,
         149144.71,
         149259.85,
-        149690.91,
+        149690.92,
         148150.24,
         148454.16,
         147823.89,
@@ -1385,17 +1405,17 @@
         144926.77,
         146909.17,
         141631.6,
-        142342.13,
+        142342.14,
         145419.51,
         144560.14,
-        145460.09,
+        145460.1,
         145163.87,
         145730.8,
         143989.39,
         142641.26,
         140971.53,
         138656.31,
-        135552.32,
+        135552.33,
         139527.71,
         140336.92,
         140584.72,
@@ -1410,7 +1430,7 @@
         142539.78,
         142526.2,
         139390.81,
-        138973.35,
+        138973.36,
         137408.6,
         135338.63,
         136307.44,
@@ -5502,29 +5522,29 @@
     }
   ],
   "risk_metrics": {
-    "annualized_vol_pct": 13.31,
-    "downside_vol_pct": 10.63,
-    "expected_ann_return_hist_pct": 15.95,
-    "var_95_daily_pct": -1.12,
-    "var_99_daily_pct": -2.36,
-    "cvar_99_annual_est_pct": -15.02,
-    "worst_hist_1y_pct": 10.21,
-    "worst_stress_pct": -20.74,
-    "worst_case_annual_loss_pct": -20.74,
+    "annualized_vol_pct": 13.38,
+    "downside_vol_pct": 10.68,
+    "expected_ann_return_hist_pct": 16.01,
+    "var_95_daily_pct": -1.11,
+    "var_99_daily_pct": -2.38,
+    "cvar_99_annual_est_pct": -15.1,
+    "worst_hist_1y_pct": 10.47,
+    "worst_stress_pct": -21.0,
+    "worst_case_annual_loss_pct": -21.0,
     "limit_max_annual_loss_pct": -25.0,
-    "risk_budget_utilization_pct": 83.0,
+    "risk_budget_utilization_pct": 84.0,
     "compliant_with_25pct_limit": true,
     "beta_sp500": 0.75,
     "beta_nasdaq": 0.53,
     "argentina_risk_weight_pct": 4.42,
-    "argentina_total_exposure_pct": 21.2,
+    "argentina_total_exposure_pct": 19.9,
     "look_through_exposures": {
-      "tech_effective_pct": 32.9,
-      "financials_effective_pct": 16.84,
+      "tech_effective_pct": 32.91,
+      "financials_effective_pct": 16.85,
       "healthcare_effective_pct": 12.78,
       "argentina_credit_pct": 4.42,
-      "argentina_local_liquidity_pct": 16.78,
-      "argentina_total_exposure_pct": 21.2
+      "argentina_local_liquidity_pct": 15.48,
+      "argentina_total_exposure_pct": 19.9
     },
     "top_concentration": {
       "id": "XLK",
@@ -5535,28 +5555,28 @@
         "id": "TECH_BEAR_2022",
         "name": "Bear Market Tecnológico (Estilo 2022)",
         "description": "Caída S&P 500 -22%, Nasdaq -33%, suba de tasas US +150 pb.",
-        "estimated_portfolio_impact_pct": -20.54,
+        "estimated_portfolio_impact_pct": -20.81,
         "within_25pct_limit": true
       },
       {
         "id": "GLOBAL_LIQUIDITY_CRASH",
         "name": "Shock Sistémico Global (Estilo COVID 2020)",
         "description": "Pánico de liquidez global -28% en renta variable, compresión parcial vía refugios.",
-        "estimated_portfolio_impact_pct": -20.74,
+        "estimated_portfolio_impact_pct": -21.0,
         "within_25pct_limit": true
       },
       {
         "id": "ARGENTINA_SOVEREIGN_SHOCK",
         "name": "Crisis Soberana & Brecha Argentina",
         "description": "Suba abrupta de Riesgo País +600 pb y caída de activos locales -32%.",
-        "estimated_portfolio_impact_pct": -4.7,
+        "estimated_portfolio_impact_pct": -4.75,
         "within_25pct_limit": true
       },
       {
         "id": "STAGFLATION_RATE_SPIKE",
         "name": "Estanflación & Repunte Inflacionario",
         "description": "Caída acciones -15%, bonos largos -18%, oro defensivo.",
-        "estimated_portfolio_impact_pct": -16.04,
+        "estimated_portfolio_impact_pct": -16.25,
         "within_25pct_limit": true
       }
     ]
@@ -5578,122 +5598,122 @@
       "M12"
     ],
     "p10": [
-      97324.33,
-      94687.76,
-      93778.59,
-      93606.47,
-      93677.99,
-      93742.3,
-      93998.93,
-      94517.88,
-      94760.56,
-      94900.25,
-      95645.55,
-      95665.22,
-      96048.79
+      97308.23,
+      94671.83,
+      93796.86,
+      93588.19,
+      93695.02,
+      93713.74,
+      93948.59,
+      94496.92,
+      94790.55,
+      94910.65,
+      95608.99,
+      95727.17,
+      96165.52
     ],
     "p25": [
-      97324.33,
-      96833.52,
-      96963.6,
-      97381.74,
-      97929.14,
-      98547.99,
-      99088.4,
-      99527.68,
-      100514.2,
-      101188.76,
-      101953.24,
-      102935.32,
-      103835.8
+      97308.23,
+      96851.43,
+      96960.74,
+      97371.6,
+      97926.38,
+      98542.73,
+      99125.8,
+      99561.14,
+      100506.38,
+      101174.0,
+      102055.9,
+      102999.22,
+      103874.0
     ],
     "p50": [
-      97324.33,
-      98740.64,
-      99882.72,
-      101143.78,
-      102260.33,
-      103441.23,
-      104549.43,
-      105964.87,
-      107057.96,
-      108305.14,
-      109651.75,
-      110821.13,
-      112119.92
+      97308.23,
+      98740.43,
+      99901.06,
+      101142.82,
+      102255.09,
+      103463.13,
+      104568.11,
+      105977.33,
+      107099.54,
+      108270.57,
+      109688.96,
+      110914.41,
+      112059.45
     ],
     "p75": [
-      97324.33,
-      100453.51,
-      102594.32,
-      104528.53,
-      106380.14,
-      108308.67,
-      110015.65,
-      112012.72,
-      113348.51,
-      115089.03,
-      116754.01,
-      118647.77,
-      120445.03
+      97308.23,
+      100447.27,
+      102591.67,
+      104512.02,
+      106393.78,
+      108317.91,
+      110022.53,
+      112071.99,
+      113361.49,
+      115141.67,
+      116806.64,
+      118762.7,
+      120588.68
     ],
     "p90": [
-      97324.33,
-      102043.44,
-      104937.0,
-      107581.59,
-      109942.31,
-      112385.26,
-      114900.32,
-      117043.06,
-      119200.86,
-      121337.82,
-      123448.65,
-      125440.01,
-      127517.6
+      97308.23,
+      102044.47,
+      104944.88,
+      107552.19,
+      109970.57,
+      112444.35,
+      114924.69,
+      117117.41,
+      119269.08,
+      121401.88,
+      123627.35,
+      125605.48,
+      127638.35
     ],
     "spy_p50": [
-      97324.33,
-      98252.29,
-      99087.21,
-      99809.16,
-      100732.21,
-      101507.04,
-      102057.6,
-      102970.26,
-      103741.43,
-      104552.6,
-      105460.24,
-      106191.83,
-      107315.92
+      97308.23,
+      98236.05,
+      99070.82,
+      99792.65,
+      100715.55,
+      101490.25,
+      102040.72,
+      102953.23,
+      103724.28,
+      104535.3,
+      105442.8,
+      106174.27,
+      107298.17
     ],
     "qqq_p50": [
-      97324.33,
-      98182.45,
-      99183.2,
-      99771.06,
-      100813.78,
-      101675.08,
-      102330.59,
-      103407.43,
-      103857.92,
-      104679.12,
-      105773.14,
-      106676.59,
-      107696.07
+      97308.23,
+      98166.21,
+      99166.8,
+      99754.56,
+      100797.11,
+      101658.26,
+      102313.66,
+      103390.33,
+      103840.74,
+      104661.81,
+      105755.65,
+      106658.94,
+      107678.25
     ],
-    "expected_12m_return_pct": 15.2,
-    "mean_12m_return_pct": 15.22,
-    "p10_12m_return_pct": -1.31,
-    "p90_12m_return_pct": 31.02,
-    "prob_positive_pct": 88.2,
-    "prob_beat_sp500_pct": 82.0,
-    "prob_beat_dow_pct": 83.0,
-    "prob_beat_nasdaq_pct": 62.9,
+    "expected_12m_return_pct": 15.16,
+    "mean_12m_return_pct": 15.31,
+    "p10_12m_return_pct": -1.17,
+    "p90_12m_return_pct": 31.17,
+    "prob_positive_pct": 88.4,
+    "prob_beat_sp500_pct": 82.3,
+    "prob_beat_dow_pct": 83.5,
+    "prob_beat_nasdaq_pct": 63.0,
     "prob_breach_minus25_pct": 0.03
   },
   "council_log": {
-    "run_at": "2026-12-21T18:59:10.589477-03:00",
+    "run_at": "2026-12-21T20:13:39.453649-03:00",
     "mode": "market_run",
     "llm_active": true,
     "agents": [
@@ -5715,14 +5735,14 @@
         "status": "OK",
         "summary": "Régimen CONSTRUCTIVE | VIX 17.0 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
         "regime": "CONSTRUCTIVE",
-        "narrative_es": "El régimen cuantitativo constructivo y las expectativas de un rally navideño en EE.UU. conviven con una tasa del Tesoro de 10 años en máximos de 5.01%. A nivel local, el riesgo país en 805 puntos básicos y los anuncios de inversión bajo el RIGI (Vista, Trafigura y Rio Tinto) consolidan un escenario atractivo para activos de riesgo en dólares.",
+        "narrative_es": "El régimen cuantitativo constructivo y el S&P 500 apuntan a un cierre de año positivo, mitigando el impacto de un rendimiento del Tesoro estadounidense en 5,01%. A nivel local, el riesgo país en 805 puntos básicos y el atractivo por bonos provinciales y proyectos bajo el RIGI destacan como catalizadores clave para los activos argentinos en dólares.",
         "key_risks": [
-          "Tasa de los US Treasuries a 10 años en niveles restrictivos del 5.01%",
-          "Volatilidad cambiaria local ante una brecha muy comprimida en torno al 0.6%"
+          "Sostenibilidad de tasas altas en EE.UU. (US10Y en 5,01%) generando presión sobre los emergentes.",
+          "Riesgo de volatilidad cambiaria local y compresión insuficiente de la brecha y el riesgo país."
         ],
         "opportunity_sectors": [
-          "Energía y Petróleo",
-          "Minería"
+          "Bonos provinciales argentinos",
+          "Energía y Oil & Gas (vía RIGI)"
         ]
       },
       {
@@ -5739,7 +5759,7 @@
         "id": "AGENT_5_CIO_COMMITTEE",
         "role": "Comité de Inversión (CIO)",
         "status": "OK",
-        "summary": "Barrido automático de caja ociosa ($10,725.21 USD / 11.0%): 4 órdenes de compra (0 ventas).",
+        "summary": "Barrido automático de caja ociosa ($6,291.36 USD / 6.5%): 1 órdenes de compra (0 ventas).",
         "selected_models": [
           {
             "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
@@ -5765,7 +5785,7 @@
         "id": "AGENT_6_EXECUTION_DESK",
         "role": "Mesa de Ejecución BYMA",
         "status": "OK",
-        "summary": "Ejecutadas 1 órdenes en horario válido BYMA (2026-12-21T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía BALANZ a precios reales Ask/Bid. Costos totales: $0.00 USD."
+        "summary": "Ejecutadas 1 órdenes en horario válido BYMA (2026-12-21T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía IOL a precios reales Ask/Bid. Costos totales: $8.39 USD."
       },
       {
         "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -5779,8 +5799,8 @@
         "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
         "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
         "status": "OK",
-        "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 32.9% (tope 30%) | Arg total 10.2% | Rotación 156.9% (tope 80%) | Órdenes aprobadas: 2/4.",
-        "verdict": "APROBAR_CON_CONDICIONES"
+        "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 14.7% | Rotación 4.6% (tope 80%) | Órdenes aprobadas: 1/1.",
+        "verdict": "DIFERIR"
       }
     ]
   },
@@ -5788,7 +5808,7 @@
     "agent_id": "AGENT_8_ADVERSARIAL_COMMITTEE",
     "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
     "status": "OK",
-    "verdict": "APROBAR_CON_CONDICIONES",
+    "verdict": "DIFERIR",
     "votes": [
       {
         "mandato": "Macro AR / EE.UU.",
@@ -5797,18 +5817,18 @@
       },
       {
         "mandato": "Fundamental",
-        "postura": "DIFERIR",
-        "razon": "Sin ventaja fundamental clara que compense rotación acumulada de 156.9%."
+        "postura": "APROBAR_CON_CONDICIONES",
+        "razon": "Caja ociosa 6.5% genera costo de oportunidad; priorizar activos de calidad fuera de Tech si supera costos."
       },
       {
         "mandato": "Riesgo y Costos",
         "postura": "DIFERIR",
-        "razon": "Tech look-through 32.9% (tope 30%), Argentina total 10.2% (crédito 4.4% + liq. local 5.8%), rotación 156.9%."
+        "razon": "Tech look-through 32.9% (tope 30%), Argentina total 14.7% (crédito 4.4% + liq. local 10.3%), rotación 4.6%."
       },
       {
         "mandato": "Abogado del Diablo",
         "postura": "RECHAZAR",
-        "razon": "Action bias activo: rotación 156.9% y USD 493.24 en comisiones sin mejora neta garantizada."
+        "razon": "Ilusión de diversificación: 32.9% efectivo concentrado en Tech vía ETFs + acciones."
       }
     ],
     "look_through_exposures": {
@@ -5816,78 +5836,89 @@
       "financials_effective_pct": 16.84,
       "healthcare_effective_pct": 12.78,
       "argentina_credit_pct": 4.42,
-      "argentina_local_liquidity_pct": 5.76,
-      "argentina_total_exposure_pct": 10.18
+      "argentina_local_liquidity_pct": 10.31,
+      "argentina_total_exposure_pct": 14.73
     },
-    "monthly_turnover_pct": 156.94,
+    "monthly_turnover_pct": 4.56,
     "max_effective_tech_weight_pct": 30.0,
     "max_monthly_turnover_pct": 80.0,
-    "cash_pct": 11.02,
-    "sesgo_principal": "Action Bias / Overtrading (rotación mensual 156.9%, comisiones USD 493.24)",
-    "premortem_resumen": "El exceso de rotación (156.9%) sumado a un rendimiento del Tesoro a 10 años en 5.01% y una exposición combinada a Argentina superior al 10% podría erosionar el capital ante un shock de liquidez global o compresión de múltiplos en renta variable.",
+    "cash_pct": 6.46,
+    "sesgo_principal": "Ilusión de Diversificación Tech (32.9% efectivo vs tope 30%)",
+    "premortem_resumen": "La tasa de 10 años en 5.01% y un riesgo país en 805 puntos desencadenan una salida abrupta de liquidez local (10.31%), forzando una venta en condiciones de estrés y derrumbando la cartera por correlación forzada.",
     "approved_orders": [
-      {
-        "instrument_id": "BALANZ_AHORRO_USD",
-        "side": "BUY",
-        "notional_usd": 1453.59,
-        "current_weight_pct": 5.76,
-        "target_weight_pct": 10.43,
-        "model_attribution": [
-          "M02",
-          "M08"
-        ],
-        "emergency_risk_override": false,
-        "rationale_note": "Barrido automático de caja ociosa (11.0% sin remunerar): despliegue de $1,453.59 USD en FCI Balanz Ahorro en Dólares - Clase A (subponderado vs objetivo 10.4%) sin ventas ni rotación innecesaria."
-      },
-      {
-        "instrument_id": "BALANZ_AHORRO_USD",
-        "side": "BUY",
-        "notional_usd": 4433.85,
-        "current_weight_pct": 5.76,
-        "target_weight_pct": 10.31,
-        "model_attribution": [
-          "CASH_SWEEP"
-        ],
-        "emergency_risk_override": false,
-        "rationale_note": "Barrido de liquidez remanente ($4,433.85 USD) a FCI Balanz Ahorro en Dólares - Clase A (0% comisión de suscripción/rescate) para eliminar arrastre de caja al 0%."
-      }
-    ],
-    "blocked_orders": [
       {
         "instrument_id": "COST",
         "side": "BUY",
-        "notional_usd": 2037.35,
+        "notional_usd": 1260.08,
         "current_weight_pct": 0.0,
         "target_weight_pct": 6.55,
         "model_attribution": [
           "M02"
         ],
         "emergency_risk_override": false,
-        "rationale_note": "Barrido automático de caja ociosa (11.0% sin remunerar): despliegue de $2,037.35 USD en Costco Wholesale Corp (CEDEAR) (subponderado vs objetivo 6.6%) sin ventas ni rotación innecesaria.",
-        "blocked_reason": "Freno anti-overtrading: rotación mensual 156.9% > tope 80%."
-      },
-      {
-        "instrument_id": "V",
-        "side": "BUY",
-        "notional_usd": 1340.55,
-        "current_weight_pct": 3.55,
-        "target_weight_pct": 7.86,
-        "model_attribution": [
-          "M02"
-        ],
-        "emergency_risk_override": false,
-        "rationale_note": "Barrido automático de caja ociosa (11.0% sin remunerar): despliegue de $1,340.55 USD en Visa Inc (CEDEAR) (subponderado vs objetivo 7.9%) sin ventas ni rotación innecesaria.",
-        "blocked_reason": "Freno anti-overtrading: rotación mensual 156.9% > tope 80%."
+        "rationale_note": "Barrido automático de caja ociosa (6.5% sin remunerar): despliegue de $1,260.08 USD en Costco Wholesale Corp (CEDEAR) (subponderado vs objetivo 6.6%) sin ventas ni rotación innecesaria."
       }
     ],
-    "filter_notes": [
-      "Diferida BUY COST ($2,037): rotación mensual 156.9% supera el tope 80%.",
-      "Diferida BUY V ($1,341): rotación mensual 156.9% supera el tope 80%."
-    ],
+    "blocked_orders": [],
+    "filter_notes": [],
     "workspace_links": {},
-    "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 32.9% (tope 30%) | Arg total 10.2% | Rotación 156.9% (tope 80%) | Órdenes aprobadas: 2/4."
+    "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 14.7% | Rotación 4.6% (tope 80%) | Órdenes aprobadas: 1/1."
   },
   "transactions": [
+    {
+      "tx_id": "TX-20261221-9790DF",
+      "timestamp": "2026-12-21T16:45:00-03:00",
+      "side": "BUY",
+      "instrument_id": "COST",
+      "instrument_name": "Costco Wholesale Corp (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "IOL",
+      "quantity": 1.215232,
+      "mid_price_usd": 1030.560059,
+      "bid_price_usd": 1024.2149,
+      "ask_price_usd": 1036.905217,
+      "execution_price_usd": 1036.905217,
+      "gross_usd": 1260.08,
+      "commission_usd": 6.3004,
+      "byma_fee_usd": 0.63,
+      "iva_usd": 1.4554,
+      "fx_spread_usd": 0.0,
+      "slippage_vs_mid_usd": 7.7108,
+      "total_cost_usd": 8.3858,
+      "net_cash_impact_usd": -1268.4658,
+      "net_usd": 1268.4658,
+      "realized_pnl_usd": 0.0,
+      "broker_cost_comparison": {
+        "BALANZ": {
+          "commission_usd": 6.3004,
+          "byma_fee_usd": 0.63,
+          "iva_usd": 1.4554,
+          "fx_spread_usd": 0.0,
+          "total_cost_usd": 8.3858,
+          "effective_bps": 66.55
+        },
+        "IOL": {
+          "commission_usd": 6.3004,
+          "byma_fee_usd": 0.63,
+          "iva_usd": 1.4554,
+          "fx_spread_usd": 0.0,
+          "total_cost_usd": 8.3858,
+          "effective_bps": 66.55
+        },
+        "CONSULTATIO": {
+          "commission_usd": 6.3004,
+          "byma_fee_usd": 0.63,
+          "iva_usd": 1.4554,
+          "fx_spread_usd": 0.0,
+          "total_cost_usd": 8.3858,
+          "effective_bps": 66.55
+        }
+      },
+      "model_attribution": [
+        "M02"
+      ],
+      "rationale_note": "Barrido automático de caja ociosa (6.5% sin remunerar): despliegue de $1,260.08 USD en Costco Wholesale Corp (CEDEAR) (subponderado vs objetivo 6.6%) sin ventas ni rotación innecesaria."
+    },
     {
       "tx_id": "TX-20261221-B2F13C",
       "timestamp": "2026-12-21T16:45:00-03:00",
@@ -6918,12 +6949,56 @@
     }
   ],
   "broker_cost_comparison_totals": {
-    "BALANZ": 975.28,
-    "IOL": 493.96,
-    "CONSULTATIO": 975.28,
-    "ACTUAL_BEST_EXEC": 493.24
+    "BALANZ": 983.66,
+    "IOL": 502.35,
+    "CONSULTATIO": 983.66,
+    "ACTUAL_BEST_EXEC": 501.62
   },
   "movements": [
+    {
+      "mov_id": "MOV-7459655E",
+      "tx_id": "TX-20261221-9790DF",
+      "timestamp": "2026-12-21T16:45:00-03:00",
+      "type": "IVA_21",
+      "instrument_id": "COST",
+      "broker": "IOL",
+      "amount_usd": -1.4554,
+      "balance_after_usd": 5022.8927,
+      "detail": "IVA 21% sobre aranceles (COST)"
+    },
+    {
+      "mov_id": "MOV-6B5AC694",
+      "tx_id": "TX-20261221-9790DF",
+      "timestamp": "2026-12-21T16:45:00-03:00",
+      "type": "DERECHO_MERCADO_BYMA",
+      "instrument_id": "COST",
+      "broker": "IOL",
+      "amount_usd": -0.63,
+      "balance_after_usd": 5024.3481,
+      "detail": "Derecho de Mercado BYMA (COST)"
+    },
+    {
+      "mov_id": "MOV-1100E44E",
+      "tx_id": "TX-20261221-9790DF",
+      "timestamp": "2026-12-21T16:45:00-03:00",
+      "type": "COMISION_BROKER",
+      "instrument_id": "COST",
+      "broker": "IOL",
+      "amount_usd": -6.3004,
+      "balance_after_usd": 5024.9781,
+      "detail": "Comisión IOL (COST)"
+    },
+    {
+      "mov_id": "MOV-D31142A3",
+      "tx_id": "TX-20261221-9790DF",
+      "timestamp": "2026-12-21T16:45:00-03:00",
+      "type": "COMPRA_ACTIVO",
+      "instrument_id": "COST",
+      "broker": "IOL",
+      "amount_usd": -1260.08,
+      "balance_after_usd": 5031.2785,
+      "detail": "Compra 1.2152 u. de COST @ $1036.9052 (Ask)"
+    },
     {
       "mov_id": "MOV-4CED77F0",
       "tx_id": "TX-20261221-B2F13C",
@@ -7838,17 +7913,17 @@
     },
     {
       "date": "2026-12-21",
-      "timestamp": "2026-12-21T18:59:10.586070-03:00",
-      "nav_usd": 97324.33,
-      "cash_usd": 6291.36,
-      "cumulative_fees_usd": 493.24,
+      "timestamp": "2026-12-21T20:13:39.450054-03:00",
+      "nav_usd": 97308.23,
+      "cash_usd": 5022.89,
+      "cumulative_fees_usd": 501.62,
       "sp500_level": 7349.16,
       "dow_level": 49799.83,
       "nasdaq_level": 25017.28
     }
   ],
   "health_log": {
-    "checked_at": "2026-12-21T18:59:10.586317-03:00",
+    "checked_at": "2026-12-21T20:13:39.450386-03:00",
     "passed_count": 12,
     "total_checks": 12,
     "all_passed": true,
@@ -7857,37 +7932,37 @@
         "id": "CHK_01_ACCOUNTING",
         "name": "Conservación Contable (Cash + Posiciones == NAV)",
         "passed": true,
-        "detail": "Cash=$6,291.36 + Pos=$91,032.97 vs NAV=$97,324.33 (Δ=$0.0001)"
+        "detail": "Cash=$5,022.89 + Pos=$92,285.34 vs NAV=$97,308.23 (Δ=$0.0001)"
       },
       {
         "id": "CHK_02_BID_ASK",
         "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
         "passed": true,
-        "detail": "19 transacciones verificadas, 0 anomalías de punta."
+        "detail": "20 transacciones verificadas, 0 anomalías de punta."
       },
       {
         "id": "CHK_03_MARKET_HOURS",
         "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
         "passed": true,
-        "detail": "100% de las 19 operaciones ejecutadas dentro de rueda BYMA."
+        "detail": "100% de las 20 operaciones ejecutadas dentro de rueda BYMA."
       },
       {
         "id": "CHK_04_RISK_CAP_25",
         "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
         "passed": true,
-        "detail": "Peor escenario proyectado/histórico: -20.74% (tope -25.00%)."
+        "detail": "Peor escenario proyectado/histórico: -21.00% (tope -25.00%)."
       },
       {
         "id": "CHK_05_RATIONALE_NOTES",
         "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
         "passed": true,
-        "detail": "19/19 transacciones con nota explicativa completa."
+        "detail": "20/20 transacciones con nota explicativa completa."
       },
       {
         "id": "CHK_06_MOVEMENTS_LEDGER",
         "name": "Conciliación Libro Mayor de Movimientos vs Comisiones",
         "passed": true,
-        "detail": "Movimientos de costos=$493.24 vs Transacciones=$493.24 (Δ=$0.00)."
+        "detail": "Movimientos de costos=$501.62 vs Transacciones=$501.62 (Δ=$0.00)."
       },
       {
         "id": "CHK_07_DATA_SOURCES",
@@ -7911,7 +7986,7 @@
         "id": "CHK_10_PORTFOLIO_ACTIVE",
         "name": "Cartera Activa y Valorizada en USD",
         "passed": true,
-        "detail": "13 posiciones activas | NAV=$97,324.33 USD."
+        "detail": "14 posiciones activas | NAV=$97,308.23 USD."
       },
       {
         "id": "CHK_11_PRICE_SANITY",
@@ -7923,7 +7998,7 @@
         "id": "CHK_12_ANTI_CHURN_WHIPSAW",
         "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
         "passed": true,
-        "detail": "19 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
+        "detail": "20 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
       }
     ]
   },
@@ -7932,94 +8007,94 @@
       "source": "DolarAPI",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 150.8,
+      "latency_ms": 133.1,
       "detail": "MEP 1664.95 / CCL 1760.00",
-      "checked_at": "2026-12-21T18:58:53.005637-03:00"
+      "checked_at": "2026-12-21T20:13:17.732562-03:00"
     },
     {
       "source": "ArgentinaDatos_RiesgoPais",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 235.9,
+      "latency_ms": 270.3,
       "detail": "Riesgo País 805 pb",
-      "checked_at": "2026-12-21T18:58:53.241589-03:00"
+      "checked_at": "2026-12-21T20:13:18.002913-03:00"
     },
     {
       "source": "ArgentinaDatos_FCI",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 579.8,
+      "latency_ms": 734.8,
       "detail": "4 FCIs actualizados",
-      "checked_at": "2026-12-21T18:58:54.046849-03:00"
+      "checked_at": "2026-12-21T20:13:18.980586-03:00"
     },
     {
       "source": "BYMA_OpenData",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 2741.5,
+      "latency_ms": 2925.6,
       "detail": "2729 filas BYMA (33 cotizaciones activas en cartera)",
-      "checked_at": "2026-12-21T18:58:56.789345-03:00"
+      "checked_at": "2026-12-21T20:13:21.907416-03:00"
     },
     {
       "source": "Bonistas",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 701.2,
+      "latency_ms": 534.5,
       "detail": "5 bonos/ONs con TIR/Paridad",
-      "checked_at": "2026-12-21T18:58:57.503780-03:00"
+      "checked_at": "2026-12-21T20:13:22.458783-03:00"
     },
     {
       "source": "YahooFinance",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 2129.6,
+      "latency_ms": 2613.4,
       "detail": "38 series × 785 ruedas",
-      "checked_at": "2026-12-21T18:58:59.638261-03:00"
+      "checked_at": "2026-12-21T20:13:25.078326-03:00"
     },
     {
       "source": "GoogleFinance",
       "ok": false,
       "status_code": "WARN",
-      "latency_ms": 422.4,
+      "latency_ms": 603.3,
       "detail": "Cross-check {}",
-      "checked_at": "2026-12-21T18:59:03.800010-03:00"
+      "checked_at": "2026-12-21T20:13:31.200016-03:00"
     },
     {
       "source": "BloombergLinea_RSS",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 167.4,
+      "latency_ms": 254.2,
       "detail": "12 titulares macro/mercados",
-      "checked_at": "2026-12-21T18:59:03.975745-03:00"
+      "checked_at": "2026-12-21T20:13:31.464269-03:00"
     },
     {
       "source": "FinViz",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 172.0,
+      "latency_ms": 382.5,
       "detail": "Disponible (SPY - SPDR S&P 500 ETF Trust Stock Price)",
-      "checked_at": "2026-12-21T18:59:04.180234-03:00"
+      "checked_at": "2026-12-21T20:13:31.889059-03:00"
     },
     {
       "source": "BYMA_BondHistory",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 3437.8,
+      "latency_ms": 4122.0,
       "detail": "4/4 series históricas de bonos USD",
-      "checked_at": "2026-12-21T18:59:07.618890-03:00"
+      "checked_at": "2026-12-21T20:13:36.011897-03:00"
     }
   ],
   "headlines": [
+    "[Bloomberg Línea] México sigue aumentando subsidio adicional al diésel para contener el precio",
+    "[Bloomberg Línea] Moody’s rebaja perspectiva de Colombia a negativa y advierte que ajuste fiscal sería insuficiente",
+    "[Bloomberg Línea] Inversiones en Argentina: brokers locales ven atractivo en bonos provinciales",
     "[Bloomberg Línea] Cuándo es el Año Nuevo chino 2027 y qué significa la Cabra de Fuego",
     "[Bloomberg Línea] Ley de Rescate no salvaría las finanzas de Colombia y el país necesitaría nuevas reformas",
     "[Bloomberg Línea] ¿El 24 y el 31 de diciembre de 2026 son feriados? Dónde se trabaja en Argentina, Perú, Chile, Colombia y México",
     "[Bloomberg Línea] S&P 500 suma cuatro jornadas de ganancias y crecen las expectativas de un rally de Navidad",
     "[Bloomberg Línea] Unas 29.000 personas dejarán de pagar el impuesto al patrimonio desde 2027 con la Ley de Rescate",
     "[Bloomberg Línea] Francia amplía préstamo a México por US$160 millones para impulsar transición energética",
-    "[Bloomberg Línea] RIGI: Vista y Trafigura obtienen luz verde para inversiones por más de US$6.000 millones en Argentina",
-    "[Bloomberg Línea] ‘Avengers: Doomsday’ recauda US$975 millones en su estreno mundial y México es su cuarto mercado más grande",
-    "[Bloomberg Línea] Las petroleras favoritas de BofA para invertir en América Latina en 2027 y sus dudas sobre Ecopetrol",
-    "[Bloomberg Línea] Rio Tinto desembolsa US$228 millones y duplica su participación en el megaproyecto minero argentino Los Azules"
+    "[Bloomberg Línea] RIGI: Vista y Trafigura obtienen luz verde para inversiones por más de US$6.000 millones en Argentina"
   ],
   "instructions": {
     "version": "1.4.0",
