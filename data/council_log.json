@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-20T00:13:58.367958-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-20T22:48:06.754918-03:00",
+  "mode": "weekly_evolve",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M02, M10. Ensemble CAGR: 15.49% | Peor 1Y: 5.85%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 15.92% | Peor 1Y: 5.17%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,49 +21,49 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.4 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas estadounidenses elevadas y alta volatilidad global. En el plano local, el riesgo país en 805 puntos básicos y la estabilidad en las brechas cambiarias reflejan cautela, mientras los mercados internacionales digieren tensiones geopolíticas y datos macroeconómicos mixtos.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas de Estados Unidos elevadas (US10Y en 4.98%) y un riesgo país argentino en 805 puntos básicos. Las condiciones financieras globales reflejan cautela mientras los inversores evalúan la renta variable latinoamericana y la estabilidad cambiaria local con brechas acotadas.",
       "key_risks": [
-        "Sostenimiento de tasas altas en EE.UU. (US10Y en 4.98%) afectando flujos hacia emergentes",
-        "Volatilidad geopolítica global e impacto en precios de commodities"
+        "Tasa de referencia de EE.UU. en niveles restrictivos que presionan los activos de riesgo globales.",
+        "Volatilidad en la compresión del riesgo país argentino y sostenibilidad de los flujos externos."
       ],
       "opportunity_sectors": [
-        "Fintech y servicios financieros en América Latina",
-        "Deuda soberana argentina en moneda dura bajo estrategia de compresión de spreads"
+        "Tecnología y Fintech en América Latina (Nu, Mercado Libre)",
+        "Deuda soberana y corporativa emergente con atractivo retorno por yield"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -21.02% (límite -25.0%). Volatilidad anualizada: 13.00% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -21.01% (límite -25.0%). Volatilidad anualizada: 12.98% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "CRO desescaló riesgo en 1 paso(s) para garantizar pérdida máxima proyectada (-21.02%) dentro del límite -25.0%."
+        "CRO desescaló riesgo en 1 paso(s) para garantizar pérdida máxima proyectada (-21.01%) dentro del límite -25.0%."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Modo weekly_evolve: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 38.4,
-          "health_score": 69.4
+          "allocation_pct": 40.8,
+          "health_score": 72.0
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 35.9,
-          "health_score": 70.6
+          "allocation_pct": 34.8,
+          "health_score": 69.7
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 25.8,
-          "health_score": 64.9
+          "allocation_pct": 24.4,
+          "health_score": 63.1
         }
       ]
     },
@@ -77,9 +77,9 @@
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
-      "evolved": false,
-      "version": "1.3.0"
+      "summary": "Instrucciones evolucionadas a v1.4.0. [Auto-Aprendizaje v1.4.0] El ensemble demuestra resiliencia superior con un DD menor al 14% y alfa positivo frente al S&P500, validando la retención de los priors actuales frente al candidato conservador.",
+      "evolved": true,
+      "version": "1.4.0"
     }
   ]
 }

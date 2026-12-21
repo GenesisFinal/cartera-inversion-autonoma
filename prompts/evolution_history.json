@@ -62,5 +62,16 @@
       "PortfolioCommitteeAgent: barrido automático BUY-only de caja ociosa (>4% NAV) y excedentes post-rebalanceo (>2.5% NAV) hacia activos subponderados y Balanz Ahorro USD (0% fee).",
       "Priors recalibrados hacia M02 (0.24), M08 (0.22), M01 (0.18) y nueva fórmula de aprendizaje en Agente 7."
     ]
+  },
+  {
+    "version": "1.4.0",
+    "timestamp": "2026-12-20T22:48:06.750958-03:00",
+    "trigger": "WEEKLY_EVOLVE",
+    "summary": "[Auto-Aprendizaje v1.4.0] El ensemble demuestra resiliencia superior con un DD menor al 14% y alfa positivo frente al S&P500, validando la retención de los priors actuales frente al candidato conservador.",
+    "ensemble_cagr_pct": 15.92,
+    "ensemble_worst_1y_pct": 5.17,
+    "changes": [
+      "Gate A/B conservador: se preservan priors actuales (candidato CAGR 15.01% vs base 15.92%)."
+    ]
   }
 ]
