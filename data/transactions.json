@@ -972,5 +972,59 @@
       "M01"
     ],
     "rationale_note": "Compra focalizada en el ETF Nasdaq 100 para aprovechar precios de entrada atractivos en líderes tecnológicos dentro de un marco de cautela."
+  },
+  {
+    "tx_id": "TX-20261221-B2F13C",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "BALANZ_AHORRO_USD",
+    "instrument_name": "FCI Balanz Ahorro en Dólares - Clase A",
+    "asset_class": "FCI",
+    "broker": "BALANZ",
+    "quantity": 3.141188,
+    "mid_price_usd": 1411.52,
+    "bid_price_usd": 1411.52,
+    "ask_price_usd": 1411.52,
+    "execution_price_usd": 1411.52,
+    "gross_usd": 4433.85,
+    "commission_usd": 0.0,
+    "byma_fee_usd": 0.0,
+    "iva_usd": 0.0,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "net_cash_impact_usd": -4433.85,
+    "net_usd": 4433.85,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "IOL": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      },
+      "CONSULTATIO": {
+        "commission_usd": 0.0,
+        "byma_fee_usd": 0.0,
+        "iva_usd": 0.0,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "effective_bps": 0.0
+      }
+    },
+    "model_attribution": [
+      "CASH_SWEEP"
+    ],
+    "rationale_note": "Barrido de liquidez remanente ($4,433.85 USD) a FCI Balanz Ahorro en Dólares - Clase A (0% comisión de suscripción/rescate) para eliminar arrastre de caja al 0%."
   }
 ]

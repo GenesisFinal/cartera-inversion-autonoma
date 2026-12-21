@@ -141,12 +141,12 @@
   },
   {
     "date": "2026-12-21",
-    "timestamp": "2026-12-21T14:45:53.143081-03:00",
-    "nav_usd": 97154.4,
-    "cash_usd": 10725.21,
+    "timestamp": "2026-12-21T18:59:10.586070-03:00",
+    "nav_usd": 97324.33,
+    "cash_usd": 6291.36,
     "cumulative_fees_usd": 493.24,
-    "sp500_level": 7341.55,
-    "dow_level": 49779.53,
-    "nasdaq_level": 24989.95
+    "sp500_level": 7349.16,
+    "dow_level": 49799.83,
+    "nasdaq_level": 25017.28
   }
 ]

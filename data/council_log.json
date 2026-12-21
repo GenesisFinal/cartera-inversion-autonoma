@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-21T14:45:53.146419-03:00",
-  "mode": "eod_review",
-  "llm_active": false,
+  "run_at": "2026-12-21T18:59:10.589477-03:00",
+  "mode": "market_run",
+  "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
@@ -13,22 +13,22 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.77% | Peor 1Y: 7.45%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.90% | Peor 1Y: 7.45%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 17.8 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 17.0 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "Régimen global clasificado como CONSTRUCTIVE: S&P 500 (SPY) opera -0.3% respecto de su media móvil de 200 ruedas con VIX en 17.8 y tasa US10Y en 5.01%. En el frente local, el Riesgo País marca 805 pb, dólar MEP en $1664.85 (brecha 0.6%), manteniendo postura CONSTRUCTIVO en activos locales.",
+      "narrative_es": "El régimen cuantitativo constructivo y las expectativas de un rally navideño en EE.UU. conviven con una tasa del Tesoro de 10 años en máximos de 5.01%. A nivel local, el riesgo país en 805 puntos básicos y los anuncios de inversión bajo el RIGI (Vista, Trafigura y Rio Tinto) consolidan un escenario atractivo para activos de riesgo en dólares.",
       "key_risks": [
-        "Volatilidad implícita (VIX 17.8) y sensibilidad de valuaciones tech a tasas (5.01%).",
-        "Dinámica de Riesgo País (805 pb) y canje CCL/MEP (5.5%)."
+        "Tasa de los US Treasuries a 10 años en niveles restrictivos del 5.01%",
+        "Volatilidad cambiaria local ante una brecha muy comprimida en torno al 0.6%"
       ],
       "opportunity_sectors": [
-        "CEDEARs Quality Growth & Semiconductores/IA",
-        "Bonos Soberanos/ONs USD y Energía Vaca Muerta (VIST/YPF)"
+        "Energía y Petróleo",
+        "Minería"
       ]
     },
     {
@@ -45,25 +45,25 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Barrido automático de caja ociosa ($10,725.21 USD / 11.0%): 4 órdenes de compra (0 ventas).",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 42.2,
-          "health_score": 72.0
+          "allocation_pct": 42.3,
+          "health_score": 72.3
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
           "allocation_pct": 35.9,
-          "health_score": 69.7
+          "health_score": 69.9
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
           "allocation_pct": 21.8,
-          "health_score": 62.6
+          "health_score": 62.8
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "summary": "Ejecutadas 1 órdenes en horario válido BYMA (2026-12-21T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía BALANZ a precios reales Ask/Bid. Costos totales: $0.00 USD."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,8 +85,8 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 10.2% | Rotación 157.2% (tope 80%) | Órdenes aprobadas: 0/0.",
-      "verdict": "DIFERIR"
+      "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 32.9% (tope 30%) | Arg total 10.2% | Rotación 156.9% (tope 80%) | Órdenes aprobadas: 2/4.",
+      "verdict": "APROBAR_CON_CONDICIONES"
     }
   ]
 }

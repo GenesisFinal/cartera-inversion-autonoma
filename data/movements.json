@@ -757,5 +757,16 @@
     "amount_usd": -2.3597,
     "balance_after_usd": 10725.2085,
     "detail": "IVA 21% sobre aranceles (QQQ)"
+  },
+  {
+    "mov_id": "MOV-4CED77F0",
+    "tx_id": "TX-20261221-B2F13C",
+    "timestamp": "2026-12-21T16:45:00-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "BALANZ_AHORRO_USD",
+    "broker": "BALANZ",
+    "amount_usd": -4433.85,
+    "balance_after_usd": 6291.3585,
+    "detail": "Compra 3.1412 u. de BALANZ_AHORRO_USD @ $1411.5200 (Ask)"
   }
 ]
