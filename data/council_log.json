@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-21T20:13:39.453649-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-21T23:43:45.015276-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M08, M10. Ensemble CAGR: 17.90% | Peor 1Y: 7.45%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M01, M10. Ensemble CAGR: 17.24% | Peor 1Y: 6.49%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,49 +21,49 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 17.0 | Riesgo País 805 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y el S&P 500 apuntan a un cierre de año positivo, mitigando el impacto de un rendimiento del Tesoro estadounidense en 5,01%. A nivel local, el riesgo país en 805 puntos básicos y el atractivo por bonos provinciales y proyectos bajo el RIGI destacan como catalizadores clave para los activos argentinos en dólares.",
+      "narrative_es": "El régimen cuantitativo constructivo y el rendimiento de los bonos del Tesoro en 5,01% configuran un escenario externo desafiante pero con soporte técnico para activos de riesgo. A nivel local, el Riesgo País en 805 puntos y la compresión de la brecha cambiaria reflejan la confianza en el ancla fiscal, impulsada por grandes inversiones bajo el régimen RIGI y el atractivo en deuda sub soberana.",
       "key_risks": [
-        "Sostenibilidad de tasas altas en EE.UU. (US10Y en 5,01%) generando presión sobre los emergentes.",
-        "Riesgo de volatilidad cambiaria local y compresión insuficiente de la brecha y el riesgo país."
+        "Tasas globales elevadas con el US10Y en niveles críticos de 5,01%",
+        "Vulnerabilidad fiscal y soberana en economías emergentes pares de la región como Colombia"
       ],
       "opportunity_sectors": [
-        "Bonos provinciales argentinos",
-        "Energía y Oil & Gas (vía RIGI)"
+        "Energía y Oil & Gas (impulsado por proyectos bajo el RIGI)",
+        "Bonos provinciales y soberanos en USD"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.11% (límite -25.0%). Volatilidad anualizada: 13.43% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -21.59% (límite -25.0%). Volatilidad anualizada: 13.23% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 38.4% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 41.1% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Barrido automático de caja ociosa ($6,291.36 USD / 6.5%): 1 órdenes de compra (0 ventas).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 42.3,
-          "health_score": 72.3
+          "allocation_pct": 41.3,
+          "health_score": 68.5
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 35.9,
-          "health_score": 69.9
+          "allocation_pct": 32.7,
+          "health_score": 63.5
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 21.8,
-          "health_score": 62.8
+          "allocation_pct": 26.0,
+          "health_score": 66.5
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Ejecutadas 1 órdenes en horario válido BYMA (2026-12-21T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía IOL a precios reales Ask/Bid. Costos totales: $8.39 USD."
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 14.7% | Rotación 4.6% (tope 80%) | Órdenes aprobadas: 1/1.",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 14.7% | Rotación 5.9% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "DIFERIR"
     }
   ]
