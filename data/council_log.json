@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-22T17:18:24.964658-03:00",
+  "run_at": "2026-12-22T18:39:34.792926-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -13,57 +13,57 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M02, M10. Ensemble CAGR: 19.03% | Peor 1Y: 9.64%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M02, M10, M01. Ensemble CAGR: 17.20% | Peor 1Y: 6.49%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen NEUTRAL | VIX 17.6 | Riesgo País 785 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen NEUTRAL | VIX 17.4 | Riesgo País 785 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tensiones internacionales por restricciones tecnológicas en EE.UU. y tasas de los bonos del Tesoro al 5%, mientras que a nivel local se consolida el marco fiscal con la aprobación del Presupuesto 2027. Los dólares financieros operan estables con brechas reducidas y el riesgo país perfora la zona de los 790 puntos básicos.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta tasa en EE.UU. (US10Y en 5.01%) y un riesgo país argentino en 785 puntos básicos. Localmente, la aprobación del Presupuesto y el RIGI otorgan certidumbre, aunque persisten tensiones políticas y una brecha cambiaria contenida.",
       "key_risks": [
-        "Aumento de la volatilidad global en Wall Street por corrección en tecnológicas y tasas de interés al 5% en EE.UU.",
-        "Riesgo de sostenibilidad fiscal y refinanciación de deuda soberana a nivel internacional."
+        "Tasa de 10 años en EE.UU. en niveles críticos de 5.01% afectando valuaciones globales.",
+        "Riesgo de freno legislativo en acuerdos internacionales y tensiones fiscales en Wall Street."
       ],
       "opportunity_sectors": [
-        "Bonos soberanos y corporativos argentinos en USD ante la compresión del riesgo país",
-        "Sectores exportadores beneficiados por la dinámica macroeconómica y estabilidad cambiaria"
+        "Energía y Minería (impulsado por el RIGI y desarrollos estructurales)",
+        "Soberanos y corporativos en USD (aprovechando compresión potencial de riesgo país)"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -19.86% (límite -25.0%). Volatilidad anualizada: 12.53% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.23% (límite -25.0%). Volatilidad anualizada: 13.52% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 46.7% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 38.1% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Barrido automático de caja ociosa ($5,022.89 USD / nan%): 0 órdenes de compra (0 ventas).",
+      "summary": "Barrido automático de caja ociosa ($5,022.89 USD / 5.2%): 2 órdenes de compra (0 ventas).",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 37.5,
-          "health_score": 68.7
+          "allocation_pct": 40.2,
+          "health_score": 68.8
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 37.0,
-          "health_score": 72.2
+          "allocation_pct": 32.3,
+          "health_score": 64.3
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 25.6,
-          "health_score": 64.9
+          "allocation_pct": 27.6,
+          "health_score": 65.2
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "summary": "Ejecutadas 2 órdenes en horario válido BYMA (2026-12-22T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía BALANZ, IOL a precios reales Ask/Bid. Costos totales: $8.52 USD."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,8 +85,8 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto APROBAR | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 0/0.",
-      "verdict": "APROBAR"
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.5% (tope 30%) | Arg total 14.8% | Rotación 5.9% (tope 80%) | Órdenes aprobadas: 2/2.",
+      "verdict": "DIFERIR"
     }
   ]
 }
