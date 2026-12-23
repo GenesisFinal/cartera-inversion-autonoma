@@ -1,69 +1,69 @@
 {
-  "run_at": "2026-12-22T22:28:28.001478-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-23T16:51:47.459746-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-22."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-23."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 17.54% | Peor 1Y: 4.88%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M02, M01. Ensemble CAGR: 17.79% | Peor 1Y: 4.88%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 17.4 | Riesgo País 785 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 15.9 | Riesgo País 793 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen constructivo convive con tasas de los Treasuries en máximos críticos de 5.01% y un riesgo país argentino en 785 puntos, reflejando cautela financiera. A nivel local, la aprobación del Presupuesto y el RIGI impulsan expectativas, mientras que el freno al acuerdo con EE.UU. en el Senado y el contexto de Wall Street exigen selectividad en dólares.",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de una tasa del Tesoro estadounidense exigente en 5.03% y un riesgo país argentino en 793 puntos básicos. El gobierno ratificó que no usará el swap con China para los pagos de enero, enfocándose en alternativas de recompra de deuda para ordenar los vencimientos soberanos con una brecha cambiaria contenida.",
       "key_risks": [
-        "Tasa de los US10Y en niveles elevados de 5.01% generando presión sobre activos de riesgo global y emergentes.",
-        "Riesgo político y legislativo local tras frenarse el acuerdo con EE.UU. en el Senado a pesar de la aprobación del Presupuesto."
+        "Aumento en los rendimientos globales de los bonos del Tesoro de EE.UU. (US10Y en 5.03%)",
+        "Volatilidad en la ejecución de la estrategia de recompra de deuda soberana argentina"
       ],
       "opportunity_sectors": [
-        "Energía y Minería (impulsados por el marco regulatorio del RIGI y proyectos de inversión)",
-        "Bienes de Consumo y Servicios Financieros locales (capturando el arrastre estadístico de salida de la recesión)"
+        "Soberanos argentinos en USD por gestión de pasivos y compresión de riesgo país",
+        "Infraestructura y tecnología vinculada a inteligencia artificial con cobertura global"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.93% (límite -25.0%). Volatilidad anualizada: 13.90% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.35% (límite -25.0%). Volatilidad anualizada: 14.12% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 34.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 32.8% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 1 días; faltan 6 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 38.8,
-          "health_score": 74.4
+          "allocation_pct": 39.5,
+          "health_score": 75.4
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 36.7,
-          "health_score": 68.0
+          "allocation_pct": 36.8,
+          "health_score": 68.3
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 24.4,
-          "health_score": 68.0
+          "allocation_pct": 23.7,
+          "health_score": 67.0
         }
       ]
     },
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.9% (tope 30%) | Arg total 17.1% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.5% (tope 30%) | Arg total 17.1% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "DIFERIR"
     }
   ]
