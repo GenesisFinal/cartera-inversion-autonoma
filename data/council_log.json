@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-23T18:29:05.388080-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-23T22:32:49.052221-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,57 +13,57 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M02, M01. Ensemble CAGR: 17.90% | Peor 1Y: 4.88%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M09, M02. Ensemble CAGR: 18.11% | Peor 1Y: 6.59%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 15.7 | Riesgo País 793 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo con un VIX en niveles bajos y Wall Street recuperando terreno impulsado por tecnológicas, a pesar de una tasa US10Y elevada en 5.03%. Localmente, el riesgo país en 793 puntos y la baja brecha cambiaria reflejan estabilidad, mientras el gobierno evalúa alternativas para afrontar los vencimientos de deuda de enero sin usar el swap chino.",
+      "summary": "Régimen NEUTRAL | VIX 15.7 | Riesgo País 793 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "NEUTRAL",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas de los US10Y elevadas en 5.03% y compresión del riesgo país argentino en 793 puntos básicos. El gobierno ratificó que no utilizará el swap con China para los vencimientos de enero, lo que mantiene el foco en la acumulación de reservas y la estabilidad cambiaria con brechas acotadas.",
       "key_risks": [
-        "Volatilidad en los rendimientos de los bonos del Tesoro estadounidense con la tasa a 10 años en máximos de 5.03%",
-        "Riesgo de ejecución y refinanciación en los próximos vencimientos de deuda soberana argentina en enero"
+        "Tasa de los bonos del Tesoro estadounidense en máximos presionando las condiciones financieras globales.",
+        "Incertidumbre sobre la fuente de fondos para el pago de deuda de enero tras descartar el uso del swap."
       ],
       "opportunity_sectors": [
-        "Sector tecnológico global y de infraestructura de inteligencia artificial",
-        "Activos de renta fija soberana argentina bajo estrategias de recompra y compresión de riesgo país"
+        "Bonos soberanos y corporativos en USD (Hard Dollar)",
+        "Acciones líderes del sector energético y financiero argentino"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.33% (límite -25.0%). Volatilidad anualizada: 14.12% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.77% (límite -25.0%). Volatilidad anualizada: 13.77% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 32.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 35.4% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 1 días; faltan 6 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 39.4,
-          "health_score": 75.4
+          "allocation_pct": 37.5,
+          "health_score": 73.3
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 36.8,
-          "health_score": 68.4
+          "allocation_pct": 35.7,
+          "health_score": 67.3
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 23.8,
-          "health_score": 67.3
+          "allocation_pct": 26.8,
+          "health_score": 67.1
         }
       ]
     },
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.1% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.5% (tope 30%) | Arg total 17.2% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "DIFERIR"
     }
   ]
