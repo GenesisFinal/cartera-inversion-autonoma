@@ -1,56 +1,56 @@
 {
-  "generated_at_art": "2026-12-23T22:32:49.053228-03:00",
+  "generated_at_art": "2026-12-24T16:52:28.013786-03:00",
   "portfolio_name": "Alpha Argentina USD — Cartera Autónoma Multi-Agente",
   "prompt_version": "1.4.0",
   "calendar_status": {
-    "checked_at_art": "2026-12-23T22:32:49.052991-03:00",
-    "is_byma_open": false,
+    "checked_at_art": "2026-12-24T16:52:28.013524-03:00",
+    "is_byma_open": true,
     "is_trading_day": true,
-    "last_valid_session_art": "2026-12-23T16:45:00-03:00",
-    "next_open_art": "2026-12-24T11:05:00-03:00",
+    "last_valid_session_art": "2026-12-24T16:52:28.013524-03:00",
+    "next_open_art": "2026-12-28T11:05:00-03:00",
     "schedule_window": "11:00-17:00 ART"
   },
   "fx_macro": {
-    "mep_buy": 1655.9,
-    "mep_sell": 1663.1,
-    "mep_mid": 1659.5,
+    "mep_buy": 1597.0,
+    "mep_sell": 1928.8,
+    "mep_mid": 1762.9,
     "ccl_buy": 1748.8,
     "ccl_sell": 1751.3,
     "ccl_mid": 1750.05,
     "oficial_buy": 1605.0,
     "oficial_sell": 1655.0,
-    "riesgo_pais": 793.0,
-    "brecha_mep_pct": 0.27,
-    "canje_ccl_mep_pct": 5.46,
-    "vix": 15.68,
+    "riesgo_pais": 792.0,
+    "brecha_mep_pct": 6.52,
+    "canje_ccl_mep_pct": -0.73,
+    "vix": 14.82,
     "us10y_yield": 5.03
   },
   "portfolio_summary": {
     "initial_capital_usd": 100000.0,
-    "nav_usd": 97070.5196,
+    "nav_usd": 98292.2352,
     "cash_usd": 1447.1222,
-    "positions_value_usd": 95623.3974,
-    "total_return_pct": -2.93,
-    "unrealized_pnl_usd": -1745.4064,
+    "positions_value_usd": 96845.113,
+    "total_return_pct": -1.71,
+    "unrealized_pnl_usd": -523.6908,
     "realized_pnl_usd": -1184.0622,
     "cumulative_fees_usd": 510.1428,
-    "current_drawdown_pct": -2.93,
+    "current_drawdown_pct": -1.71,
     "positions_count": 14,
     "pending_orders_count": 0
   },
   "allocations": {
     "by_asset_class": {
-      "CEDEAR_ETF": 62985.01,
-      "FCI": 12376.25,
+      "CEDEAR_ETF": 63955.63,
+      "FCI": 12395.72,
       "CORP_BOND_ON": 4300.66,
-      "CEDEAR_STOCK": 15961.48,
+      "CEDEAR_STOCK": 16193.1,
       "CASH_USD": 1447.12
     },
     "by_broker": {
-      "IOL": 83247.15,
-      "BALANZ": 13823.37
+      "IOL": 84449.39,
+      "BALANZ": 13842.84
     },
-    "nav_usd": 97070.52
+    "nav_usd": 98292.24
   },
   "positions": [
     {
@@ -60,19 +60,19 @@
       "broker": "IOL",
       "quantity": 100.221775,
       "avg_cost_usd": 167.215172,
-      "last_price_usd": 164.740005,
-      "bid_usd": 162.695582,
-      "ask_usd": 166.784429,
-      "market_value_usd": 16510.5357,
-      "unrealized_pnl_usd": -248.0656,
-      "unrealized_pnl_pct": -1.48,
+      "last_price_usd": 167.559998,
+      "bid_usd": 163.370998,
+      "ask_usd": 171.748997,
+      "market_value_usd": 16793.1604,
+      "unrealized_pnl_usd": 34.5591,
+      "unrealized_pnl_pct": 0.21,
       "models": [
         "M01",
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 17.01
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 17.08
     },
     {
       "id": "SPY",
@@ -81,18 +81,18 @@
       "broker": "IOL",
       "quantity": 18.030406,
       "avg_cost_usd": 734.024778,
-      "last_price_usd": 728.700012,
-      "bid_usd": 728.138913,
-      "ask_usd": 729.261111,
-      "market_value_usd": 13138.7571,
-      "unrealized_pnl_usd": -96.0077,
-      "unrealized_pnl_pct": -0.73,
+      "last_price_usd": 740.22998,
+      "bid_usd": 729.014016,
+      "ask_usd": 751.445945,
+      "market_value_usd": 13346.6471,
+      "unrealized_pnl_usd": 111.8823,
+      "unrealized_pnl_pct": 0.85,
       "models": [
         "M01"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 13.54
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 13.58
     },
     {
       "id": "BALANZ_AHORRO_USD",
@@ -101,20 +101,20 @@
       "broker": "BALANZ",
       "quantity": 8.730765,
       "avg_cost_usd": 1408.901758,
-      "last_price_usd": 1417.545,
-      "bid_usd": 1417.545,
-      "ask_usd": 1417.545,
-      "market_value_usd": 12376.2523,
-      "unrealized_pnl_usd": 75.4621,
-      "unrealized_pnl_pct": 0.61,
+      "last_price_usd": 1419.775,
+      "bid_usd": 1419.775,
+      "ask_usd": 1419.775,
+      "market_value_usd": 12395.7219,
+      "unrealized_pnl_usd": 94.9317,
+      "unrealized_pnl_pct": 0.77,
       "models": [
         "CASH_SWEEP",
         "M08",
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 12.75
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 12.61
     },
     {
       "id": "XLF",
@@ -123,18 +123,18 @@
       "broker": "IOL",
       "quantity": 143.982429,
       "avg_cost_usd": 56.7741,
-      "last_price_usd": 55.25,
-      "bid_usd": 54.931373,
-      "ask_usd": 55.568627,
-      "market_value_usd": 7955.0292,
-      "unrealized_pnl_usd": -219.4436,
-      "unrealized_pnl_pct": -2.68,
+      "last_price_usd": 56.099998,
+      "bid_usd": 54.73761,
+      "ask_usd": 57.462387,
+      "market_value_usd": 8077.414,
+      "unrealized_pnl_usd": -97.0588,
+      "unrealized_pnl_pct": -1.19,
       "models": [
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 8.2
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 8.22
     },
     {
       "id": "XLE",
@@ -143,18 +143,18 @@
       "broker": "IOL",
       "quantity": 129.197398,
       "avg_cost_usd": 63.271188,
-      "last_price_usd": 61.450001,
-      "bid_usd": 60.850126,
-      "ask_usd": 62.049876,
-      "market_value_usd": 7939.1802,
-      "unrealized_pnl_usd": -235.2926,
-      "unrealized_pnl_pct": -2.88,
+      "last_price_usd": 62.080002,
+      "bid_usd": 60.528002,
+      "ask_usd": 63.632002,
+      "market_value_usd": 8020.5747,
+      "unrealized_pnl_usd": -153.8981,
+      "unrealized_pnl_pct": -1.88,
       "models": [
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 8.18
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 8.16
     },
     {
       "id": "XLV",
@@ -163,18 +163,18 @@
       "broker": "IOL",
       "quantity": 43.84404,
       "avg_cost_usd": 186.444337,
-      "last_price_usd": 178.539993,
-      "bid_usd": 177.589625,
-      "ask_usd": 179.490362,
-      "market_value_usd": 7827.9146,
-      "unrealized_pnl_usd": -346.5584,
-      "unrealized_pnl_pct": -4.24,
+      "last_price_usd": 181.479996,
+      "bid_usd": 176.942996,
+      "ask_usd": 186.016996,
+      "market_value_usd": 7956.8162,
+      "unrealized_pnl_usd": -217.6568,
+      "unrealized_pnl_pct": -2.66,
       "models": [
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 8.06
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 8.1
     },
     {
       "id": "QQQ",
@@ -183,18 +183,18 @@
       "broker": "IOL",
       "quantity": 11.068825,
       "avg_cost_usd": 678.006573,
-      "last_price_usd": 669.190002,
-      "bid_usd": 667.97743,
-      "ask_usd": 670.402575,
-      "market_value_usd": 7407.147,
-      "unrealized_pnl_usd": -97.5891,
-      "unrealized_pnl_pct": -1.3,
+      "last_price_usd": 680.840027,
+      "bid_usd": 673.635378,
+      "ask_usd": 688.044676,
+      "market_value_usd": 7536.0991,
+      "unrealized_pnl_usd": 31.363,
+      "unrealized_pnl_pct": 0.42,
       "models": [
         "M01"
       ],
       "opened_at": "2026-12-18T16:51:24.035785-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 7.63
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 7.67
     },
     {
       "id": "YMCHO",
@@ -213,8 +213,8 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 4.43
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 4.38
     },
     {
       "id": "V",
@@ -223,18 +223,18 @@
       "broker": "IOL",
       "quantity": 7.985234,
       "avg_cost_usd": 432.831598,
-      "last_price_usd": 438.720001,
-      "bid_usd": 437.026103,
-      "ask_usd": 440.413899,
-      "market_value_usd": 3503.2819,
-      "unrealized_pnl_usd": 47.0203,
-      "unrealized_pnl_pct": 1.36,
+      "last_price_usd": 447.410004,
+      "bid_usd": 436.224754,
+      "ask_usd": 458.595254,
+      "market_value_usd": 3572.6736,
+      "unrealized_pnl_usd": 116.412,
+      "unrealized_pnl_pct": 3.37,
       "models": [
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 3.61
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 3.63
     },
     {
       "id": "AAPL",
@@ -243,17 +243,17 @@
       "broker": "IOL",
       "quantity": 9.949971,
       "avg_cost_usd": 347.363998,
-      "last_price_usd": 341.540009,
-      "bid_usd": 340.409853,
-      "ask_usd": 342.670164,
-      "market_value_usd": 3398.3132,
-      "unrealized_pnl_usd": -57.9485,
-      "unrealized_pnl_pct": -1.68,
+      "last_price_usd": 345.670013,
+      "bid_usd": 337.028263,
+      "ask_usd": 354.311764,
+      "market_value_usd": 3439.4066,
+      "unrealized_pnl_usd": -16.8551,
+      "unrealized_pnl_pct": -0.49,
       "models": [
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
       "weight_pct": 3.5
     },
     {
@@ -263,17 +263,17 @@
       "broker": "IOL",
       "quantity": 10.827109,
       "avg_cost_usd": 319.222976,
-      "last_price_usd": 307.5,
-      "bid_usd": 306.377318,
-      "ask_usd": 308.622682,
-      "market_value_usd": 3329.336,
-      "unrealized_pnl_usd": -126.9259,
-      "unrealized_pnl_pct": -3.67,
+      "last_price_usd": 311.5,
+      "bid_usd": 305.117053,
+      "ask_usd": 317.882947,
+      "market_value_usd": 3372.6445,
+      "unrealized_pnl_usd": -83.6175,
+      "unrealized_pnl_pct": -2.42,
       "models": [
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
       "weight_pct": 3.43
     },
     {
@@ -283,18 +283,18 @@
       "broker": "IOL",
       "quantity": 2.416592,
       "avg_cost_usd": 1430.22129,
-      "last_price_usd": 1321.719971,
-      "bid_usd": 1312.549878,
-      "ask_usd": 1330.890064,
-      "market_value_usd": 3194.0579,
-      "unrealized_pnl_usd": -262.2034,
-      "unrealized_pnl_pct": -7.59,
+      "last_price_usd": 1349.810059,
+      "bid_usd": 1316.064807,
+      "ask_usd": 1383.55531,
+      "market_value_usd": 3261.9402,
+      "unrealized_pnl_usd": -194.3211,
+      "unrealized_pnl_pct": -5.62,
       "models": [
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 3.29
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 3.32
     },
     {
       "id": "COST",
@@ -303,18 +303,18 @@
       "broker": "IOL",
       "quantity": 2.421008,
       "avg_cost_usd": 1056.294411,
-      "last_price_usd": 1047.699951,
-      "bid_usd": 1040.46244,
-      "ask_usd": 1054.937462,
-      "market_value_usd": 2536.49,
-      "unrealized_pnl_usd": -20.8073,
-      "unrealized_pnl_pct": -0.81,
+      "last_price_usd": 1051.810059,
+      "bid_usd": 1025.514807,
+      "ask_usd": 1078.10531,
+      "market_value_usd": 2546.4406,
+      "unrealized_pnl_usd": -10.8567,
+      "unrealized_pnl_pct": -0.42,
       "models": [
         "M02"
       ],
       "opened_at": "2026-12-21T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 2.61
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 2.59
     },
     {
       "id": "GLD",
@@ -323,48 +323,48 @@
       "broker": "IOL",
       "quantity": 6.692683,
       "avg_cost_usd": 348.901737,
-      "last_price_usd": 329.679993,
-      "bid_usd": 328.740734,
-      "ask_usd": 330.619251,
-      "market_value_usd": 2206.4437,
-      "unrealized_pnl_usd": -128.645,
-      "unrealized_pnl_pct": -5.51,
+      "last_price_usd": 332.440002,
+      "bid_usd": 329.377233,
+      "ask_usd": 335.502772,
+      "market_value_usd": 2224.9155,
+      "unrealized_pnl_usd": -110.1732,
+      "unrealized_pnl_pct": -4.72,
       "models": [
         "M01",
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2026-12-23T22:32:48.963643-03:00",
-      "weight_pct": 2.27
+      "last_updated": "2026-12-24T16:52:27.941317-03:00",
+      "weight_pct": 2.26
     }
   ],
   "pending_orders": [],
   "performance_backtest": {
     "window": {
       "start": "2024-11-13",
-      "end": "2026-12-23",
-      "trading_days": 532
+      "end": "2026-12-24",
+      "trading_days": 533
     },
     "ensemble_metrics": {
-      "total_return_pct": 42.01,
-      "cagr_pct": 18.11,
-      "volatility_pct": 15.71,
-      "sharpe": 0.89,
-      "sortino": 1.13,
-      "calmar": 1.27,
+      "total_return_pct": 44.11,
+      "cagr_pct": 18.9,
+      "volatility_pct": 15.7,
+      "sharpe": 0.94,
+      "sortino": 1.19,
+      "calmar": 1.32,
       "max_drawdown_pct": -14.28,
       "worst_rolling_1y_pct": 6.59,
       "compliant_25pct_cap": true,
-      "total_fees_usd": 3008.47,
+      "total_fees_usd": 3011.25,
       "fee_drag_pct": 3.01,
-      "turnover_pct": 269.6,
-      "alpha_vs_sp500_pct": 18.74,
-      "alpha_vs_dow_pct": 28.03,
-      "alpha_vs_nasdaq_pct": 11.86,
+      "turnover_pct": 269.7,
+      "alpha_vs_sp500_pct": 19.96,
+      "alpha_vs_dow_pct": 29.14,
+      "alpha_vs_nasdaq_pct": 13.14,
       "benchmark_total_returns_pct": {
-        "SP500": 23.27,
-        "DOW": 13.99,
-        "NASDAQ": 30.15
+        "SP500": 24.15,
+        "DOW": 14.97,
+        "NASDAQ": 30.97
       }
     },
     "equity_curves": {
@@ -900,7 +900,8 @@
         "2026-12-18",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ],
       "ENSEMBLE": [
         100000.0,
@@ -910,26 +911,26 @@
         98892.03,
         98797.12,
         99753.6,
-        100289.16,
+        100289.15,
         100170.68,
         100441.54,
         100124.55,
         100774.32,
         101009.88,
-        101123.82,
-        101648.47,
+        101123.83,
+        101648.46,
         101220.37,
         101728.46,
         101208.62,
         101184.42,
-        102136.76,
+        102136.77,
         101434.66,
         101747.68,
         102401.85,
         101788.32,
         99026.71,
         98989.85,
-        99824.78,
+        99824.77,
         100275.88,
         101178.5,
         101412.96,
@@ -938,10 +939,10 @@
         99157.72,
         99325.14,
         100142.33,
-        100695.97,
+        100695.98,
         99830.84,
         99952.03,
-        98969.38,
+        98969.39,
         98628.63,
         98833.38,
         100513.64,
@@ -953,30 +954,30 @@
         103200.21,
         101799.2,
         102693.08,
-        102448.13,
+        102448.14,
         103510.49,
         103198.66,
-        103123.69,
-        103999.37,
+        103123.7,
+        103999.38,
         105109.86,
         105412.62,
-        104859.5,
+        104859.51,
         105841.46,
         105703.93,
-        105616.82,
+        105616.83,
         106667.41,
         106548.35,
         106648.22,
         106612.26,
-        105949.05,
+        105949.06,
         104851.94,
         104251.16,
-        103831.26,
+        103831.27,
         104134.49,
-        102512.03,
+        102512.04,
         103543.66,
-        102407.89,
-        101735.07,
+        102407.9,
+        101735.08,
         102804.19,
         100875.1,
         100705.52,
@@ -986,13 +987,13 @@
         97935.07,
         99569.84,
         100269.51,
-        99461.15,
+        99461.16,
         100328.0,
         99987.68,
         99985.17,
         101301.25,
-        101570.51,
-        100597.96,
+        101570.52,
+        100597.97,
         100693.2,
         99252.97,
         99928.01,
@@ -1007,13 +1008,13 @@
         98391.81,
         98787.04,
         98876.15,
-        97714.13,
-        97838.74,
+        97714.14,
+        97838.75,
         96497.38,
         98162.68,
-        99044.36,
+        99044.35,
         100607.6,
-        100952.43,
+        100952.44,
         101240.29,
         101666.88,
         101743.21,
@@ -1024,21 +1025,21 @@
         104023.24,
         104142.96,
         104287.58,
-        106219.52,
+        106219.51,
         107011.53,
         106940.45,
-        107571.41,
+        107571.42,
         107735.02,
         108114.44,
-        108350.0,
+        108350.01,
         107534.52,
         107249.04,
         107275.98,
         108002.36,
         107698.25,
         108131.67,
-        108066.88,
-        109379.42,
+        108066.89,
+        109379.43,
         109590.57,
         110115.74,
         109451.56,
@@ -1049,10 +1050,10 @@
         110746.29,
         109561.04,
         110080.57,
-        109531.16,
+        109531.17,
         109052.62,
         108794.86,
-        109878.75,
+        109878.76,
         110870.81,
         110830.69,
         111326.65,
@@ -1060,9 +1061,9 @@
         111945.18,
         111774.15,
         112167.73,
-        112720.39,
+        112720.4,
         112180.9,
-        111908.57,
+        111908.58,
         112370.52,
         112308.65,
         112062.73,
@@ -1070,23 +1071,23 @@
         112103.26,
         112286.06,
         112723.03,
-        112666.56,
+        112666.57,
         113259.75,
         113182.01,
         113523.17,
         113322.13,
-        113273.79,
+        113273.8,
         113086.22,
         112894.84,
         112352.39,
         112601.57,
-        112084.13,
+        112084.14,
         113346.23,
-        112841.7,
+        112841.71,
         113653.69,
         113820.97,
         114349.74,
-        113886.94,
+        113886.95,
         114810.34,
         115085.37,
         114804.57,
@@ -1097,36 +1098,36 @@
         112869.46,
         114279.75,
         114006.11,
-        114372.13,
-        114368.52,
+        114372.12,
+        114368.53,
         114972.67,
-        114623.72,
-        115173.85,
+        114623.73,
+        115173.86,
         115749.04,
         115755.23,
         116761.98,
-        117693.36,
+        117693.37,
         117872.1,
         118821.41,
         119201.54,
         119302.03,
         120187.09,
-        120413.55,
+        120413.54,
         119973.7,
         120235.6,
         120788.95,
         121899.63,
         121737.01,
-        121171.21,
+        121171.2,
         121026.97,
         121247.26,
         122274.36,
         122886.35,
-        123316.44,
+        123316.45,
         123564.5,
         123739.1,
         124810.14,
-        124620.77,
+        124620.76,
         126063.73,
         125140.88,
         123003.65,
@@ -1134,12 +1135,12 @@
         125246.69,
         126756.85,
         127896.6,
-        127225.52,
+        127225.53,
         129479.61,
         126447.4,
         126163.97,
         126943.66,
-        127545.18,
+        127545.19,
         127437.95,
         127614.2,
         127987.63,
@@ -1147,7 +1148,7 @@
         127043.35,
         127346.96,
         125203.12,
-        126094.93,
+        126094.92,
         125090.2,
         125156.28,
         127690.78,
@@ -1156,24 +1157,24 @@
         126655.15,
         126133.02,
         124856.49,
-        124493.54,
+        124493.53,
         124761.39,
-        123477.41,
+        123477.42,
         123498.01,
-        125495.93,
+        125495.94,
         125837.11,
         126760.22,
         127596.57,
-        127643.86,
+        127643.87,
         127666.57,
-        127622.6,
+        127622.59,
         127958.86,
         128413.87,
         128452.23,
-        128620.08,
+        128620.09,
         129238.86,
         129362.73,
-        128094.03,
+        128094.04,
         127739.11,
         127703.01,
         127016.95,
@@ -1182,7 +1183,7 @@
         130193.97,
         131243.56,
         131223.0,
-        131978.25,
+        131978.26,
         129871.34,
         130002.86,
         129311.61,
@@ -1191,8 +1192,8 @@
         132949.58,
         132231.25,
         131964.72,
-        132891.28,
-        134195.32,
+        132891.27,
+        134195.33,
         133799.97,
         133782.64,
         133984.34,
@@ -1206,18 +1207,18 @@
         143396.43,
         143545.51,
         137463.12,
-        135882.31,
+        135882.32,
         137969.4,
-        136451.23,
+        136451.24,
         134686.71,
-        138211.58,
+        138211.59,
         140247.63,
         139609.99,
         140739.52,
         137830.97,
         138906.21,
         137505.25,
-        139010.4,
+        139010.41,
         138974.23,
         140683.31,
         141039.83,
@@ -1230,26 +1231,26 @@
         139413.54,
         138318.6,
         138094.1,
-        139251.95,
+        139251.94,
         139699.17,
         140207.59,
-        137747.84,
-        136602.57,
+        137747.85,
+        136602.58,
         138077.36,
         138403.15,
-        135899.36,
+        135899.37,
         134447.89,
         131216.0,
         132005.22,
         131662.49,
         133524.45,
         129808.21,
-        130541.61,
+        130541.6,
         129710.2,
         133845.62,
-        134648.5,
+        134648.51,
         133743.02,
-        134126.75,
+        134126.74,
         135087.49,
         137796.48,
         138123.15,
@@ -1262,14 +1263,14 @@
         142514.16,
         140983.87,
         143178.5,
-        141821.6,
+        141821.59,
         143731.38,
-        143498.0,
+        143498.01,
         141979.49,
         141918.91,
         143048.27,
         143153.15,
-        142401.84,
+        142401.85,
         144006.5,
         146616.64,
         145831.68,
@@ -1285,13 +1286,13 @@
         145541.09,
         145887.46,
         145896.31,
-        146806.24,
+        146806.23,
         146388.21,
         147075.53,
         147507.17,
         148402.47,
-        149324.44,
-        148886.41,
+        149324.45,
+        148886.4,
         148558.18,
         143827.87,
         145014.73,
@@ -1300,7 +1301,7 @@
         144472.67,
         145029.23,
         146699.26,
-        145518.5,
+        145518.51,
         144430.21,
         145838.48,
         145983.38,
@@ -1407,34 +1408,35 @@
         148060.3,
         147039.4,
         146614.12,
-        144123.46,
-        142707.58,
-        140911.63,
-        138496.69,
-        135210.29,
-        139296.79,
-        139963.67,
-        140286.31,
-        140288.5,
-        141977.4,
-        142210.91,
-        142653.44,
-        143621.3,
-        142797.96,
-        142228.37,
-        141820.79,
-        142367.57,
-        142409.06,
-        139168.49,
-        138837.47,
-        137287.26,
-        135383.89,
-        136317.89,
-        139426.14,
-        140916.63,
-        141874.54,
-        142074.82,
-        142012.54
+        144123.61,
+        142707.67,
+        140912.02,
+        138496.91,
+        135210.26,
+        139297.33,
+        139964.14,
+        140286.71,
+        140288.89,
+        141977.79,
+        142211.19,
+        142653.56,
+        143621.4,
+        142798.16,
+        142228.49,
+        141820.97,
+        142367.76,
+        142409.22,
+        139168.56,
+        138838.2,
+        137287.94,
+        135384.68,
+        136318.73,
+        139426.95,
+        140917.28,
+        141875.07,
+        142075.15,
+        142976.75,
+        144113.2
       ],
       "SP500": [
         100000.0,
@@ -1968,7 +1970,8 @@
         121986.08,
         122785.19,
         122265.75,
-        123274.38
+        123274.38,
+        124151.35
       ],
       "DOW": [
         100000.0,
@@ -2502,7 +2505,8 @@
         112776.77,
         113289.07,
         113246.77,
-        113986.63
+        113986.63,
+        114970.95
       ],
       "NASDAQ": [
         100000.0,
@@ -3036,7 +3040,8 @@
         129418.86,
         130090.18,
         128679.42,
-        130150.94
+        130150.93,
+        130973.51
       ]
     },
     "drawdown_curves": {
@@ -3572,7 +3577,8 @@
         "2026-12-18",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-24"
       ],
       "ENSEMBLE": [
         0.0,
@@ -4081,7 +4087,7 @@
         -3.13,
         -4.77,
         -5.71,
-        -6.9,
+        -6.89,
         -8.49,
         -10.66,
         -7.96,
@@ -4106,7 +4112,8 @@
         -6.89,
         -6.26,
         -6.13,
-        -6.17
+        -5.53,
+        -4.78
       ],
       "SP500": [
         0.0,
@@ -4640,7 +4647,8 @@
         -6.62,
         -6.01,
         -6.41,
-        -5.63
+        -5.63,
+        -4.96
       ],
       "NASDAQ": [
         0.0,
@@ -5174,7 +5182,8 @@
         -9.82,
         -9.36,
         -10.34,
-        -9.31
+        -9.31,
+        -8.74
       ]
     }
   },
@@ -5183,24 +5192,24 @@
       "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
       "name": "M08 · Fuerza Relativa Sectorial",
       "style": "offense",
-      "health_score": 73.3,
+      "health_score": 74.5,
       "verdict": "APROBADO_CORE",
-      "cagr_pct": 20.06,
-      "sharpe": 1.1,
-      "sortino": 1.42,
+      "cagr_pct": 20.75,
+      "sharpe": 1.15,
+      "sortino": 1.48,
       "max_drawdown_pct": -10.21,
       "worst_rolling_1y_pct": 9.79,
       "fee_drag_pct": 4.59,
-      "alpha_vs_sp500_pct": 23.73,
-      "alpha_vs_dow_pct": 33.02,
-      "alpha_vs_nasdaq_pct": 16.85,
+      "alpha_vs_sp500_pct": 24.75,
+      "alpha_vs_dow_pct": 33.93,
+      "alpha_vs_nasdaq_pct": 17.93,
       "top_weights": [
         {
-          "id": "XLE",
+          "id": "XLV",
           "pct": 30.7
         },
         {
-          "id": "XLV",
+          "id": "XLE",
           "pct": 30.7
         },
         {
@@ -5214,20 +5223,50 @@
       ]
     },
     {
+      "model_id": "M01_DUAL_MOMENTUM_GEM",
+      "name": "M01 · Dual Momentum Global (GEM)",
+      "style": "balanced",
+      "health_score": 68.4,
+      "verdict": "APROBADO_TACTICO",
+      "cagr_pct": 18.63,
+      "sharpe": 0.63,
+      "sortino": 0.8,
+      "max_drawdown_pct": -22.33,
+      "worst_rolling_1y_pct": -0.19,
+      "fee_drag_pct": 3.61,
+      "alpha_vs_sp500_pct": 19.27,
+      "alpha_vs_dow_pct": 28.45,
+      "alpha_vs_nasdaq_pct": 12.45,
+      "top_weights": [
+        {
+          "id": "SPY",
+          "pct": 45.0
+        },
+        {
+          "id": "XLK",
+          "pct": 35.0
+        },
+        {
+          "id": "QQQ",
+          "pct": 20.0
+        }
+      ]
+    },
+    {
       "model_id": "M09_BARBELL_ASYMMETRIC",
       "name": "M09 · Barbell Asimétrico",
       "style": "balanced",
-      "health_score": 67.6,
+      "health_score": 68.4,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 16.67,
-      "sharpe": 0.78,
-      "sortino": 1.07,
+      "cagr_pct": 17.21,
+      "sharpe": 0.81,
+      "sortino": 1.12,
       "max_drawdown_pct": -13.97,
-      "worst_rolling_1y_pct": 0.83,
-      "fee_drag_pct": 3.52,
-      "alpha_vs_sp500_pct": 15.12,
-      "alpha_vs_dow_pct": 24.4,
-      "alpha_vs_nasdaq_pct": 8.24,
+      "worst_rolling_1y_pct": 1.16,
+      "fee_drag_pct": 3.53,
+      "alpha_vs_sp500_pct": 15.68,
+      "alpha_vs_dow_pct": 24.86,
+      "alpha_vs_nasdaq_pct": 8.85,
       "top_weights": [
         {
           "id": "YMCHO",
@@ -5251,25 +5290,25 @@
       "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
       "name": "M02 · Quality Growth Compounders",
       "style": "offense",
-      "health_score": 67.3,
+      "health_score": 68.3,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 17.66,
-      "sharpe": 0.64,
-      "sortino": 0.91,
+      "cagr_pct": 18.37,
+      "sharpe": 0.67,
+      "sortino": 0.96,
       "max_drawdown_pct": -21.9,
       "worst_rolling_1y_pct": 9.94,
       "fee_drag_pct": 3.74,
-      "alpha_vs_sp500_pct": 17.59,
-      "alpha_vs_dow_pct": 26.88,
-      "alpha_vs_nasdaq_pct": 10.71,
+      "alpha_vs_sp500_pct": 18.6,
+      "alpha_vs_dow_pct": 27.78,
+      "alpha_vs_nasdaq_pct": 11.78,
       "top_weights": [
         {
           "id": "COST",
-          "pct": 19.7
+          "pct": 20.0
         },
         {
           "id": "V",
-          "pct": 18.3
+          "pct": 18.0
         },
         {
           "id": "AAPL",
@@ -5282,50 +5321,20 @@
       ]
     },
     {
-      "model_id": "M01_DUAL_MOMENTUM_GEM",
-      "name": "M01 · Dual Momentum Global (GEM)",
-      "style": "balanced",
-      "health_score": 67.1,
-      "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 17.74,
-      "sharpe": 0.59,
-      "sortino": 0.75,
-      "max_drawdown_pct": -22.33,
-      "worst_rolling_1y_pct": -0.19,
-      "fee_drag_pct": 3.61,
-      "alpha_vs_sp500_pct": 17.8,
-      "alpha_vs_dow_pct": 27.09,
-      "alpha_vs_nasdaq_pct": 10.93,
-      "top_weights": [
-        {
-          "id": "SPY",
-          "pct": 45.0
-        },
-        {
-          "id": "XLK",
-          "pct": 35.0
-        },
-        {
-          "id": "QQQ",
-          "pct": 20.0
-        }
-      ]
-    },
-    {
       "model_id": "M10_DEFENSIVE_TAIL_HEDGE",
       "name": "M10 · Cobertura de Cola & Carry",
       "style": "defensive",
-      "health_score": 65.7,
+      "health_score": 66.3,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 9.21,
-      "sharpe": 1.11,
-      "sortino": 1.53,
+      "cagr_pct": 9.4,
+      "sharpe": 1.16,
+      "sortino": 1.59,
       "max_drawdown_pct": -3.84,
-      "worst_rolling_1y_pct": 4.95,
+      "worst_rolling_1y_pct": 5.01,
       "fee_drag_pct": 0.58,
-      "alpha_vs_sp500_pct": -2.87,
-      "alpha_vs_dow_pct": 6.42,
-      "alpha_vs_nasdaq_pct": -9.75,
+      "alpha_vs_sp500_pct": -3.26,
+      "alpha_vs_dow_pct": 5.92,
+      "alpha_vs_nasdaq_pct": -10.08,
       "top_weights": [
         {
           "id": "BALANZ_AHORRO_USD",
@@ -5349,33 +5358,33 @@
       "model_id": "M03_NASDAQ_ADAPTIVE_VOLTARGET",
       "name": "M03 · Nasdaq Adaptive Vol-Target",
       "style": "offense",
-      "health_score": 58.6,
+      "health_score": 59.5,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 14.82,
-      "sharpe": 0.36,
-      "sortino": 0.5,
+      "cagr_pct": 15.46,
+      "sharpe": 0.39,
+      "sortino": 0.53,
       "max_drawdown_pct": -28.55,
       "worst_rolling_1y_pct": -1.37,
-      "fee_drag_pct": 6.07,
-      "alpha_vs_sp500_pct": 10.52,
-      "alpha_vs_dow_pct": 19.81,
-      "alpha_vs_nasdaq_pct": 3.64,
+      "fee_drag_pct": 6.08,
+      "alpha_vs_sp500_pct": 11.31,
+      "alpha_vs_dow_pct": 20.49,
+      "alpha_vs_nasdaq_pct": 4.49,
       "top_weights": [
         {
           "id": "AAPL",
-          "pct": 18.0
+          "pct": 17.9
         },
         {
           "id": "AMZN",
-          "pct": 18.0
+          "pct": 17.9
         },
         {
           "id": "MSFT",
-          "pct": 18.0
+          "pct": 17.9
         },
         {
           "id": "AVGO",
-          "pct": 18.0
+          "pct": 17.9
         }
       ]
     },
@@ -5383,17 +5392,17 @@
       "model_id": "M07_ALL_WEATHER_RISK_PARITY",
       "name": "M07 · All-Weather Risk Parity",
       "style": "defensive",
-      "health_score": 55.6,
+      "health_score": 56.2,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 6.33,
-      "sharpe": 0.32,
-      "sortino": 0.41,
+      "cagr_pct": 6.62,
+      "sharpe": 0.36,
+      "sortino": 0.47,
       "max_drawdown_pct": -5.92,
-      "worst_rolling_1y_pct": 1.41,
+      "worst_rolling_1y_pct": 1.63,
       "fee_drag_pct": 1.39,
-      "alpha_vs_sp500_pct": -9.48,
-      "alpha_vs_dow_pct": -0.19,
-      "alpha_vs_nasdaq_pct": -16.35,
+      "alpha_vs_sp500_pct": -9.67,
+      "alpha_vs_dow_pct": -0.49,
+      "alpha_vs_nasdaq_pct": -16.49,
       "top_weights": [
         {
           "id": "SHY",
@@ -5401,7 +5410,7 @@
         },
         {
           "id": "TLT",
-          "pct": 12.8
+          "pct": 12.9
         },
         {
           "id": "SPY",
@@ -5417,24 +5426,24 @@
       "model_id": "M04_VALUE_DIVIDEND_ROTATION",
       "name": "M04 · Value & Cyclicals Dow",
       "style": "balanced",
-      "health_score": 49.8,
+      "health_score": 50.5,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 5.98,
-      "sharpe": 0.13,
-      "sortino": 0.16,
+      "cagr_pct": 6.52,
+      "sharpe": 0.17,
+      "sortino": 0.21,
       "max_drawdown_pct": -15.03,
       "worst_rolling_1y_pct": -2.07,
       "fee_drag_pct": 4.67,
-      "alpha_vs_sp500_pct": -10.26,
-      "alpha_vs_dow_pct": -0.97,
-      "alpha_vs_nasdaq_pct": -17.14,
+      "alpha_vs_sp500_pct": -9.88,
+      "alpha_vs_dow_pct": -0.7,
+      "alpha_vs_nasdaq_pct": -16.71,
       "top_weights": [
         {
-          "id": "XLE",
+          "id": "V",
           "pct": 23.0
         },
         {
-          "id": "V",
+          "id": "XLE",
           "pct": 23.0
         },
         {
@@ -5451,24 +5460,24 @@
       "model_id": "M05_ARGENTINA_SOVEREIGN_CARRY",
       "name": "M05 · Bonos Soberanos & ONs Carry",
       "style": "balanced",
-      "health_score": 44.9,
+      "health_score": 43.9,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": 3.56,
-      "sharpe": -0.04,
-      "sortino": -0.06,
+      "cagr_pct": 2.81,
+      "sharpe": -0.1,
+      "sortino": -0.13,
       "max_drawdown_pct": -18.32,
-      "worst_rolling_1y_pct": 1.17,
-      "fee_drag_pct": 5.99,
-      "alpha_vs_sp500_pct": -15.63,
-      "alpha_vs_dow_pct": -6.35,
-      "alpha_vs_nasdaq_pct": -22.51,
+      "worst_rolling_1y_pct": 1.29,
+      "fee_drag_pct": 5.98,
+      "alpha_vs_sp500_pct": -18.12,
+      "alpha_vs_dow_pct": -8.94,
+      "alpha_vs_nasdaq_pct": -24.94,
       "top_weights": [
         {
-          "id": "AL30D",
+          "id": "GD30D",
           "pct": 25.0
         },
         {
-          "id": "GD30D",
+          "id": "AL30D",
           "pct": 25.0
         },
         {
@@ -5485,17 +5494,17 @@
       "model_id": "M06_MERVAL_ADR_ALPHA",
       "name": "M06 · Merval & ADRs Alfa USD",
       "style": "offense",
-      "health_score": 31.9,
+      "health_score": 32.0,
       "verdict": "APROBADO_TACTICO",
-      "cagr_pct": -8.98,
+      "cagr_pct": -8.95,
       "sharpe": -0.42,
-      "sortino": -0.64,
+      "sortino": -0.63,
       "max_drawdown_pct": -35.95,
       "worst_rolling_1y_pct": -24.91,
       "fee_drag_pct": 8.61,
-      "alpha_vs_sp500_pct": -41.26,
-      "alpha_vs_dow_pct": -31.97,
-      "alpha_vs_nasdaq_pct": -48.13,
+      "alpha_vs_sp500_pct": -42.11,
+      "alpha_vs_dow_pct": -32.93,
+      "alpha_vs_nasdaq_pct": -48.94,
       "top_weights": [
         {
           "id": "BALANZ_AHORRO_USD",
@@ -5513,47 +5522,47 @@
     }
   ],
   "risk_metrics": {
-    "annualized_vol_pct": 13.35,
-    "downside_vol_pct": 10.65,
-    "expected_ann_return_hist_pct": 15.23,
+    "annualized_vol_pct": 13.4,
+    "downside_vol_pct": 10.68,
+    "expected_ann_return_hist_pct": 15.5,
     "var_95_daily_pct": -1.13,
     "var_99_daily_pct": -2.39,
-    "cvar_99_annual_est_pct": -15.82,
-    "worst_hist_1y_pct": 10.81,
-    "worst_stress_pct": -21.24,
-    "worst_case_annual_loss_pct": -21.24,
+    "cvar_99_annual_est_pct": -15.67,
+    "worst_hist_1y_pct": 10.82,
+    "worst_stress_pct": -21.3,
+    "worst_case_annual_loss_pct": -21.3,
     "limit_max_annual_loss_pct": -25.0,
-    "risk_budget_utilization_pct": 85.0,
+    "risk_budget_utilization_pct": 85.2,
     "compliant_with_25pct_limit": true,
     "beta_sp500": 0.75,
     "beta_nasdaq": 0.53,
-    "argentina_risk_weight_pct": 4.43,
-    "argentina_total_exposure_pct": 18.67,
+    "argentina_risk_weight_pct": 4.38,
+    "argentina_total_exposure_pct": 18.46,
     "look_through_exposures": {
-      "tech_effective_pct": 32.47,
-      "financials_effective_pct": 16.99,
-      "healthcare_effective_pct": 12.84,
-      "argentina_credit_pct": 4.43,
-      "argentina_local_liquidity_pct": 14.24,
-      "argentina_total_exposure_pct": 18.67
+      "tech_effective_pct": 32.6,
+      "financials_effective_pct": 17.05,
+      "healthcare_effective_pct": 12.91,
+      "argentina_credit_pct": 4.38,
+      "argentina_local_liquidity_pct": 14.08,
+      "argentina_total_exposure_pct": 18.46
     },
     "top_concentration": {
       "id": "XLK",
-      "weight_pct": 17.01
+      "weight_pct": 17.08
     },
     "stress_tests": [
       {
         "id": "TECH_BEAR_2022",
         "name": "Bear Market Tecnológico (Estilo 2022)",
         "description": "Caída S&P 500 -22%, Nasdaq -33%, suba de tasas US +150 pb.",
-        "estimated_portfolio_impact_pct": -21.04,
+        "estimated_portfolio_impact_pct": -21.1,
         "within_25pct_limit": true
       },
       {
         "id": "GLOBAL_LIQUIDITY_CRASH",
         "name": "Shock Sistémico Global (Estilo COVID 2020)",
         "description": "Pánico de liquidez global -28% en renta variable, compresión parcial vía refugios.",
-        "estimated_portfolio_impact_pct": -21.24,
+        "estimated_portfolio_impact_pct": -21.3,
         "within_25pct_limit": true
       },
       {
@@ -5567,7 +5576,7 @@
         "id": "STAGFLATION_RATE_SPIKE",
         "name": "Estanflación & Repunte Inflacionario",
         "description": "Caída acciones -15%, bonos largos -18%, oro defensivo.",
-        "estimated_portfolio_impact_pct": -16.44,
+        "estimated_portfolio_impact_pct": -16.48,
         "within_25pct_limit": true
       }
     ]
@@ -5589,186 +5598,186 @@
       "M12"
     ],
     "p10": [
-      97070.52,
-      94349.84,
-      93504.85,
-      93537.83,
-      93588.16,
-      93803.44,
-      94159.23,
-      94484.57,
-      95031.63,
-      95576.08,
-      96030.69,
-      96346.3,
-      96292.89
+      98292.24,
+      95483.35,
+      94813.25,
+      94331.9,
+      94513.74,
+      94704.59,
+      95078.85,
+      95376.56,
+      95800.62,
+      96529.16,
+      96983.12,
+      97380.03,
+      97983.01
     ],
     "p25": [
-      97070.52,
-      96567.25,
-      96638.25,
-      97082.89,
-      97621.11,
-      98347.29,
-      98862.53,
-      99816.11,
-      100577.62,
-      101440.36,
-      102088.85,
-      103042.09,
-      103778.17
+      98292.24,
+      97762.39,
+      97984.88,
+      98333.18,
+      98914.04,
+      99531.62,
+      100400.87,
+      101114.39,
+      101770.52,
+      102801.88,
+      103672.57,
+      104250.25,
+      105154.89
     ],
     "p50": [
-      97070.52,
-      98510.02,
-      99673.86,
-      100851.89,
-      101974.3,
-      103038.91,
-      104186.77,
-      105471.36,
-      106607.18,
-      107927.53,
-      109304.47,
-      110577.74,
-      112045.7
+      98292.24,
+      99730.57,
+      100882.89,
+      102061.49,
+      103246.37,
+      104428.38,
+      105763.74,
+      106835.07,
+      108250.81,
+      109418.72,
+      110666.52,
+      112041.75,
+      113424.38
     ],
     "p75": [
-      97070.52,
-      100232.32,
-      102305.04,
-      104337.29,
-      105997.41,
-      107971.63,
-      109632.8,
-      111441.43,
-      113032.12,
-      114601.77,
-      116317.22,
-      118114.24,
-      119746.27
+      98292.24,
+      101456.97,
+      103504.69,
+      105536.85,
+      107363.67,
+      109251.64,
+      111085.57,
+      112836.13,
+      114533.55,
+      116411.5,
+      118150.51,
+      119841.84,
+      121743.43
     ],
     "p90": [
-      97070.52,
-      101804.39,
-      104617.54,
-      107194.38,
-      109353.69,
-      112173.23,
-      114352.25,
-      116630.62,
-      118928.73,
-      120858.82,
-      123045.87,
-      125300.21,
-      127393.11
+      98292.24,
+      103043.27,
+      105874.82,
+      108475.2,
+      111060.8,
+      113576.83,
+      115742.23,
+      118073.35,
+      120334.82,
+      122539.47,
+      124756.52,
+      127115.1,
+      129304.89
     ],
     "spy_p50": [
-      97070.52,
-      97976.89,
-      98872.01,
-      99635.47,
-      100259.87,
-      100938.14,
-      101799.94,
-      102632.11,
-      103500.56,
-      104269.59,
-      105172.46,
-      106127.75,
-      106792.93
+      98292.24,
+      99229.0,
+      100054.99,
+      100778.38,
+      101548.68,
+      102352.86,
+      103143.0,
+      103844.7,
+      104685.38,
+      105690.54,
+      106716.88,
+      107750.25,
+      108408.31
     ],
     "qqq_p50": [
-      97070.52,
-      98049.42,
-      98901.73,
-      99628.71,
-      100428.92,
-      101282.89,
-      102237.37,
-      103073.16,
-      104071.79,
-      104958.8,
-      106187.15,
-      106989.98,
-      107690.0
+      98292.24,
+      99288.74,
+      100050.95,
+      100847.15,
+      101742.57,
+      102682.69,
+      103666.77,
+      104417.05,
+      105149.13,
+      106056.53,
+      107242.03,
+      108633.48,
+      109154.74
     ],
-    "expected_12m_return_pct": 15.43,
-    "mean_12m_return_pct": 15.39,
-    "p10_12m_return_pct": -0.8,
-    "p90_12m_return_pct": 31.24,
-    "prob_positive_pct": 88.9,
-    "prob_beat_sp500_pct": 82.4,
-    "prob_beat_dow_pct": 83.5,
-    "prob_beat_nasdaq_pct": 62.9,
+    "expected_12m_return_pct": 15.4,
+    "mean_12m_return_pct": 15.51,
+    "p10_12m_return_pct": -0.31,
+    "p90_12m_return_pct": 31.55,
+    "prob_positive_pct": 89.3,
+    "prob_beat_sp500_pct": 81.7,
+    "prob_beat_dow_pct": 84.1,
+    "prob_beat_nasdaq_pct": 62.0,
     "prob_breach_minus25_pct": 0.03
   },
   "council_log": {
-    "run_at": "2026-12-23T22:32:49.052221-03:00",
-    "mode": "eod_review",
+    "run_at": "2026-12-24T16:52:28.013112-03:00",
+    "mode": "market_run",
     "llm_active": true,
     "agents": [
       {
         "id": "AGENT_1_MODEL_SELECTOR",
         "role": "Selector de Top 10 Modelos",
         "status": "OK",
-        "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-23."
+        "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-24."
       },
       {
         "id": "AGENT_2_MODEL_ANALYST",
         "role": "Analista y Auditor de Modelos",
         "status": "OK",
-        "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M09, M02. Ensemble CAGR: 18.11% | Peor 1Y: 6.59%."
+        "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M01, M09. Ensemble CAGR: 18.90% | Peor 1Y: 6.59%."
       },
       {
         "id": "AGENT_3_MACRO_SENTIMENT",
         "role": "Estratega Macro & Noticias",
         "status": "OK",
-        "summary": "Régimen NEUTRAL | VIX 15.7 | Riesgo País 793 pb | Postura Arg: CONSTRUCTIVO.",
-        "regime": "NEUTRAL",
-        "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de tasas de los US10Y elevadas en 5.03% y compresión del riesgo país argentino en 793 puntos básicos. El gobierno ratificó que no utilizará el swap con China para los vencimientos de enero, lo que mantiene el foco en la acumulación de reservas y la estabilidad cambiaria con brechas acotadas.",
+        "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 792 pb | Postura Arg: CONSTRUCTIVO.",
+        "regime": "CONSTRUCTIVE",
+        "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de tasas estadounidenses elevadas en torno al 5.03% y un riesgo país argentino en 792 puntos básicos. La administración de Milei descarta utilizar el swap con China para los vencimientos de enero, reafirmando el cumplimiento financiero y conteniendo la brecha cambiaria en niveles estables.",
         "key_risks": [
-          "Tasa de los bonos del Tesoro estadounidense en máximos presionando las condiciones financieras globales.",
-          "Incertidumbre sobre la fuente de fondos para el pago de deuda de enero tras descartar el uso del swap."
+          "Sostenibilidad de la tasa libre de riesgo en EE.UU. con un rendimiento del US10Y en 5.03%",
+          "Presiones sobre la refinanciación de deuda soberana argentina y disponibilidad de reservas"
         ],
         "opportunity_sectors": [
-          "Bonos soberanos y corporativos en USD (Hard Dollar)",
-          "Acciones líderes del sector energético y financiero argentino"
+          "Renta fija soberana y corporativa argentina en USD",
+          "Acciones latinoamericanas seleccionadas con exposición regional"
         ]
       },
       {
         "id": "AGENT_4_RISK_OFFICER",
         "role": "Chief Risk Officer (CRO)",
         "status": "OK",
-        "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.77% (límite -25.0%). Volatilidad anualizada: 13.77% | Riesgo Argentina: 0.0%.",
+        "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.97% (límite -25.0%). Volatilidad anualizada: 13.84% | Riesgo Argentina: 0.0%.",
         "decision": "VETO_AJUSTADO",
         "notes": [
-          "Tope look-through Tech aplicado: 35.4% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+          "Tope look-through Tech aplicado: 34.3% → 30.0% (reasignado 70% carry USD / 30% GLD)."
         ]
       },
       {
         "id": "AGENT_5_CIO_COMMITTEE",
         "role": "Comité de Inversión (CIO)",
         "status": "OK",
-        "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+        "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 2 días; faltan 5 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
         "selected_models": [
           {
             "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
             "name": "M08 · Fuerza Relativa Sectorial",
-            "allocation_pct": 37.5,
-            "health_score": 73.3
+            "allocation_pct": 38.7,
+            "health_score": 74.5
           },
           {
             "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
             "name": "M02 · Quality Growth Compounders",
-            "allocation_pct": 35.7,
-            "health_score": 67.3
+            "allocation_pct": 36.8,
+            "health_score": 68.3
           },
           {
             "model_id": "M01_DUAL_MOMENTUM_GEM",
             "name": "M01 · Dual Momentum Global (GEM)",
-            "allocation_pct": 26.8,
-            "health_score": 67.1
+            "allocation_pct": 24.5,
+            "health_score": 68.4
           }
         ]
       },
@@ -5790,7 +5799,7 @@
         "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
         "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
         "status": "OK",
-        "summary": "Veredicto DIFERIR | Tech efectivo 32.5% (tope 30%) | Arg total 17.2% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
+        "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0.",
         "verdict": "DIFERIR"
       }
     ]
@@ -5803,8 +5812,8 @@
     "votes": [
       {
         "mandato": "Macro AR / EE.UU.",
-        "postura": "APROBAR_CON_CONDICIONES",
-        "razon": "Régimen NEUTRAL: despliegue gradual cuidando tasas (5.03%) y RP (793 pb)."
+        "postura": "APROBAR",
+        "razon": "Régimen CONSTRUCTIVE favorable con VIX 14.8 y US10Y 5.03%."
       },
       {
         "mandato": "Fundamental",
@@ -5814,33 +5823,33 @@
       {
         "mandato": "Riesgo y Costos",
         "postura": "DIFERIR",
-        "razon": "Tech look-through 32.5% (tope 30%), Argentina total 17.2% (crédito 4.4% + liq. local 12.8%), rotación 9.5%."
+        "razon": "Tech look-through 32.6% (tope 30%), Argentina total 17.0% (crédito 4.4% + liq. local 12.6%), rotación 9.4%."
       },
       {
         "mandato": "Abogado del Diablo",
         "postura": "RECHAZAR",
-        "razon": "Ilusión de diversificación: 32.5% efectivo concentrado en Tech vía ETFs + acciones."
+        "razon": "Ilusión de diversificación: 32.6% efectivo concentrado en Tech vía ETFs + acciones."
       }
     ],
     "look_through_exposures": {
-      "tech_effective_pct": 32.47,
-      "financials_effective_pct": 16.99,
-      "healthcare_effective_pct": 12.84,
-      "argentina_credit_pct": 4.43,
-      "argentina_local_liquidity_pct": 12.75,
-      "argentina_total_exposure_pct": 17.18
+      "tech_effective_pct": 32.6,
+      "financials_effective_pct": 17.05,
+      "healthcare_effective_pct": 12.91,
+      "argentina_credit_pct": 4.38,
+      "argentina_local_liquidity_pct": 12.61,
+      "argentina_total_exposure_pct": 16.99
     },
-    "monthly_turnover_pct": 9.54,
+    "monthly_turnover_pct": 9.42,
     "max_effective_tech_weight_pct": 30.0,
     "max_monthly_turnover_pct": 80.0,
-    "cash_pct": 1.49,
-    "sesgo_principal": "Ilusión de Diversificación Tech (32.5% efectivo vs tope 30%)",
-    "premortem_resumen": "Pre-Mortem 12m: si un alza de tasas (desde US10Y 5.03%) golpea Tech (32.5% efectivo) junto con estrés local (RP 793 pb, Arg total 17.2%) y rotación elevada (9.5%), el drawdown podría acercarse al piso duro de -21%/-25%.",
+    "cash_pct": 1.47,
+    "sesgo_principal": "Ilusión de Diversificación Tech (32.6% efectivo vs tope 30%)",
+    "premortem_resumen": "El comité identifica una sobreexposición a la Argentina (16.99%) en un entorno de tasas US10Y al 5.03% y un VIX artificialmente bajo (14.82%). El sesgo alcista ignora el riesgo de refinanciación y contagio sistémico, lo que podría generar una pérdida de capital abrupta ante un shock externo.",
     "approved_orders": [],
     "blocked_orders": [],
     "filter_notes": [],
     "workspace_links": {},
-    "summary": "Veredicto DIFERIR | Tech efectivo 32.5% (tope 30%) | Arg total 17.2% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0."
+    "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0."
   },
   "transactions": [
     {
@@ -8081,10 +8090,20 @@
       "sp500_level": 7378.44,
       "dow_level": 50106.46,
       "nasdaq_level": 25028.96
+    },
+    {
+      "date": "2026-12-24",
+      "timestamp": "2026-12-24T16:52:28.008981-03:00",
+      "nav_usd": 98292.24,
+      "cash_usd": 1447.12,
+      "cumulative_fees_usd": 510.14,
+      "sp500_level": 7430.93,
+      "dow_level": 50539.15,
+      "nasdaq_level": 25187.15
     }
   ],
   "health_log": {
-    "checked_at": "2026-12-23T22:32:49.048696-03:00",
+    "checked_at": "2026-12-24T16:52:28.009273-03:00",
     "passed_count": 12,
     "total_checks": 12,
     "all_passed": true,
@@ -8093,7 +8112,7 @@
         "id": "CHK_01_ACCOUNTING",
         "name": "Conservación Contable (Cash + Posiciones == NAV)",
         "passed": true,
-        "detail": "Cash=$1,447.12 + Pos=$95,623.40 vs NAV=$97,070.52 (Δ=$0.0001)"
+        "detail": "Cash=$1,447.12 + Pos=$96,845.11 vs NAV=$98,292.24 (Δ=$0.0001)"
       },
       {
         "id": "CHK_02_BID_ASK",
@@ -8111,7 +8130,7 @@
         "id": "CHK_04_RISK_CAP_25",
         "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
         "passed": true,
-        "detail": "Peor escenario proyectado/histórico: -21.24% (tope -25.00%)."
+        "detail": "Peor escenario proyectado/histórico: -21.30% (tope -25.00%)."
       },
       {
         "id": "CHK_05_RATIONALE_NOTES",
@@ -8135,7 +8154,7 @@
         "id": "CHK_08_ALPHA_BENCHMARKS",
         "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
         "passed": true,
-        "detail": "Alpha neto: vs S&P500 +18.74 pp | vs Dow +28.03 pp | vs Nasdaq +11.86 pp."
+        "detail": "Alpha neto: vs S&P500 +19.96 pp | vs Dow +29.14 pp | vs Nasdaq +13.14 pp."
       },
       {
         "id": "CHK_09_PROMPT_INTEGRITY",
@@ -8147,7 +8166,7 @@
         "id": "CHK_10_PORTFOLIO_ACTIVE",
         "name": "Cartera Activa y Valorizada en USD",
         "passed": true,
-        "detail": "14 posiciones activas | NAV=$97,070.52 USD."
+        "detail": "14 posiciones activas | NAV=$98,292.24 USD."
       },
       {
         "id": "CHK_11_PRICE_SANITY",
@@ -8168,94 +8187,94 @@
       "source": "DolarAPI",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 164.1,
-      "detail": "MEP 1659.50 / CCL 1750.05",
-      "checked_at": "2026-12-23T22:32:28.521343-03:00"
+      "latency_ms": 90.6,
+      "detail": "MEP 1762.90 / CCL 1750.05",
+      "checked_at": "2026-12-24T16:52:09.533217-03:00"
     },
     {
       "source": "ArgentinaDatos_RiesgoPais",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 277.8,
-      "detail": "Riesgo País 793 pb",
-      "checked_at": "2026-12-23T22:32:28.799219-03:00"
+      "latency_ms": 183.1,
+      "detail": "Riesgo País 792 pb",
+      "checked_at": "2026-12-24T16:52:09.716393-03:00"
     },
     {
       "source": "ArgentinaDatos_FCI",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 728.7,
+      "latency_ms": 822.8,
       "detail": "4 FCIs actualizados",
-      "checked_at": "2026-12-23T22:32:29.764534-03:00"
+      "checked_at": "2026-12-24T16:52:10.890091-03:00"
     },
     {
       "source": "BYMA_OpenData",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 3134.0,
-      "detail": "2741 filas BYMA (33 cotizaciones activas en cartera)",
-      "checked_at": "2026-12-23T22:32:32.899808-03:00"
+      "latency_ms": 2628.5,
+      "detail": "2727 filas BYMA (33 cotizaciones activas en cartera)",
+      "checked_at": "2026-12-24T16:52:13.519830-03:00"
     },
     {
       "source": "Bonistas",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 606.8,
+      "latency_ms": 253.9,
       "detail": "5 bonos/ONs con TIR/Paridad",
-      "checked_at": "2026-12-23T22:32:33.522261-03:00"
+      "checked_at": "2026-12-24T16:52:13.789655-03:00"
     },
     {
       "source": "YahooFinance",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 2565.3,
-      "detail": "38 series × 784 ruedas",
-      "checked_at": "2026-12-23T22:32:36.092930-03:00"
+      "latency_ms": 2489.0,
+      "detail": "38 series × 785 ruedas",
+      "checked_at": "2026-12-24T16:52:16.284084-03:00"
     },
     {
       "source": "GoogleFinance",
       "ok": false,
       "status_code": "WARN",
-      "latency_ms": 734.7,
+      "latency_ms": 375.4,
       "detail": "Cross-check {}",
-      "checked_at": "2026-12-23T22:32:41.557473-03:00"
+      "checked_at": "2026-12-24T16:52:20.248764-03:00"
     },
     {
       "source": "BloombergLinea_RSS",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 644.9,
+      "latency_ms": 234.4,
       "detail": "12 titulares macro/mercados",
-      "checked_at": "2026-12-23T22:32:42.212228-03:00"
+      "checked_at": "2026-12-24T16:52:20.493503-03:00"
     },
     {
       "source": "FinViz",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 408.0,
+      "latency_ms": 166.5,
       "detail": "Disponible (SPY - SPDR S&P 500 ETF Trust Stock Price)",
-      "checked_at": "2026-12-23T22:32:42.657072-03:00"
+      "checked_at": "2026-12-24T16:52:20.698084-03:00"
     },
     {
       "source": "BYMA_BondHistory",
       "ok": true,
       "status_code": 200,
-      "latency_ms": 4128.6,
+      "latency_ms": 4281.6,
       "detail": "4/4 series históricas de bonos USD",
-      "checked_at": "2026-12-23T22:32:46.786575-03:00"
+      "checked_at": "2026-12-24T16:52:24.980588-03:00"
     }
   ],
   "headlines": [
+    "[Bloomberg Línea] Los regalos que dejan los mercados debajo del árbol de Navidad y cómo aprovecharlos en 2027",
+    "[Bloomberg Línea] Un “bazooka” menor al que anuncia Milei y por qué el desempleo no bajaría en 2027, según Bulat",
+    "[Bloomberg Línea] Mattel vs. Hasbro: un juego de cartas le gana la partida a Barbie en Wall Street esta Navidad",
+    "[Bloomberg Línea] Los 5 grandes temas que movieron la agenda económica colombiana en el 2026",
+    "[Bloomberg Línea] De Latam a Itaú: 24 acciones para regalar en Navidad y apostar por América Latina en 2027",
     "[Bloomberg Línea] Gobierno de Milei aclara que no usará el swap con China para el pago de deuda de enero: de donde saldrán los fondos",
     "[Bloomberg Línea] CFE adjudica 12 proyectos de energía renovable a empresas privadas con inversión mixta",
     "[Bloomberg Línea] Galán se pronuncia sobre pico y placa en Bogotá para diciembre 2025",
     "[Bloomberg Línea] Banco central colombiano subió tasas en 25 puntos básicos hasta el 12,50%",
-    "[Bloomberg Línea] Moody’s rebaja perspectiva de Colombia a negativa y advierte que ajuste fiscal sería insuficiente",
-    "[Bloomberg Línea] CFE todavía analiza proyectos mixtos de generación eléctrica con empresas privadas",
-    "[Bloomberg Línea] Horarios de Davivienda, Bancolombia, Banco de Bogotá y más el 24 de diciembre de 2025",
-    "[Bloomberg Línea] Así queda el pago de horas extra, recargo nocturno y festivos 2027 con aumento del salario mínimo",
-    "[Bloomberg Línea] Calendario de días festivos y feriados en 2026: ¿Qué días se descansa en México?",
-    "[Bloomberg Línea] IPCBA: Inflación porteña se desacelera en abril a su nivel más bajo desde noviembre"
+    "[Bloomberg Línea] Moody’s rebaja perspectiva de Colombia a negativa y advierte que ajuste fiscal sería insuficiente"
   ],
   "instructions": {
     "version": "1.4.0",
