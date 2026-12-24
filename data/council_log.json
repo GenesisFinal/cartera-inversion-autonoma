@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-24T16:52:28.013112-03:00",
+  "run_at": "2026-12-24T18:25:43.355383-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 792 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de tasas estadounidenses elevadas en torno al 5.03% y un riesgo país argentino en 792 puntos básicos. La administración de Milei descarta utilizar el swap con China para los vencimientos de enero, reafirmando el cumplimiento financiero y conteniendo la brecha cambiaria en niveles estables.",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de una tasa del Tesoro de EE.UU. en 5.03% y un riesgo país argentino en 792 puntos básicos. La brecha cambiaria contenida en el 6.52% y los récords productivos en Vaca Muerta blindan los pagos de deuda de enero sin recurrir al swap con China.",
       "key_risks": [
-        "Sostenibilidad de la tasa libre de riesgo en EE.UU. con un rendimiento del US10Y en 5.03%",
-        "Presiones sobre la refinanciación de deuda soberana argentina y disponibilidad de reservas"
+        "Tasas de interés globales elevadas con un US10Y en 5.03% que presionan los activos de riesgo.",
+        "Riesgo país en 792 bps que limita el acceso soberano y corporativo al mercado de deuda internacional."
       ],
       "opportunity_sectors": [
-        "Renta fija soberana y corporativa argentina en USD",
-        "Acciones latinoamericanas seleccionadas con exposición regional"
+        "Energía y Oil & Gas por los megaproyectos exportadores y récords en Vaca Muerta.",
+        "Renta fija soberana y corporativa argentina en USD ante la compresión de spreads."
       ]
     },
     {
