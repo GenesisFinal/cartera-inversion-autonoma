@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-24T22:25:53.306676-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-25T16:40:28.154217-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
@@ -13,57 +13,57 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M01, M09. Ensemble CAGR: 18.43% | Peor 1Y: 6.59%."
+      "summary": "Auditoría neta de costos completada (533 ruedas). Líderes por Health Score: M08, M09, M01. Ensemble CAGR: 18.90% | Peor 1Y: 6.59%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 792 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo convive con un escenario de tasas globales desafiantes, con el rendimiento del US10Y en 5,03% y un VIX contenido en 14,82. Localmente, el mercado evalúa el programa financiero 2026-2027 presentado por Caputo, mientras Vaca Muerta consolida récords productivos y atrae inversiones clave rumbo a 2027 a pesar de persistentes desafíos en el plano laboral.",
+      "narrative_es": "El régimen cuantitativo constructivo y la compresión del riesgo país hacia los 791 puntos reflejan una recepción favorable del programa financiero 2026-2027 anunciado por Caputo. Con una brecha cambiaria contenida en el 6.52% y el impulso exportador de Vaca Muerta, el mercado mantiene una perspectiva optimista a pesar de las tensiones en el desempleo local (7.9%) y el stress en tasas globales con el UST 10Y en 5.03%.",
       "key_risks": [
-        "Tasa de referencia global elevada (US10Y en 5,03%) afectando las condiciones financieras emergentes",
-        "Persistencia de desequilibrios en la economía real local, reflejados en una tasa de desempleo del 7,9%"
+        "Aumento de tasas globales con el UST 10Y en niveles elevados de 5.03%",
+        "Deterioro social reflejado en una tasa de desempleo que asciende al 7.9%"
       ],
       "opportunity_sectors": [
-        "Oil & Gas / Energía",
-        "Infraestructura exportadora y Vaca Muerta"
+        "Oil & Gas / Vaca Muerta",
+        "Soberanos y Bonares en USD"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.22% (límite -25.0%). Volatilidad anualizada: 14.05% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.97% (límite -25.0%). Volatilidad anualizada: 13.84% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 33.4% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 34.3% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 3 días; faltan 4 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 38.6,
-          "health_score": 73.5
+          "allocation_pct": 38.7,
+          "health_score": 74.5
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
           "allocation_pct": 36.8,
-          "health_score": 67.6
+          "health_score": 68.3
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 24.6,
-          "health_score": 67.9
+          "allocation_pct": 24.5,
+          "health_score": 68.4
         }
       ]
     },
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.1% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "DIFERIR"
     }
   ]
