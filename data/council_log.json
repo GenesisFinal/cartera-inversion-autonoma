@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-25T16:40:28.154217-03:00",
+  "run_at": "2026-12-25T18:29:31.823872-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y la compresión del riesgo país hacia los 791 puntos reflejan una recepción favorable del programa financiero 2026-2027 anunciado por Caputo. Con una brecha cambiaria contenida en el 6.52% y el impulso exportador de Vaca Muerta, el mercado mantiene una perspectiva optimista a pesar de las tensiones en el desempleo local (7.9%) y el stress en tasas globales con el UST 10Y en 5.03%.",
+      "narrative_es": "El régimen cuantitativo constructivo y la compresión del riesgo país hacia los 791 puntos reflejan una recepción favorable del programa financiero 2026-2027 anunciado por Caputo. A pesar de una tasa del Tesoro estadounidense exigente en 5.03% y un desempleo local en 7.9%, los catalizadores estructurales en Vaca Muerta sostienen el optimismo de los inversores en USD.",
       "key_risks": [
-        "Aumento de tasas globales con el UST 10Y en niveles elevados de 5.03%",
-        "Deterioro social reflejado en una tasa de desempleo que asciende al 7.9%"
+        "Alta tasa de los US10Y en 5.03% afectando condiciones globales de liquidez y refinanciamiento emergente",
+        "Aumento del desempleo doméstico al 7.9% que podría tensionar la sustentabilidad social del programa económico"
       ],
       "opportunity_sectors": [
-        "Oil & Gas / Vaca Muerta",
-        "Soberanos y Bonares en USD"
+        "Oil & Gas y Midstream enfocado en Vaca Muerta",
+        "Soberanos y corporativos en USD beneficiados por la compresión del riesgo país"
       ]
     },
     {
