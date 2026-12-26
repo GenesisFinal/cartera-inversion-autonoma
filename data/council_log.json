@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-25T18:29:31.823872-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-25T22:18:32.878474-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y la compresión del riesgo país hacia los 791 puntos reflejan una recepción favorable del programa financiero 2026-2027 anunciado por Caputo. A pesar de una tasa del Tesoro estadounidense exigente en 5.03% y un desempleo local en 7.9%, los catalizadores estructurales en Vaca Muerta sostienen el optimismo de los inversores en USD.",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de tasas globales elevadas en el UST 10Y en 5.03% y un riesgo país argentino en 791 puntos básicos. Los anuncios del programa financiero de Caputo y el dinamismo en Vaca Muerta sostienen el optimismo local, mientras la brecha cambiaria se comprime al 6.52%.",
       "key_risks": [
-        "Alta tasa de los US10Y en 5.03% afectando condiciones globales de liquidez y refinanciamiento emergente",
-        "Aumento del desempleo doméstico al 7.9% que podría tensionar la sustentabilidad social del programa económico"
+        "Aumento del desempleo doméstico alcanzando el 7.9% en un contexto de tensiones macroeconómicas",
+        "Volatilidad global derivada de rendimientos de los bonos del Tesoro estadounidense en niveles restrictivos"
       ],
       "opportunity_sectors": [
-        "Oil & Gas y Midstream enfocado en Vaca Muerta",
-        "Soberanos y corporativos en USD beneficiados por la compresión del riesgo país"
+        "Energía y Oil & Gas (Vaca Muerta)",
+        "Renta Fija Soberana y Corporativa en USD"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 3 días; faltan 4 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
