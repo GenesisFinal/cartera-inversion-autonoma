@@ -73,5 +73,16 @@
     "changes": [
       "Gate A/B conservador: se preservan priors actuales (candidato CAGR 15.01% vs base 15.92%)."
     ]
+  },
+  {
+    "version": "1.5.0",
+    "timestamp": "2026-12-27T23:38:41.089521-03:00",
+    "trigger": "WEEKLY_EVOLVE",
+    "summary": "[Auto-Aprendizaje v1.5.0] El sistema demostró un sólido rendimiento general con el ensemble superando al S&P 500 y Dow, destacando el modelo de fuerza relativa sectorial por su superior eficiencia de riesgo y menor drawdown, lo que valida priorizar estrategias de menor volatilidad y control de costes transaccionales en futuras iteraciones.",
+    "ensemble_cagr_pct": 20.03,
+    "ensemble_worst_1y_pct": 6.99,
+    "changes": [
+      "Recalibración bayesiana de pesos hacia líderes: M08 (21.1% CAGR), M01 (20.2% CAGR), M02 (19.6% CAGR)."
+    ]
   }
 ]

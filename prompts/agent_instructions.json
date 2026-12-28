@@ -1,18 +1,18 @@
 {
-  "version": "1.4.0",
-  "last_updated": "2026-12-20T22:48:06.750333-03:00",
+  "version": "1.5.0",
+  "last_updated": "2026-12-27T23:38:41.088855-03:00",
   "objective": "Superar en USD netos de comisiones, derechos de mercado, IVA y spreads bid/ask a los tres benchmarks (S&P 500, Dow Jones Industrial y Nasdaq Composite), operando exclusivamente activos regulados en Argentina vía Balanz, IOL o Consultatio, manteniendo la peor pérdida anual proyectada y realizada estrictamente dentro del límite del -25.0%.",
   "model_priors": {
-    "M02_QUALITY_GROWTH_COMPOUNDERS": 0.24,
-    "M08_SECTOR_RELATIVE_STRENGTH": 0.22,
-    "M01_DUAL_MOMENTUM_GEM": 0.18,
-    "M09_BARBELL_ASYMMETRIC": 0.1,
-    "M03_NASDAQ_ADAPTIVE_VOLTARGET": 0.06,
-    "M04_VALUE_DIVIDEND_ROTATION": 0.05,
-    "M10_DEFENSIVE_TAIL_HEDGE": 0.05,
-    "M07_ALL_WEATHER_RISK_PARITY": 0.04,
-    "M06_MERVAL_ADR_ALPHA": 0.03,
-    "M05_ARGENTINA_SOVEREIGN_CARRY": 0.03
+    "M08_SECTOR_RELATIVE_STRENGTH": 0.2202,
+    "M01_DUAL_MOMENTUM_GEM": 0.1823,
+    "M02_QUALITY_GROWTH_COMPOUNDERS": 0.2214,
+    "M03_NASDAQ_ADAPTIVE_VOLTARGET": 0.0819,
+    "M09_BARBELL_ASYMMETRIC": 0.0888,
+    "M04_VALUE_DIVIDEND_ROTATION": 0.051,
+    "M10_DEFENSIVE_TAIL_HEDGE": 0.0563,
+    "M07_ALL_WEATHER_RISK_PARITY": 0.0389,
+    "M05_ARGENTINA_SOVEREIGN_CARRY": 0.0296,
+    "M06_MERVAL_ADR_ALPHA": 0.0296
   },
   "regime_multipliers": {
     "RISK_ON": {
@@ -54,8 +54,8 @@
     "Priorizar líderes de momentum y calidad en CEDEARs (AVGO, GOOGL, AAPL, LLY, V, JPM, NVDA, MSFT) y ETFs XLK/QQQ/XLE cuando la tendencia de 200 días sea alcista y el VIX se mantenga controlado.",
     "Rotar tácticamente hacia activos argentinos de alto carry o alfa (YMCHO, PNDCD, GD30D, AL30D, YPF, VIST) únicamente cuando el Riesgo País muestre compresión y la tendencia sea positiva, respetando el tope del 35% de riesgo argentino.",
     "Evitar sobreoperación (churn) por costos argentinos: rebalancear con cadencia mínima de 7 días y exigir desvío >= 7.0% por especie, manteniendo barrido automático de caja ociosa (>4%) hacia activos subponderados o Balanz Ahorro USD.",
-    "Aplicar histéresis de 2.5% sobre SMA200 en el clasificador de régimen macro para evitar falsas alarmas defensivas con VIX bajo (<23).",
     "[Auto-Aprendizaje v1.3.0] Optimización de priors hacia líderes comprobados netos de costos (M02 +20.5% CAGR, M08 +17.2%, M01 +16.8%) eleva el alpha neto vs S&P 500/Dow/Nasdaq y reduce el arrastre por comisiones de 5.08% a 3.50%.",
-    "[Auto-Aprendizaje v1.4.0] El ensemble demuestra resiliencia superior con un DD menor al 14% y alfa positivo frente al S&P500, validando la retención de los priors actuales frente al candidato conservador."
+    "[Auto-Aprendizaje v1.4.0] El ensemble demuestra resiliencia superior con un DD menor al 14% y alfa positivo frente al S&P500, validando la retención de los priors actuales frente al candidato conservador.",
+    "[Auto-Aprendizaje v1.5.0] El sistema demostró un sólido rendimiento general con el ensemble superando al S&P 500 y Dow, destacando el modelo de fuerza relativa sectorial por su superior eficiencia de riesgo y menor drawdown, lo que valida priorizar estrategias de menor volatilidad y control de costes transaccionales en futuras iteraciones."
   ]
 }
