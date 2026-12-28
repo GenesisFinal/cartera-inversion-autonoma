@@ -1,69 +1,69 @@
 {
-  "run_at": "2026-12-27T23:38:41.098378-03:00",
-  "mode": "weekly_evolve",
+  "run_at": "2026-12-28T20:42:59.284371-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-24."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-28."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (531 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 20.03% | Peor 1Y: 6.99%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 20.17% | Peor 1Y: 6.64%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 14.8 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen CONSTRUCTIVE | VIX 15.4 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de una tasa de 10 años en EE.UU. elevada sobre el 5% y un riesgo país argentino en 791 puntos básicos. Con una brecha cambiaria contenida por debajo del 1%, el mercado local opera con estabilidad mientras los activos globales digieren un escenario de tasas altas.",
+      "narrative_es": "El régimen constructivo global y la mejora en la confianza interna sostienen el optimismo para los activos argentinos, a pesar de los desafíos fiscales y el alto rendimiento de los bonos del Tesoro de EE. UU. Los bonos soberanos y provinciales continúan captando la atención de los brokers locales ante perspectivas de compresión adicional del riesgo país.",
       "key_risks": [
-        "Aumento de la tensión geopolítica regional que afecte flujos de capital",
-        "Volatilidad en la curva de rendimientos de los bonos del Tesoro de EE.UU. con la tasa a 10 años en máximos"
+        "Tasa de los US10Y en niveles elevados del 5.04% que comprimen las valuaciones globales.",
+        "Riesgo país en 791 puntos básicos que aún limita el pleno acceso a los mercados internacionales de crédito."
       ],
       "opportunity_sectors": [
-        "Renta fija soberana y corporativa en USD",
-        "Sectores energéticos y de exportación vinculados al tipo de cambio financiero"
+        "Bonos Soberanos en USD",
+        "Bonos Provinciales"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.84% (límite -25.0%). Volatilidad anualizada: 13.78% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.17% (límite -25.0%). Volatilidad anualizada: 14.05% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 35.0% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 33.7% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo weekly_evolve: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 6 días; faltan 1 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 37.7,
+          "allocation_pct": 38.7,
           "health_score": 74.5
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 37.1,
-          "health_score": 69.5
+          "allocation_pct": 35.2,
+          "health_score": 69.6
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 25.2,
-          "health_score": 70.6
+          "allocation_pct": 26.1,
+          "health_score": 70.4
         }
       ]
     },
@@ -77,8 +77,8 @@
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
       "role": "Auditor de Autocuración & Aprendizaje",
       "status": "OK",
-      "summary": "Instrucciones evolucionadas a v1.5.0. [Auto-Aprendizaje v1.5.0] El sistema demostró un sólido rendimiento general con el ensemble superando al S&P 500 y Dow, destacando el modelo de fuerza relativa sectorial por su superior eficiencia de riesgo y menor drawdown, lo que valida priorizar estrategias de menor volatilidad y control de costes transaccionales en futuras iteraciones.",
-      "evolved": true,
+      "summary": "Sistema estable y dentro de parámetros; evolución programada para ciclo semanal.",
+      "evolved": false,
       "version": "1.5.0"
     },
     {
