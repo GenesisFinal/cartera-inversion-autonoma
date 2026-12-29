@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-29T18:07:36.971264-03:00",
+  "run_at": "2026-12-29T19:21:08.169290-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 15.6 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de la tensión geopolítica global tras el ataque de EE.UU. a Cuba y tasas de los US10Y en niveles elevados del 5.06%. En el plano local, el riesgo país en 791 puntos básicos y una brecha cambiaria prácticamente neutral reflejan estabilidad financiera interna en dólares.",
+      "narrative_es": "El régimen cuantitativo se mantiene constructivo a pesar de señales mixtas en Wall Street, donde la tasa del Tesoro a 10 años en niveles elevados de 5.06% y tensiones geopolíticas generan cautela. En el plano local, el riesgo país en 791 puntos básicos y una brecha cambiaria prácticamente neutral reflejan una dinámica de transición controlada para los activos en USD.",
       "key_risks": [
-        "Escalada geopolítica internacional por conflicto en Cuba y tensiones comerciales con China",
-        "Impacto de tasas de los US10Y elevadas sobre las condiciones financieras globales y emergentes"
+        "Tasa de los bonos del Tesoro americano en 10 años en niveles restrictivos de 5.06%",
+        "Riesgo geopolítico global y volatilidad en Wall Street tras eventos recientes"
       ],
       "opportunity_sectors": [
-        "Instituciones financieras y banca regional en América Latina",
-        "Energía limpia y transición energética"
+        "Petróleo y Gas",
+        "Energías Renovables y Transición"
       ]
     },
     {
