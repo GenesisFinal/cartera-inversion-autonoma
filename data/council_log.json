@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-28T21:47:17.220002-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-29T00:47:19.924246-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (531 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 18.03% | Peor 1Y: 8.00%."
+      "summary": "Auditoría neta de costos completada (531 ruedas). Líderes por Health Score: M01, M02, M10. Ensemble CAGR: 17.59% | Peor 1Y: 7.25%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,48 +21,48 @@
       "status": "OK",
       "summary": "Régimen CONSTRUCTIVE | VIX 15.4 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen constructivo global y la mejora en la confianza interna sostienen el optimismo moderado en los activos argentinos, a pesar de la presión en tasas globales con el UST10Y en 5.04%. Los bonos provinciales y soberanos capturan el interés de los brokers locales en un contexto de compresión del riesgo país hacia los 791 puntos básicos y brecha cambiaria contenida.",
+      "narrative_es": "El régimen cuantitativo constructivo y la mejora en la confianza del consumidor interno contrastan con la elevada tasa de los bonos del Tesoro de EE.UU. en 5.04% y un riesgo país de 791 puntos básicos. En este contexto, los inversores locales centran su atención en los bonos soberanos y provinciales argentinos, buscando capturar rendimientos atractivos a pesar de la compresión de brechas cambiarias.",
       "key_risks": [
-        "Aumento sostenido de las tasas de interés globales en Estados Unidos",
-        "Desviaciones en la ejecución de las metas fiscales y reformas estructurales"
+        "Tasa de los US10Y en niveles elevados de 5.04% generando condiciones financieras globales restrictivas",
+        "Riesgo país en 791 bps limitando el acceso rápido a los mercados internacionales de crédito"
       ],
       "opportunity_sectors": [
-        "Bonos soberanos en USD",
-        "Bonos provinciales de alta gamma"
+        "Bonos soberanos argentinos",
+        "Bonos provinciales de alta liquidez"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.93% (límite -25.0%). Volatilidad anualizada: 13.95% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -20.68% (límite -25.0%). Volatilidad anualizada: 13.19% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 34.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 46.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Rebalanceo pausado por ventana anti-churn (última operación hace 6 días; faltan 1 días para el próximo ciclo de 7d; sin alertas de riesgo CRO).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
-        {
-          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
-          "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 36.7,
-          "health_score": 69.1
-        },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 36.1,
+          "allocation_pct": 37.9,
           "health_score": 67.4
+        },
+        {
+          "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
+          "name": "M08 · Fuerza Relativa Sectorial",
+          "allocation_pct": 33.6,
+          "health_score": 63.5
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 27.2,
+          "allocation_pct": 28.5,
           "health_score": 68.8
         }
       ]
@@ -85,8 +85,8 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0.",
-      "verdict": "DIFERIR"
+      "summary": "Veredicto APROBAR | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "verdict": "APROBAR"
     }
   ]
 }

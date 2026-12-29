@@ -208,5 +208,15 @@
     "sp500_level": 7418.97,
     "dow_level": 50481.92,
     "nasdaq_level": 25090.63
+  },
+  {
+    "date": "2026-12-29",
+    "timestamp": "2026-12-29T00:47:19.921265-03:00",
+    "nav_usd": NaN,
+    "cash_usd": 1447.12,
+    "cumulative_fees_usd": 510.14,
+    "sp500_level": 7418.97,
+    "dow_level": 50481.92,
+    "nasdaq_level": 25090.63
   }
 ]
