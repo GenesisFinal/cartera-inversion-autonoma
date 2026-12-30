@@ -1,69 +1,69 @@
 {
-  "run_at": "2026-12-29T22:55:16.156679-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-30T17:37:56.558091-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-29."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-30."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (531 ruedas). Líderes por Health Score: M02, M08, M01. Ensemble CAGR: 18.82% | Peor 1Y: 10.09%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M01. Ensemble CAGR: 18.32% | Peor 1Y: 10.09%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 15.6 | Riesgo País 791 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y la baja volatilidad (Vix en 15.5) conviven con un entorno global de tasas elevadas, con el Treasury a 10 años en el 5.06%. A nivel local, el riesgo país en 791 puntos y una brecha cambiaria negativa reflejan flujos optimistas impulsados por hitos estructurales en Vaca Muerta y la normalización financiera.",
+      "summary": "Régimen NEUTRAL | VIX 17.1 | Riesgo País 803 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "NEUTRAL",
+      "narrative_es": "El régimen cuantitativo neutral convive con tasas de EE. UU. elevadas (US10Y en 5,06%) y un riesgo país argentino en 803 puntos básicos. A pesar de la caída en la confianza del gobierno local, el equipo económico asegura financiamiento para los vencimientos de enero mediante compras y desembolsos, mientras los mercados globales aguardan definiciones de la Fed.",
       "key_risks": [
-        "Altas tasas de interés globales (US10Y en 5.06%) presionando las valuaciones de activos de riesgo y emergentes.",
-        "Riesgos regulatorios y judiciales locales que puedan generar volatilidad en la confianza inversora."
+        "Aumento sostenido de los rendimientos de los bonos del Tesoro estadounidense (US10Y al 5,06%)",
+        "Deterioro de la confianza interna en la gestión de Milei y su impacto en la gobernabilidad"
       ],
       "opportunity_sectors": [
-        "Energía y Oil & Gas (Vaca Muerta, infraestructura de exportación y proyectos bajo el RIGI)",
-        "Renta fija soberana y provincial en USD (captura de compresión adicional de riesgo país)"
+        "Sector energético y contratos eléctricos en dólares",
+        "Activos de renta fija soberana ante la cobertura de pagos de enero"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.52% (límite -25.0%). Volatilidad anualizada: 13.71% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.34% (límite -25.0%). Volatilidad anualizada: 13.64% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 36.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 37.8% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 0 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 37.9,
-          "health_score": 66.9
+          "allocation_pct": 36.5,
+          "health_score": 66.4
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 35.6,
+          "allocation_pct": 34.9,
           "health_score": 65.7
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 26.5,
-          "health_score": 65.2
+          "allocation_pct": 28.5,
+          "health_score": 64.1
         }
       ]
     },
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.6% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.4% (tope 30%) | Arg total 17.1% | Rotación 9.5% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "DIFERIR"
     }
   ]
