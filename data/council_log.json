@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-30T17:37:56.558091-03:00",
+  "run_at": "2026-12-30T19:22:07.545856-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -13,32 +13,32 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M01. Ensemble CAGR: 18.32% | Peor 1Y: 10.09%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M02, M08, M01. Ensemble CAGR: 18.34% | Peor 1Y: 10.09%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen NEUTRAL | VIX 17.1 | Riesgo País 803 pb | Postura Arg: CONSTRUCTIVO.",
+      "summary": "Régimen NEUTRAL | VIX 16.8 | Riesgo País 803 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo neutral convive con tasas de EE. UU. elevadas (US10Y en 5,06%) y un riesgo país argentino en 803 puntos básicos. A pesar de la caída en la confianza del gobierno local, el equipo económico asegura financiamiento para los vencimientos de enero mediante compras y desembolsos, mientras los mercados globales aguardan definiciones de la Fed.",
+      "narrative_es": "El régimen cuantitativo neutral convive con rendimientos de los bonos del Tesoro en 5.06% y volatilidad contenida, mientras Wall Street frena por dudas tecnológicas y tasas. En Argentina, el riesgo país en 803 puntos y la caída en la confianza del Gobierno contrastan con nuevas oportunidades energéticas en dólares.",
       "key_risks": [
-        "Aumento sostenido de los rendimientos de los bonos del Tesoro estadounidense (US10Y al 5,06%)",
-        "Deterioro de la confianza interna en la gestión de Milei y su impacto en la gobernabilidad"
+        "Aumento sostenido de la tasa US10Y en niveles críticos de 5%",
+        "Deterioro de la confianza política local afectando la gobernabilidad"
       ],
       "opportunity_sectors": [
-        "Sector energético y contratos eléctricos en dólares",
-        "Activos de renta fija soberana ante la cobertura de pagos de enero"
+        "Energía y sector eléctrico con contratos en dólares",
+        "Renta fija soberana en USD bajo ley extranjera"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.34% (límite -25.0%). Volatilidad anualizada: 13.64% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.34% (límite -25.0%). Volatilidad anualizada: 13.63% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 37.8% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 37.9% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
@@ -50,19 +50,19 @@
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 36.5,
+          "allocation_pct": 36.6,
           "health_score": 66.4
         },
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
           "allocation_pct": 34.9,
-          "health_score": 65.7
+          "health_score": 65.6
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 28.5,
+          "allocation_pct": 28.6,
           "health_score": 64.1
         }
       ]
