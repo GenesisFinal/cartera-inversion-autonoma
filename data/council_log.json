@@ -1,69 +1,69 @@
 {
-  "run_at": "2026-12-30T22:46:19.219837-03:00",
-  "mode": "eod_review",
+  "run_at": "2026-12-31T17:50:48.011942-03:00",
+  "mode": "market_run",
   "llm_active": true,
   "agents": [
     {
       "id": "AGENT_1_MODEL_SELECTOR",
       "role": "Selector de Top 10 Modelos",
       "status": "OK",
-      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-30."
+      "summary": "Evaluados los 10 modelos institucionales sobre precios reales al 2026-12-31."
     },
     {
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (531 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 17.96% | Peor 1Y: 7.20%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 16.84% | Peor 1Y: 5.15%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
       "role": "Estratega Macro & Noticias",
       "status": "OK",
-      "summary": "Régimen CONSTRUCTIVE | VIX 16.8 | Riesgo País 803 pb | Postura Arg: CONSTRUCTIVO.",
-      "regime": "CONSTRUCTIVE",
-      "narrative_es": "El régimen cuantitativo constructivo y la compresión del riesgo país hacia los 803 puntos reflejan avances en la acumulación de reservas y cumplimiento financiero bajo la gestión de Caputo. A pesar de la elevada tasa de los US10Y en 5.06% y señales mixtas en la mora bancaria doméstica, las perspectivas electorales hacia 2027 y los nuevos contratos energéticos en dólares sostienen el atractivo de los activos locales.",
+      "summary": "Régimen NEUTRAL | VIX 18.0 | Riesgo País 801 pb | Postura Arg: CONSTRUCTIVO.",
+      "regime": "NEUTRAL",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral con un VIX moderado en 17.97 y una tasa del Tesoro a 10 años elevada al 5.2%, mientras el riesgo país argentino cede a 801 puntos básicos con brechas cambiarias contenidas. Los mercados globales cierran 2026 con cautela ante la caída de Wall Street y la volatilidad en commodities energéticos y metales.",
       "key_risks": [
-        "Aumento de la morosidad y deterioro de la cartera de créditos en el sistema financiero local.",
-        "Alta volatilidad externa impulsada por tasas de los Treasuries de EE.UU. en niveles de 5.06%."
+        "Tasas de interés estadounidenses persistentemente altas afectando la valuación de activos globales y emergentes.",
+        "Volatilidad geopolítica y en precios de commodities que presiona las condiciones financieras internacionales."
       ],
       "opportunity_sectors": [
-        "Soberanos y corporativos en moneda extranjera",
-        "Sector energético e infraestructura con contratos dólar-linked"
+        "Renta fija soberana y corporativa argentina en dólares con retornos atractivos ante la compresión del riesgo país.",
+        "Activos de cobertura y sectores exportadores con capacidad de generar flujos resilientes en moneda dura."
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.27% (límite -25.0%). Volatilidad anualizada: 14.03% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -20.81% (límite -25.0%). Volatilidad anualizada: 13.17% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 33.3% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 47.5% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
+      "summary": "Comité seleccionó 3 modelos activos y generó 14 órdenes ajustadas por deadband (7.0%).",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 42.8,
-          "health_score": 74.4
+          "allocation_pct": 40.7,
+          "health_score": 71.7
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 32.1,
-          "health_score": 62.8
+          "allocation_pct": 31.5,
+          "health_score": 61.4
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 25.1,
-          "health_score": 64.8
+          "allocation_pct": 27.8,
+          "health_score": 63.2
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
+      "summary": "Ejecutadas 14 órdenes en horario válido BYMA (2026-12-31T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía BALANZ a precios reales Ask/Bid. Costos totales: $nan USD."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,8 +85,8 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto DIFERIR | Tech efectivo 32.4% (tope 30%) | Arg total 17.0% | Rotación 9.4% (tope 80%) | Órdenes aprobadas: 0/0.",
-      "verdict": "DIFERIR"
+      "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 14/14.",
+      "verdict": "APROBAR_CON_CONDICIONES"
     }
   ]
 }
