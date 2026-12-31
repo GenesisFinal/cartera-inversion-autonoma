@@ -1948,5 +1948,59 @@
       "ENSEMBLE"
     ],
     "rationale_note": "Cierre total de la posición en el instrumento para cumplir con el rebalanceo táctico de la mesa."
+  },
+  {
+    "tx_id": "TX-20261231-1D4467",
+    "timestamp": "2026-12-31T16:45:00-03:00",
+    "side": "BUY",
+    "instrument_id": "AVGO",
+    "instrument_name": "Broadcom Inc (CEDEAR)",
+    "asset_class": "CEDEAR_STOCK",
+    "broker": "BALANZ",
+    "quantity": NaN,
+    "mid_price_usd": 386.850006,
+    "bid_price_usd": 385.882881,
+    "ask_price_usd": 387.817131,
+    "execution_price_usd": 387.817131,
+    "gross_usd": NaN,
+    "commission_usd": NaN,
+    "byma_fee_usd": NaN,
+    "iva_usd": NaN,
+    "fx_spread_usd": 0.0,
+    "slippage_vs_mid_usd": NaN,
+    "total_cost_usd": NaN,
+    "net_cash_impact_usd": NaN,
+    "net_usd": NaN,
+    "realized_pnl_usd": 0.0,
+    "broker_cost_comparison": {
+      "BALANZ": {
+        "commission_usd": NaN,
+        "byma_fee_usd": NaN,
+        "iva_usd": NaN,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": NaN,
+        "effective_bps": NaN
+      },
+      "IOL": {
+        "commission_usd": NaN,
+        "byma_fee_usd": NaN,
+        "iva_usd": NaN,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": NaN,
+        "effective_bps": NaN
+      },
+      "CONSULTATIO": {
+        "commission_usd": NaN,
+        "byma_fee_usd": NaN,
+        "iva_usd": NaN,
+        "fx_spread_usd": 0.0,
+        "total_cost_usd": NaN,
+        "effective_bps": NaN
+      }
+    },
+    "model_attribution": [
+      "M02"
+    ],
+    "rationale_note": "Incorporación de semiconductores de alta gama vía modelo cuantitativo para capturar eficiencias estructurales en tecnología."
   }
 ]

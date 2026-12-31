@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-31T17:50:48.002974-03:00",
-  "passed_count": 9,
+  "checked_at": "2026-12-31T19:05:29.176103-03:00",
+  "passed_count": 8,
   "total_checks": 12,
   "all_passed": false,
   "checks": [
@@ -8,31 +8,31 @@
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": false,
-      "detail": "Cash=$nan + Pos=$0.00 vs NAV=$nan (Δ=$nan)"
+      "detail": "Cash=$nan + Pos=$nan vs NAV=$nan (Δ=$nan)"
     },
     {
       "id": "CHK_02_BID_ASK",
       "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
       "passed": true,
-      "detail": "36 transacciones verificadas, 0 anomalías de punta."
+      "detail": "37 transacciones verificadas, 0 anomalías de punta."
     },
     {
       "id": "CHK_03_MARKET_HOURS",
       "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
       "passed": true,
-      "detail": "100% de las 36 operaciones ejecutadas dentro de rueda BYMA."
+      "detail": "100% de las 37 operaciones ejecutadas dentro de rueda BYMA."
     },
     {
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
-      "passed": true,
-      "detail": "Peor escenario proyectado/histórico: -20.81% (tope -25.00%)."
+      "passed": false,
+      "detail": "Peor escenario proyectado/histórico: nan% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
       "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
       "passed": true,
-      "detail": "36/36 transacciones con nota explicativa completa."
+      "detail": "37/37 transacciones con nota explicativa completa."
     },
     {
       "id": "CHK_06_MOVEMENTS_LEDGER",
@@ -50,7 +50,7 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +16.34 pp | vs Dow +24.96 pp | vs Nasdaq +10.06 pp."
+      "detail": "Alpha neto: vs S&P500 +17.08 pp | vs Dow +25.78 pp | vs Nasdaq +10.72 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
@@ -62,7 +62,7 @@
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": false,
-      "detail": "0 posiciones activas | NAV=$nan USD."
+      "detail": "1 posiciones activas | NAV=$nan USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",
@@ -74,7 +74,7 @@
       "id": "CHK_12_ANTI_CHURN_WHIPSAW",
       "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
       "passed": true,
-      "detail": "36 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
+      "detail": "37 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
     }
   ]
 }

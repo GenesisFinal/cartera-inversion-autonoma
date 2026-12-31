@@ -1406,5 +1406,16 @@
     "amount_usd": -0.4281,
     "balance_after_usd": NaN,
     "detail": "Derecho de Mercado BYMA (YMCHO)"
+  },
+  {
+    "mov_id": "MOV-3C30CAEC",
+    "tx_id": "TX-20261231-1D4467",
+    "timestamp": "2026-12-31T16:45:00-03:00",
+    "type": "COMPRA_ACTIVO",
+    "instrument_id": "AVGO",
+    "broker": "BALANZ",
+    "amount_usd": NaN,
+    "balance_after_usd": NaN,
+    "detail": "Compra nan u. de AVGO @ $387.8171 (Ask)"
   }
 ]

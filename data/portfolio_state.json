@@ -3,12 +3,12 @@
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
   "cash_usd": NaN,
-  "positions_value_usd": 0.0,
+  "positions_value_usd": NaN,
   "nav_usd": NaN,
   "peak_nav_usd": 100000.0,
   "current_drawdown_pct": NaN,
   "total_return_pct": NaN,
-  "unrealized_pnl_usd": 0.0,
+  "unrealized_pnl_usd": NaN,
   "realized_pnl_usd": NaN,
   "cumulative_fees_usd": NaN,
   "monthly_volume_by_broker_usd": {
@@ -16,10 +16,31 @@
     "IOL": 2540.39,
     "CONSULTATIO": 0.0
   },
-  "positions": {},
+  "positions": {
+    "AVGO": {
+      "id": "AVGO",
+      "name": "Broadcom Inc (CEDEAR)",
+      "asset_class": "CEDEAR_STOCK",
+      "broker": "BALANZ",
+      "quantity": NaN,
+      "avg_cost_usd": NaN,
+      "last_price_usd": 386.850006,
+      "bid_usd": 385.882881,
+      "ask_usd": 387.817131,
+      "market_value_usd": NaN,
+      "unrealized_pnl_usd": NaN,
+      "unrealized_pnl_pct": NaN,
+      "models": [
+        "M02"
+      ],
+      "opened_at": "2026-12-31T16:45:00-03:00",
+      "last_updated": "2026-12-31T19:05:29.113848-03:00",
+      "weight_pct": NaN
+    }
+  },
   "pending_orders": [],
   "created_at": "2026-12-04T16:45:00-03:00",
-  "last_valuation_at": "2026-12-31T17:50:47.871369-03:00",
+  "last_valuation_at": "2026-12-31T19:05:29.113848-03:00",
   "price_anomalies_blocked": [],
   "last_macro_regime": "NEUTRAL",
   "monthly_volume_month": "2026-12"
