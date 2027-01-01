@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-31T19:05:29.180638-03:00",
-  "mode": "market_run",
+  "run_at": "2026-12-31T22:56:49.072335-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 17.26% | Peor 1Y: 7.20%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 17.55% | Peor 1Y: 7.20%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,49 +21,49 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.7 | Riesgo País 801 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo neutral y el rendimiento de los bonos del Tesoro estadounidense en 5.2% reflejan un entorno externo adverso, con Wall Street cerrando 2026 con pérdidas. En el plano local, un riesgo país en 801 puntos básicos y la estabilidad en los dólares financieros exigen cautela y una gestión prudente de la liquidez en dólares rumbo al ciclo electoral.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta tasa en EE.UU. (US10Y en 5.2%) y un S&P 500 cotizando por debajo de su media de 200 ruedas. En el plano local, el riesgo país en 801 puntos básicos y los dólares financieros estables reflejan selectividad, mientras la atención de los inversores se centra en la dolarización de carteras y cobertura de cara a los próximos procesos electorales.",
       "key_risks": [
-        "Aumento de tasas globales y persistencia de la aversión al riesgo en Wall Street.",
-        "Volatilidad cambiaria y compresión de márgenes ante la incertidumbre electoral local."
+        "Aumento sostenido de las tasas de interés globales (US10Y en 5.2%) afectando la valoración de activos de riesgo",
+        "Volatilidad política y cambiaria local ante la proximidad de definiciones electorales"
       ],
       "opportunity_sectors": [
-        "Obligaciones Negociables corporativas en USD con legislación extranjera",
-        "Activos energéticos y de gas con flujos dolarizados"
+        "Bonos soberanos y corporativos en USD con retornos atractivos por compresión de spreads",
+        "Activos locales dolarizados vinculados a la economía real y cobertura inflacionaria"
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.05% (límite -25.0%). Volatilidad anualizada: 13.97% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.99% (límite -25.0%). Volatilidad anualizada: 13.94% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 34.5% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 34.7% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 13 órdenes ajustadas por deadband (7.0%).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 41.7,
-          "health_score": 73.4
+          "allocation_pct": 41.3,
+          "health_score": 73.8
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 30.9,
-          "health_score": 61.5
+          "allocation_pct": 31.2,
+          "health_score": 62.5
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 27.4,
-          "health_score": 63.4
+          "allocation_pct": 27.6,
+          "health_score": 64.4
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
       "status": "OK",
-      "summary": "Ejecutadas 1 órdenes en horario válido BYMA (2026-12-31T16:45 ART) (cierre BYMA 16:45 ART por demora de cron GitHub) vía BALANZ a precios reales Ask/Bid. Costos totales: $nan USD."
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 13/13.",
+      "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "APROBAR_CON_CONDICIONES"
     }
   ]
