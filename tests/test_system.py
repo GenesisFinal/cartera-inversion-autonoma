@@ -397,16 +397,114 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
 
         raw_w = {"XLK": 0.25, "QQQ": 0.15, "AAPL": 0.10, "SPY": 0.20, "YMCHO": 0.10, "BALANZ_AHORRO_USD": 0.10, "GLD": 0.10}
         lt_pre = self.risk.compute_look_through_exposures(raw_w)
-        # Tech = 25 + 15 + 10 + 0.32*20 = 56.4%
-        self.assertAlmostEqual(lt_pre["tech_effective_pct"], 56.4, places=1)
+        # Tech = 25 + 15*0.52 + 10 + 0.32*20 = 49.2%
+        self.assertAlmostEqual(lt_pre["tech_effective_pct"], 49.2, places=1)
         # Argentina total = YMCHO (10%) + BALANZ_AHORRO_USD (10%) = 20%
         self.assertAlmostEqual(lt_pre["argentina_total_exposure_pct"], 20.0, places=1)
 
         adj_w, post_metrics, notes = self.risk.enforce_risk_budget(df, raw_w, current_drawdown_pct=0.0)
         lt_post = post_metrics["look_through_exposures"]
-        self.assertLessEqual(lt_post["tech_effective_pct"], 30.05)
+        self.assertLessEqual(lt_post["tech_effective_pct"], 45.05)
         self.assertTrue(any("look-through Tech" in n for n in notes))
-        self.assertGreater(adj_w.get("GLD", 0.0), 0.10)
+
+        # Symmetric Financials cap <= 30%
+        fin_w = {"XLF": 0.25, "JPM": 0.10, "V": 0.10, "XLE": 0.35, "XLV": 0.20}
+        adj_fin, fin_metrics, fin_notes = self.risk.enforce_risk_budget(df, fin_w, current_drawdown_pct=0.0)
+        self.assertLessEqual(fin_metrics["look_through_exposures"]["financials_effective_pct"], 30.05)
+        self.assertTrue(any("look-through Financiero" in n for n in fin_notes))
+        self.assertGreater(adj_fin.get("BALANZ_AHORRO_USD", 0.0), 0.02)
+
+    def test_adversarial_committee_no_false_macro_stress_at_calm_vix(self) -> None:
+        ag8 = AdversarialCommitteeAgent(risk_engine=self.risk)
+        portfolio_state = {
+            "nav_usd": 100000.0,
+            "cash_usd": 10000.0,
+            "cumulative_fees_usd": 50.0,
+            "monthly_volume_by_broker_usd": {"IOL": 5000.0, "BALANZ": 0.0, "CONSULTATIO": 0.0},
+            "positions": {
+                "SPY": {"market_value_usd": 30000.0},
+                "XLV": {"market_value_usd": 30000.0},
+                "XLE": {"market_value_usd": 30000.0},
+            },
+        }
+        orders = [{"instrument_id": "COST", "side": "BUY", "notional_usd": 6000.0, "emergency_risk_override": False}]
+        # US10Y = 5.20% with calm VIX 17.7 and NEUTRAL regime must NOT halve equity BUYs
+        out_calm = ag8.run(
+            portfolio_state=portfolio_state,
+            orders=orders,
+            cro_out={"risk_metrics": {"worst_case_annual_loss_pct": -18.0}},
+            macro_out={"regime": "NEUTRAL", "indicators": {"us10y": 5.20, "vix": 17.7, "riesgo_pais": 800}},
+            snapshot={"fx_macro": {"us10y_yield": 5.20, "vix": 17.7, "riesgo_pais": 800, "canje_ccl_mep_pct": 2.0}},
+            instructions={"execution_hyperparameters": {"max_effective_tech_weight_pct": 45.0, "max_monthly_turnover_pct": 80.0}},
+        )
+        self.assertAlmostEqual(out_calm["approved_orders"][0]["notional_usd"], 6000.0, places=2)
+
+        # VIX = 26.0 MUST halve discretionary equity BUYs
+        out_stress = ag8.run(
+            portfolio_state=portfolio_state,
+            orders=orders,
+            cro_out={"risk_metrics": {"worst_case_annual_loss_pct": -18.0}},
+            macro_out={"regime": "NEUTRAL", "indicators": {"us10y": 5.20, "vix": 26.0, "riesgo_pais": 800}},
+            snapshot={"fx_macro": {"us10y_yield": 5.20, "vix": 26.0, "riesgo_pais": 800, "canje_ccl_mep_pct": 2.0}},
+            instructions={"execution_hyperparameters": {"max_effective_tech_weight_pct": 45.0, "max_monthly_turnover_pct": 80.0}},
+        )
+        self.assertAlmostEqual(out_stress["approved_orders"][0]["notional_usd"], 3000.0, places=2)
+
+    def test_anti_zombie_cleanup_and_recency_aware_analyst(self) -> None:
+        from src.agents.model_analyst_agent import ModelAnalystAgent
+
+        cio = PortfolioCommitteeAgent()
+        now_dt = datetime(2027, 1, 4, 14, 0, tzinfo=ART_TZ)
+        state = {
+            "nav_usd": 100000.0,
+            "current_drawdown_pct": -2.0,
+            "positions": {
+                "SPY": {"market_value_usd": 96800.0},
+                "GLD": {"market_value_usd": 3200.0},  # 3.2% zombie position with target 0%
+            },
+        }
+        cro_out = {
+            "approved_weights": {"SPY": 1.0, "GLD": 0.0},
+            "risk_metrics": {"compliant_with_25pct_limit": True},
+        }
+        out = cio.generate_trade_orders_with_rationales(
+            state,
+            cro_out,
+            {"selected_models": [], "asset_model_sources": {}},
+            {"regime": "NEUTRAL", "indicators": {"riesgo_pais": 800, "vix": 17.7}},
+            {"quotes": {"SPY": {"spread_bps": 10}, "GLD": {"spread_bps": 10}}},
+            {"execution_hyperparameters": {"min_rebalance_drift_pct": 6.5}},
+            transactions=[],
+            now_dt=now_dt,
+        )
+        gld_sells = [o for o in out["orders"] if o["instrument_id"] == "GLD" and o["side"] == "SELL"]
+        self.assertEqual(len(gld_sells), 1)
+
+        # Recency-aware analyst penalizes a model crashing over trailing 3M/6M
+        nav_up = [100.0 * (1.001 ** i) for i in range(140)]
+        nav_down = [100.0] * 14 + [100.0 * (0.998 ** i) for i in range(126)]
+        bt = {
+            "backtest_window": {"trading_days": 140},
+            "ensemble_metrics": {"cagr_pct": 15.0, "worst_rolling_1y_pct": 5.0},
+            "models": [
+                {
+                    "model_id": "M_STRONG_RECENT", "name": "Strong", "style": "offense",
+                    "metrics": {"cagr_pct": 15.0, "sharpe": 0.7, "sortino": 0.9, "worst_rolling_1y_pct": 5.0, "fee_drag_pct": 3.0, "alpha_vs_sp500_pct": 5.0, "alpha_vs_dow_pct": 8.0, "alpha_vs_nasdaq_pct": 3.0},
+                    "latest_weights": {},
+                },
+                {
+                    "model_id": "M_WEAK_RECENT", "name": "Weak", "style": "balanced",
+                    "metrics": {"cagr_pct": 15.0, "sharpe": 0.7, "sortino": 0.9, "worst_rolling_1y_pct": 5.0, "fee_drag_pct": 3.0, "alpha_vs_sp500_pct": 5.0, "alpha_vs_dow_pct": 8.0, "alpha_vs_nasdaq_pct": 3.0},
+                    "latest_weights": {},
+                },
+            ],
+            "model_navs": {"M_STRONG_RECENT": nav_up, "M_WEAK_RECENT": nav_down},
+        }
+        audited = ModelAnalystAgent().run(bt, {})["audited_models"]
+        by_id = {m["model_id"]: m for m in audited}
+        self.assertGreater(by_id["M_STRONG_RECENT"]["health_score"], by_id["M_WEAK_RECENT"]["health_score"])
+        self.assertGreater(by_id["M_STRONG_RECENT"]["ret_3m_pct"], 0.0)
+        self.assertLess(by_id["M_WEAK_RECENT"]["ret_3m_pct"], 0.0)
 
     def test_adversarial_committee_blocks_overtrading_and_tech_overlap(self) -> None:
         ag8 = AdversarialCommitteeAgent(risk_engine=self.risk)

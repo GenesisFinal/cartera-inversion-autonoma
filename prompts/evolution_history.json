@@ -84,5 +84,21 @@
     "changes": [
       "Recalibración bayesiana de pesos hacia líderes: M08 (21.1% CAGR), M01 (20.2% CAGR), M02 (19.6% CAGR)."
     ]
+  },
+  {
+    "version": "2.0.0",
+    "timestamp": "2027-01-01T10:15:00-03:00",
+    "trigger": "STRATEGIC_UPGRADE_2027",
+    "summary": "[Revisión Estratégica 2027 v2.0.0] Upgrade walk-forward completo preservando el historial real de diciembre 2026: look-through Tech real (tope 45%) y topes simétricos Financiero/Salud (30%), momentum multi-horizonte 3M/6M/12M en M01/M02/M08/M09, filtros de tendencia/RS en M05/M06, analista sensible a 3M/6M, limpieza anti-zombis >=2% y corrección de falso estrés macro en Agente 8.",
+    "ensemble_cagr_pct": 19.0,
+    "ensemble_worst_1y_pct": 10.21,
+    "changes": [
+      "RiskEngine & portfolio_config.json: TECH_WEIGHT_MAP real, tope Tech 30% -> 45%, topes simétricos Financiero/Salud 30%, reasignación 75% RV / 25% carry USD en mercado calmo y poda de pesos ruido <2.5%.",
+      "Modelos v2.0.0: mejoras en M01, M02 (BRK-B + XLK/QQQ condicional), M05, M06, M08 y M09; M03 y M04 preservados.",
+      "ModelAnalystAgent: incorpora retorno trailing 3M/6M al health_score para alinear selección en vivo con walk-forward.",
+      "PortfolioCommitteeAgent: permite liquidar posiciones zombis >=2% cuando el objetivo es 0%.",
+      "AdversarialCommitteeAgent: macro_stress corregido (sin recorte 50% en US10Y 5.20% con VIX calmo) y ponderación look-through real.",
+      "universe.json: fallbacks residuales corregidos en YMCHO (1.04 -> 0.16) y PNDCD (1.03 -> 0.23)."
+    ]
   }
 ]

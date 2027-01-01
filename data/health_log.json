@@ -1,14 +1,14 @@
 {
-  "checked_at": "2027-01-01T09:53:20.967991-03:00",
-  "passed_count": 11,
+  "checked_at": "2027-01-01T10:16:38.700553-03:00",
+  "passed_count": 12,
   "total_checks": 12,
-  "all_passed": false,
+  "all_passed": true,
   "checks": [
     {
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
       "passed": true,
-      "detail": "Cash=$1,447.12 + Pos=$95,380.54 vs NAV=$96,827.66 (Δ=$0.0001)"
+      "detail": "Cash=$1,447.12 + Pos=$95,420.14 vs NAV=$96,867.26 (Δ=$0.0001)"
     },
     {
       "id": "CHK_02_BID_ASK",
@@ -50,25 +50,25 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +17.07 pp | vs Dow +25.78 pp | vs Nasdaq +10.72 pp."
+      "detail": "Alpha neto: vs S&P500 +21.48 pp | vs Dow +30.19 pp | vs Nasdaq +15.13 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
       "name": "Integridad de Instrucciones Evolutivas y Priors",
       "passed": true,
-      "detail": "Versión v1.5.0 | 10 modelos | suma priors=1.000."
+      "detail": "Versión v2.0.0 | 10 modelos | suma priors=1.000."
     },
     {
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
       "passed": true,
-      "detail": "14 posiciones activas | NAV=$96,827.66 USD."
+      "detail": "14 posiciones activas | NAV=$96,867.26 USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",
       "name": "Sanidad de Escala de Precios (Sin Descalce CEDEAR/FX)",
-      "passed": false,
-      "detail": "Anomalías bloqueadas: ['YMCHO: salto anómalo de valuación bloqueado ($0.1585 -> $1.0400)']"
+      "passed": true,
+      "detail": "Sin anomalías ni saltos de escala entre fuentes USD/BYMA."
     },
     {
       "id": "CHK_12_ANTI_CHURN_WHIPSAW",

@@ -788,7 +788,7 @@
         vBadge.textContent = "Veredicto: " + adv.verdict;
         vBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + (adv.verdict === "APROBAR" ? "badge-green" : "badge-amber");
         const lt = adv.look_through_exposures || {};
-        const techCap = adv.max_effective_tech_weight_pct || 30;
+        const techCap = adv.max_effective_tech_weight_pct || 45;
         const turnCap = adv.max_monthly_turnover_pct || 80;
         document.getElementById("adv-metrics-row").innerHTML = [
           ["Tech look-through", `${(lt.tech_effective_pct ?? 0).toFixed(1)}% / ${techCap}%`, (lt.tech_effective_pct ?? 0) > techCap ? "text-rose-400" : "text-emerald-400"],

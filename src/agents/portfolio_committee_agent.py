@@ -252,9 +252,9 @@ class PortfolioCommitteeAgent:
             cw = float(curr_w.get(iid, 0.0))
             dw = tw - cw
 
-            # Anti-churn deadband (avoid turning over <5% residual weights)
+            # Anti-churn deadband (allow clean liquidation of zombie positions >=2% when target is 0%)
             if not is_initial_deploy:
-                if abs(dw) < deadband and not (tw == 0.0 and cw >= 0.05):
+                if abs(dw) < deadband and not (tw == 0.0 and cw >= 0.02):
                     continue
             if abs(dw * nav) < 250.0:
                 continue

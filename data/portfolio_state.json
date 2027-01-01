@@ -3,12 +3,12 @@
   "base_currency": "USD",
   "initial_capital_usd": 100000.0,
   "cash_usd": 1447.1222,
-  "positions_value_usd": 95380.5376,
-  "nav_usd": 96827.6598,
+  "positions_value_usd": 95420.1425,
+  "nav_usd": 96867.2647,
   "peak_nav_usd": 100000.0,
-  "current_drawdown_pct": -3.17,
-  "total_return_pct": -3.17,
-  "unrealized_pnl_usd": -1988.2662,
+  "current_drawdown_pct": -3.13,
+  "total_return_pct": -3.13,
+  "unrealized_pnl_usd": -1948.6613,
   "realized_pnl_usd": -1184.0622,
   "cumulative_fees_usd": 510.1428,
   "monthly_volume_by_broker_usd": {
@@ -34,7 +34,7 @@
         "M01"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 13.47
     },
     "GLD": {
@@ -55,7 +55,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 2.26
     },
     "XLE": {
@@ -75,7 +75,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 8.37
     },
     "XLF": {
@@ -95,7 +95,7 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 8.16
     },
     "XLV": {
@@ -115,8 +115,8 @@
         "M08"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
-      "weight_pct": 8.14
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
+      "weight_pct": 8.13
     },
     "BALANZ_AHORRO_USD": {
       "id": "BALANZ_AHORRO_USD",
@@ -137,8 +137,8 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
-      "weight_pct": 12.82
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
+      "weight_pct": 12.81
     },
     "YMCHO": {
       "id": "YMCHO",
@@ -147,18 +147,18 @@
       "broker": "IOL",
       "quantity": 27126.647536,
       "avg_cost_usd": 0.159587,
-      "last_price_usd": 0.15854,
-      "bid_usd": 0.157827,
-      "ask_usd": 0.159253,
-      "market_value_usd": 4300.6587,
-      "unrealized_pnl_usd": -28.4016,
-      "unrealized_pnl_pct": -0.66,
+      "last_price_usd": 0.16,
+      "bid_usd": 0.15928,
+      "ask_usd": 0.16072,
+      "market_value_usd": 4340.2636,
+      "unrealized_pnl_usd": 11.2033,
+      "unrealized_pnl_pct": 0.26,
       "models": [
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
-      "weight_pct": 4.44
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
+      "weight_pct": 4.48
     },
     "AAPL": {
       "id": "AAPL",
@@ -177,8 +177,8 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
-      "weight_pct": 3.47
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
+      "weight_pct": 3.46
     },
     "JPM": {
       "id": "JPM",
@@ -197,7 +197,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 3.41
     },
     "LLY": {
@@ -217,7 +217,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 3.31
     },
     "V": {
@@ -237,7 +237,7 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 3.58
     },
     "XLK": {
@@ -258,8 +258,8 @@
         "M09"
       ],
       "opened_at": "2026-12-04T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
-      "weight_pct": 16.87
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
+      "weight_pct": 16.86
     },
     "QQQ": {
       "id": "QQQ",
@@ -278,7 +278,7 @@
         "M01"
       ],
       "opened_at": "2026-12-18T16:51:24.035785-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 7.57
     },
     "COST": {
@@ -298,16 +298,14 @@
         "M02"
       ],
       "opened_at": "2026-12-21T16:45:00-03:00",
-      "last_updated": "2027-01-01T09:53:20.925826-03:00",
+      "last_updated": "2027-01-01T10:16:38.656271-03:00",
       "weight_pct": 2.63
     }
   },
   "pending_orders": [],
   "created_at": "2026-12-04T16:45:00-03:00",
-  "last_valuation_at": "2027-01-01T09:53:20.925826-03:00",
-  "price_anomalies_blocked": [
-    "YMCHO: salto anómalo de valuación bloqueado ($0.1585 -> $1.0400)"
-  ],
+  "last_valuation_at": "2027-01-01T10:16:38.656271-03:00",
+  "price_anomalies_blocked": [],
   "last_macro_regime": "NEUTRAL",
   "monthly_volume_month": "2026-12"
 }

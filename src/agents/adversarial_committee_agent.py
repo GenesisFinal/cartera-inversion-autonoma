@@ -69,7 +69,7 @@ class AdversarialCommitteeAgent:
         monthly_turnover_pct = (monthly_vol / nav) * 100.0
 
         hp = instructions.get("execution_hyperparameters", {})
-        max_eff_tech_pct = float(hp.get("max_effective_tech_weight_pct", self.guardrails.get("max_effective_tech_weight_pct", 30.0)))
+        max_eff_tech_pct = float(hp.get("max_effective_tech_weight_pct", self.guardrails.get("max_effective_tech_weight_pct", 45.0)))
         max_turnover_pct = float(hp.get("max_monthly_turnover_pct", self.guardrails.get("max_monthly_turnover_pct", 80.0)))
 
         # Pre-trade weights and look-through exposures
@@ -96,7 +96,7 @@ class AdversarialCommitteeAgent:
         filter_notes: List[str] = []
 
         overtrading_active = monthly_turnover_pct > max_turnover_pct
-        macro_stress = us10y >= 5.10 or vix >= 25.0
+        macro_stress = (vix >= 25.0) or (us10y >= 5.50 and vix >= 21.0) or (regime in ("DEFENSIVE", "CRISIS"))
         tech_room_pct = max(0.0, max_eff_tech_pct - lt["tech_effective_pct"])
         running_tech_pct = lt["tech_effective_pct"]
 
@@ -125,9 +125,10 @@ class AdversarialCommitteeAgent:
                     )
                     continue
 
-            # Rule 2: Look-through Tech cap on discretionary BUYs
-            if side == "BUY" and iid in RiskEngine.PURE_TECH_IDS:
-                delta_pct = (notional / nav) * 100.0
+            # Rule 2: Look-through Tech cap on discretionary BUYs (using real TECH_WEIGHT_MAP factors)
+            tech_factor = RiskEngine.TECH_WEIGHT_MAP.get(iid, 0.0)
+            if side == "BUY" and tech_factor > 0.0:
+                delta_pct = (notional / nav) * 100.0 * tech_factor
                 if running_tech_pct >= max_eff_tech_pct:
                     blocked_orders.append({
                         **order,
@@ -138,8 +139,8 @@ class AdversarialCommitteeAgent:
                     )
                     continue
                 if running_tech_pct + delta_pct > max_eff_tech_pct:
-                    allowed_pct = max_eff_tech_pct - running_tech_pct
-                    allowed_notional = round((allowed_pct / 100.0) * nav, 2)
+                    allowed_eff_pct = max_eff_tech_pct - running_tech_pct
+                    allowed_notional = round((allowed_eff_pct / (100.0 * tech_factor)) * nav, 2)
                     if allowed_notional < 250.0:
                         blocked_orders.append({
                             **order,
@@ -152,7 +153,7 @@ class AdversarialCommitteeAgent:
                     )
                     order["notional_usd"] = allowed_notional
                     notional = allowed_notional
-                    delta_pct = allowed_pct
+                    delta_pct = allowed_eff_pct
                 running_tech_pct += delta_pct
 
             # Rule 3: Macro caution scaling when US10Y >= 5.10% or VIX >= 25.0

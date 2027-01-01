@@ -14,6 +14,10 @@ class RiskEngine:
     """Enforces the hard -25.0% worst-case annual loss limit and projects forward scenarios."""
 
     PURE_TECH_IDS = {"XLK", "QQQ", "AAPL", "NVDA", "MSFT", "AVGO", "GOOGL", "META", "AMZN"}
+    TECH_WEIGHT_MAP = {
+        "XLK": 1.00, "AAPL": 1.00, "NVDA": 1.00, "MSFT": 1.00, "AVGO": 1.00,
+        "QQQ": 0.52, "GOOGL": 0.50, "META": 0.50, "AMZN": 0.40, "SPY": 0.32,
+    }
     PURE_FIN_IDS = {"XLF", "JPM", "V", "MA", "BRK-B"}
     PURE_HEALTH_IDS = {"XLV", "LLY", "UNH", "JNJ"}
     ARG_LOCAL_LIQ_IDS = {"BALANZ_AHORRO_USD", "CAUCION_USD_7D"}
@@ -29,7 +33,7 @@ class RiskEngine:
     def compute_look_through_exposures(self, weights: Dict[str, float]) -> Dict[str, float]:
         """Compute effective look-through sector exposures and total Argentina exposure (credit + local liquidity)."""
         spy_w = float(weights.get("SPY", 0.0))
-        tech = sum(float(w) for iid, w in weights.items() if iid in self.PURE_TECH_IDS and w > 0) + 0.32 * max(0.0, spy_w)
+        tech = sum(float(w) * self.TECH_WEIGHT_MAP.get(iid, 0.0) for iid, w in weights.items() if w > 0)
         fin = sum(float(w) for iid, w in weights.items() if iid in self.PURE_FIN_IDS and w > 0) + 0.13 * max(0.0, spy_w)
         health = sum(float(w) for iid, w in weights.items() if iid in self.PURE_HEALTH_IDS and w > 0) + 0.11 * max(0.0, spy_w)
         arg_credit = sum(float(w) for iid, w in weights.items() if w > 0 and self.inst_by_id.get(iid, {}).get("argentina_risk", False))
@@ -200,9 +204,10 @@ class RiskEngine:
         w = {k: v / s for k, v in w.items()} if s > 0 else {"BALANZ_AHORRO_USD": 1.0}
         notes: List[str] = []
 
-        # 1. Single-asset concentration caps
+        # 1. Single-asset concentration caps (reallocate excess proportionally to uncapped active assets)
         defensive_ids = {"BALANZ_AHORRO_USD", "CAUCION_USD_7D", "SHY", "GLD"}
         excess = 0.0
+        capped_ids = set()
         for iid in list(w.keys()):
             if iid in defensive_ids:
                 continue
@@ -211,31 +216,60 @@ class RiskEngine:
             if w[iid] > cap:
                 excess += w[iid] - cap
                 w[iid] = cap
+                capped_ids.add(iid)
                 notes.append(f"Tope de concentración aplicado en {iid} ({cap*100:.0f}%).")
-        if excess > 0:
-            w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + excess
+        if excess > 1e-6:
+            elig = [k for k in w if k not in capped_ids and k not in defensive_ids]
+            if elig:
+                esum = sum(w[k] for k in elig)
+                for k in elig:
+                    w[k] += excess * (w[k] / max(esum, 1e-9))
+            else:
+                w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + excess
 
-        # 1b. Look-through Tech effective weight cap (reallocate excess 70% carry USD / 30% GLD)
-        max_eff_tech = float(hp.get("max_effective_tech_weight_pct", self.guardrails.get("max_effective_tech_weight_pct", 30.0))) / 100.0
-        spy_tech = 0.32 * max(0.0, w.get("SPY", 0.0))
-        pure_tech_sum = sum(v for k, v in w.items() if k in self.PURE_TECH_IDS and v > 0)
-        eff_tech = pure_tech_sum + spy_tech
-        if eff_tech > max_eff_tech and pure_tech_sum > 1e-6:
-            target_pure_tech = max(0.0, max_eff_tech - spy_tech)
-            scale_tech = target_pure_tech / pure_tech_sum
-            freed_tech = 0.0
-            for k in list(w.keys()):
-                if k in self.PURE_TECH_IDS and w[k] > 0:
-                    old = w[k]
-                    w[k] = old * scale_tech
-                    freed_tech += old - w[k]
-            if freed_tech > 1e-6:
-                w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + freed_tech * 0.70
-                w["GLD"] = w.get("GLD", 0.0) + freed_tech * 0.30
-                notes.append(
-                    f"Tope look-through Tech aplicado: {eff_tech*100:.1f}% → {max_eff_tech*100:.1f}% "
-                    f"(reasignado 70% carry USD / 30% GLD)."
-                )
+        # 1b. Symmetric look-through sector caps (Tech <= 45%, Financials <= 30%, Healthcare <= 30%)
+        max_eff_tech = float(hp.get("max_effective_tech_weight_pct", self.guardrails.get("max_effective_tech_weight_pct", 45.0))) / 100.0
+        max_eff_sector = float(hp.get("max_effective_non_tech_sector_pct", self.guardrails.get("max_effective_non_tech_sector_pct", 30.0))) / 100.0
+
+        def _cap_sector(label: str, weight_map: Dict[str, float], cap_val: float, member_set: set[str]) -> None:
+            eff = sum(w.get(k, 0.0) * weight_map.get(k, 0.0) for k in w)
+            if eff <= cap_val + 1e-6:
+                return
+            direct_ids = [k for k in w if k in member_set and w[k] > 0]
+            direct_contrib = sum(w[k] * weight_map.get(k, 1.0) for k in direct_ids)
+            if direct_contrib <= 1e-6:
+                return
+            excess_eff = eff - cap_val
+            scale = max(0.0, (direct_contrib - excess_eff) / direct_contrib)
+            freed = 0.0
+            for k in direct_ids:
+                old = w[k]
+                w[k] = old * scale
+                freed += old - w[k]
+            if freed > 1e-6:
+                other_eq = [k for k in w if k not in member_set and k not in defensive_ids and k != "SPY"]
+                if other_eq and current_drawdown_pct > -10.0:
+                    osum = sum(w[k] for k in other_eq)
+                    for k in other_eq:
+                        w[k] += freed * 0.75 * (w[k] / max(osum, 1e-9))
+                    w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + freed * 0.25
+                    notes.append(
+                        f"Tope look-through {label} aplicado: {eff*100:.1f}% → {cap_val*100:.1f}% "
+                        f"(reasignado 75% renta variable / 25% carry USD)."
+                    )
+                else:
+                    w["BALANZ_AHORRO_USD"] = w.get("BALANZ_AHORRO_USD", 0.0) + freed * 0.70
+                    w["GLD"] = w.get("GLD", 0.0) + freed * 0.30
+                    notes.append(
+                        f"Tope look-through {label} aplicado: {eff*100:.1f}% → {cap_val*100:.1f}% "
+                        f"(reasignado 70% carry USD / 30% GLD)."
+                    )
+
+        _cap_sector("Tech", self.TECH_WEIGHT_MAP, max_eff_tech, self.PURE_TECH_IDS)
+        fin_map = {**{k: 1.0 for k in self.PURE_FIN_IDS}, "SPY": 0.13}
+        _cap_sector("Financiero", fin_map, max_eff_sector, self.PURE_FIN_IDS)
+        hlth_map = {**{k: 1.0 for k in self.PURE_HEALTH_IDS}, "SPY": 0.11}
+        _cap_sector("Salud", hlth_map, max_eff_sector, self.PURE_HEALTH_IDS)
 
         # 2. Argentina risk aggregate cap
         arg_sum = sum(v for k, v in w.items() if self.inst_by_id.get(k, {}).get("argentina_risk", False))
@@ -312,8 +346,8 @@ class RiskEngine:
                 f"({metrics['worst_case_annual_loss_pct']:.2f}%) dentro del límite -25.0%."
             )
 
-        # Clean rounding & renormalize
-        w = {k: round(v, 4) for k, v in w.items() if v >= 0.005}
+        # Clean rounding, prune <2.5% noise positions to avoid fragmentation, & renormalize
+        w = {k: round(v, 4) for k, v in w.items() if v >= 0.025}
         tot = sum(w.values())
         w = {k: round(v / tot, 4) for k, v in w.items()} if tot > 0 else {"BALANZ_AHORRO_USD": 1.0}
         # Recompute final metrics after rounding
