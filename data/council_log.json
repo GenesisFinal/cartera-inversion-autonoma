@@ -1,5 +1,5 @@
 {
-  "run_at": "2027-01-01T18:13:48.853410-03:00",
+  "run_at": "2027-01-01T19:25:26.380374-03:00",
   "mode": "market_run",
   "llm_active": true,
   "agents": [
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.7 | Riesgo País 801 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta tasa estadounidense en 5.2% y un riesgo país argentino en 801 puntos básicos. Con los dólares financieros estables y la mirada puesta en la agenda electoral y los vencimientos de deuda, el mercado prioriza la selectividad en activos locales y la cobertura cambiaria.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral con un riesgo país en torno a los 801 puntos y tasas de los US10Y elevadas en 5.2%. El mercado argentino transita un compás de espera enfocado en la sostenibilidad de la deuda en dólares hacia los años electorales y la estrategia de dolarización de carteras.",
       "key_risks": [
-        "Aumento de la volatilidad global ante tasas de los US10Y elevadas en 5.2%",
-        "Incertidumbre política y capacidad de pago frente a los vencimientos de deuda en año electoral"
+        "Alta sensibilidad de los activos locales ante la capacidad de pago de deuda en dólares en año electoral",
+        "Presión internacional por tasas de los Treasuries estadounidenses persistentemente altas (5.2%)"
       ],
       "opportunity_sectors": [
-        "Renta fija soberana y sub soberana en dólares",
-        "Corporativos latinoamericanos seleccionados con sólidos fundamentos"
+        "Deuda soberana y sub soberana argentina en dólares con altas tasas de retorno",
+        "Activos corporativos de LatAm seleccionados con sólidos fundamentos macro"
       ]
     },
     {
