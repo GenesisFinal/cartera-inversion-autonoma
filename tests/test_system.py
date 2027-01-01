@@ -469,6 +469,67 @@ class TestArgentinePortfolioSystem(unittest.TestCase):
         self.assertEqual(len(out["approved_orders"]), 1)
         self.assertEqual(out["verdict"], "APROBAR")
 
+    def test_nan_quote_cannot_poison_valuation_or_execution(self) -> None:
+        import json, math, tempfile
+        from pathlib import Path
+        from src.utils import save_json
+
+        # 1. revalue_portfolio ignores NaN quotes and preserves finite NAV
+        state = {
+            "initial_capital_usd": 100000.0,
+            "cash_usd": 20000.0,
+            "positions": {
+                "XLV": {"quantity": 100.0, "avg_cost_usd": 180.0, "last_price_usd": 180.0, "bid_usd": 179.5, "ask_usd": 180.5}
+            },
+        }
+        self.broker.revalue_portfolio(
+            state,
+            {"XLV": {"mid_usd": float("nan"), "bid_usd": float("nan"), "ask_usd": float("nan")}},
+            "2026-12-31T22:00:00-03:00",
+        )
+        self.assertTrue(math.isfinite(state["nav_usd"]))
+        self.assertAlmostEqual(state["nav_usd"], 38000.0, places=2)
+        self.assertGreater(len(state["price_anomalies_blocked"]), 0)
+
+        # 2. execute_order rejects NaN quote cleanly without touching cash_usd
+        tx, movs = self.broker.execute_order(
+            state,
+            "XLV",
+            "SELL",
+            10000.0,
+            {"mid_usd": float("nan"), "bid_usd": float("nan"), "ask_usd": float("nan")},
+            "Venta NaN test",
+            ["M01"],
+            "2026-12-31T14:00:00-03:00",
+        )
+        self.assertIsNone(tx)
+        self.assertEqual(movs, [])
+        self.assertAlmostEqual(state["cash_usd"], 20000.0, places=2)
+
+        # 3. assemble_quotes recovers last finite price when trailing row is NaN
+        engine = MarketDataEngine()
+        df_usd = pd.DataFrame({"XLV": [178.5, float("nan")]}, index=pd.bdate_range("2026-12-30", periods=2))
+        quotes, blocked = engine.assemble_quotes(df_usd, {}, {}, {})
+        self.assertAlmostEqual(quotes["XLV"]["mid_usd"], 178.5, places=2)
+        self.assertTrue(math.isfinite(quotes["XLV"]["bid_usd"]))
+        self.assertTrue(any("XLV" in b for b in blocked))
+
+        # 4. save_json writes strict RFC-8259 JSON without NaN
+        with tempfile.TemporaryDirectory() as td:
+            fp = Path(td) / "strict.json"
+            save_json(fp, {"a": float("nan"), "b": float("inf"), "c": 42.0})
+            raw = fp.read_text(encoding="utf-8")
+            self.assertNotIn("NaN", raw)
+            self.assertNotIn("Infinity", raw)
+            parsed = json.loads(raw, parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
+            self.assertIsNone(parsed["a"])
+            self.assertIsNone(parsed["b"])
+            self.assertEqual(parsed["c"], 42.0)
+
+        # 5. Dec 24 & Dec 31 are blocked as BYMA year-end holidays
+        self.assertFalse(self.calendar.is_trading_day(datetime(2026, 12, 24, 14, 0, tzinfo=ART_TZ)))
+        self.assertFalse(self.calendar.is_trading_day(datetime(2026, 12, 31, 14, 0, tzinfo=ART_TZ)))
+
 
 if __name__ == "__main__":
     unittest.main()

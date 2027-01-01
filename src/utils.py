@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from datetime import datetime
 from pathlib import Path
@@ -38,11 +39,28 @@ def load_json(path: Path, default: Any = None) -> Any:
         return default
 
 
+def sanitize_json_value(obj: Any) -> Any:
+    """Recursively convert non-finite floats (NaN/Infinity) to None for strict RFC-8259 JSON."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: sanitize_json_value(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize_json_value(v) for v in obj]
+    if isinstance(obj, tuple):
+        return [sanitize_json_value(v) for v in obj]
+    return obj
+
+
 def save_json(path: Path, payload: Any, indent: int = 2) -> None:
-    """Atomically write JSON with UTF-8 encoding."""
+    """Atomically write strict RFC-8259 JSON (no NaN/Infinity) with UTF-8 encoding."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
-    tmp_path.write_text(json.dumps(payload, indent=indent, ensure_ascii=False, default=str), encoding="utf-8")
+    clean = sanitize_json_value(payload)
+    tmp_path.write_text(
+        json.dumps(clean, indent=indent, ensure_ascii=False, allow_nan=False, default=str),
+        encoding="utf-8",
+    )
     os.replace(tmp_path, path)
 
 

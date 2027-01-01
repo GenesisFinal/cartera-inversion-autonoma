@@ -12,6 +12,7 @@ Sources used (strictly free & public; zero anti-bot bypass):
 
 from __future__ import annotations
 
+import math
 import re
 import time
 import warnings
@@ -534,7 +535,7 @@ class MarketDataEngine:
 
         self._audit("BYMA_BondHistory", sov_ok > 0, 200 if sov_ok > 0 else "WARN", (time.time() - t_bond) * 1000, f"{sov_ok}/4 series históricas de bonos USD")
 
-        df_usd = df_usd.ffill().bfill()
+        df_usd = df_usd.replace([np.inf, -np.inf], np.nan).ffill().bfill()
 
         # Build live Bid / Ask / Mid quote table in USD with scale-mismatch protection
         quotes, price_anomalies_blocked = self.assemble_quotes(df_usd, byma_live, fci_quotes, bonistas_info)
@@ -583,6 +584,14 @@ class MarketDataEngine:
             iid = inst["id"]
             cls = inst["asset_class"]
             series_mid = float(df_usd[iid].iloc[-1]) if iid in df_usd.columns else 1.0
+            if not (math.isfinite(series_mid) and series_mid > 0):
+                if iid in df_usd.columns:
+                    valid_ser = df_usd[iid].replace([np.inf, -np.inf], np.nan).dropna()
+                    valid_ser = valid_ser[valid_ser > 0]
+                    series_mid = float(valid_ser.iloc[-1]) if not valid_ser.empty else 1.0
+                else:
+                    series_mid = 1.0
+                price_anomalies_blocked.append(f"{iid}: precio final NaN/inválido recuperado a último valor finito (${series_mid:.4f})")
             hs_bps = float(half_spreads.get(cls, 20.0))
 
             if inst.get("yahoo_ticker"):
@@ -625,7 +634,14 @@ class MarketDataEngine:
                 ask = mid * (1.0 + hs_bps / 10000.0)
                 src = "Yahoo/BYMA_Hist + HalfSpread"
 
-            # Guarantee bid <= mid <= ask invariant
+            # Guarantee finite positive bid <= mid <= ask invariant
+            if not (math.isfinite(mid) and mid > 0):
+                mid = series_mid
+                price_anomalies_blocked.append(f"{iid}: mid NaN/inválido revertido a ${series_mid:.4f}")
+            if not (math.isfinite(bid) and bid > 0):
+                bid = mid
+            if not (math.isfinite(ask) and ask > 0):
+                ask = mid
             bid = min(bid, mid)
             ask = max(ask, mid)
             quotes[iid] = {

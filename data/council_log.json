@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-31T22:56:49.072335-03:00",
+  "run_at": "2027-01-01T09:53:20.971617-03:00",
   "mode": "eod_review",
   "llm_active": true,
   "agents": [
@@ -13,7 +13,7 @@
       "id": "AGENT_2_MODEL_ANALYST",
       "role": "Analista y Auditor de Modelos",
       "status": "OK",
-      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M02. Ensemble CAGR: 17.55% | Peor 1Y: 7.20%."
+      "summary": "Auditoría neta de costos completada (532 ruedas). Líderes por Health Score: M08, M01, M10. Ensemble CAGR: 17.26% | Peor 1Y: 7.19%."
     },
     {
       "id": "AGENT_3_MACRO_SENTIMENT",
@@ -21,24 +21,24 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.7 | Riesgo País 801 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta tasa en EE.UU. (US10Y en 5.2%) y un S&P 500 cotizando por debajo de su media de 200 ruedas. En el plano local, el riesgo país en 801 puntos básicos y los dólares financieros estables reflejan selectividad, mientras la atención de los inversores se centra en la dolarización de carteras y cobertura de cara a los próximos procesos electorales.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto de alta volatilidad global con el bono americano a 10 años en 5.2% y el riesgo país local anclado en 801 puntos básicos. Los titulares locales anticipan el debate sobre los vencimientos de deuda y la dolarización de carteras de cara al año electoral, mientras los dólares financieros operan estables con brecha negativa.",
       "key_risks": [
-        "Aumento sostenido de las tasas de interés globales (US10Y en 5.2%) afectando la valoración de activos de riesgo",
-        "Volatilidad política y cambiaria local ante la proximidad de definiciones electorales"
+        "Aumento de la tasa de los US10Y al 5.2% generando presión sobre la deuda emergente y refinanciaciones.",
+        "Incertidumbre electoral y capacidad de pago de los vencimientos de deuda en dólares del Gobierno."
       ],
       "opportunity_sectors": [
-        "Bonos soberanos y corporativos en USD con retornos atractivos por compresión de spreads",
-        "Activos locales dolarizados vinculados a la economía real y cobertura inflacionaria"
+        "Renta fija soberana y corporativa en dólares con retornos atractivos frente al riesgo país actual.",
+        "Instrumentos locales atados a cobertura cambiaria y arbitraje de brecha entre MEP y CCL."
       ]
     },
     {
       "id": "AGENT_4_RISK_OFFICER",
       "role": "Chief Risk Officer (CRO)",
       "status": "OK",
-      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -22.99% (límite -25.0%). Volatilidad anualizada: 13.94% | Riesgo Argentina: 0.0%.",
+      "summary": "Dictamen CRO: VETO_AJUSTADO. Pérdida máxima proyectada (peor escenario anual): -23.05% (límite -25.0%). Volatilidad anualizada: 13.97% | Riesgo Argentina: 0.0%.",
       "decision": "VETO_AJUSTADO",
       "notes": [
-        "Tope look-through Tech aplicado: 34.7% → 30.0% (reasignado 70% carry USD / 30% GLD)."
+        "Tope look-through Tech aplicado: 34.5% → 30.0% (reasignado 70% carry USD / 30% GLD)."
       ]
     },
     {
@@ -50,20 +50,20 @@
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
           "name": "M08 · Fuerza Relativa Sectorial",
-          "allocation_pct": 41.3,
-          "health_score": 73.8
+          "allocation_pct": 41.7,
+          "health_score": 73.4
         },
         {
           "model_id": "M02_QUALITY_GROWTH_COMPOUNDERS",
           "name": "M02 · Quality Growth Compounders",
-          "allocation_pct": 31.2,
-          "health_score": 62.5
+          "allocation_pct": 30.9,
+          "health_score": 61.5
         },
         {
           "model_id": "M01_DUAL_MOMENTUM_GEM",
           "name": "M01 · Dual Momentum Global (GEM)",
-          "allocation_pct": 27.6,
-          "health_score": 64.4
+          "allocation_pct": 27.4,
+          "health_score": 63.4
         }
       ]
     },
@@ -85,8 +85,8 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto APROBAR_CON_CONDICIONES | Tech efectivo 0.0% (tope 30%) | Arg total 0.0% | Rotación nan% (tope 80%) | Órdenes aprobadas: 0/0.",
-      "verdict": "APROBAR_CON_CONDICIONES"
+      "summary": "Veredicto DIFERIR | Tech efectivo 32.2% (tope 30%) | Arg total 17.3% | Rotación 9.6% (tope 80%) | Órdenes aprobadas: 0/0.",
+      "verdict": "DIFERIR"
     }
   ]
 }

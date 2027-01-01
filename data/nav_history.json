@@ -230,11 +230,11 @@
     "nasdaq_level": 24729.82
   },
   {
-    "date": "2026-12-31",
-    "timestamp": "2026-12-31T22:56:49.067950-03:00",
-    "nav_usd": NaN,
-    "cash_usd": NaN,
-    "cumulative_fees_usd": NaN,
+    "date": "2027-01-01",
+    "timestamp": "2027-01-01T09:53:20.967866-03:00",
+    "nav_usd": 96827.66,
+    "cash_usd": 1447.12,
+    "cumulative_fees_usd": 510.14,
     "sp500_level": 7265.61,
     "dow_level": 49520.78,
     "nasdaq_level": 24493.17

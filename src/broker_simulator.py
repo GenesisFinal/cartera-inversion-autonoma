@@ -10,6 +10,7 @@ Models Balanz Capital, IOL InvertirOnline, and Consultatio Plus:
 
 from __future__ import annotations
 
+import math
 import uuid
 from typing import Any, Dict, List, Tuple
 
@@ -147,7 +148,7 @@ class ArgentineBrokerSimulator:
         Returns (transaction_record, new_movements_list). Returns (None, []) if skipped.
         """
         side = side.upper()
-        if side not in ("BUY", "SELL") or notional_usd <= 5.0:
+        if side not in ("BUY", "SELL") or not math.isfinite(notional_usd) or notional_usd <= 5.0:
             return None, []
 
         inst = self.inst_by_id.get(instrument_id, {})
@@ -156,10 +157,13 @@ class ArgentineBrokerSimulator:
         bid_px = float(quote["bid_usd"])
         ask_px = float(quote["ask_usd"])
 
+        if not (math.isfinite(mid_px) and mid_px > 0 and math.isfinite(bid_px) and bid_px > 0 and math.isfinite(ask_px) and ask_px > 0):
+            return None, []
+
         # Strict Microstructure Rule:
         # BUY executes at ASK (>= mid); SELL executes at BID (<= mid).
         exec_px = max(ask_px, mid_px) if side == "BUY" else min(bid_px, mid_px)
-        if exec_px <= 0:
+        if not (math.isfinite(exec_px) and exec_px > 0):
             return None, []
 
         # Reset monthly broker volume tiers at the start of each calendar month (e.g., IOL escalafones)
@@ -176,6 +180,8 @@ class ArgentineBrokerSimulator:
 
         positions = portfolio_state.setdefault("positions", {})
         cash_usd = float(portfolio_state.get("cash_usd", 0.0))
+        if not math.isfinite(cash_usd):
+            return None, []
 
         if side == "BUY":
             # Ensure gross + fees <= available cash
@@ -337,18 +343,31 @@ class ArgentineBrokerSimulator:
         for iid, pos in positions.items():
             q = quotes.get(iid)
             prev_px = float(pos.get("last_price_usd", 0.0))
-            cand_mid = float(q["mid_usd"]) if q else prev_px
-            if prev_px > 0 and cand_mid > 0 and abs((cand_mid / prev_px) - 1.0) > 0.35:
+            raw_mid = float(q["mid_usd"]) if q else prev_px
+            if not (math.isfinite(raw_mid) and raw_mid > 0):
                 blocked_anomalies.append(
-                    f"{iid}: salto anómalo de valuación bloqueado (${prev_px:.4f} -> ${cand_mid:.4f})"
+                    f"{iid}: precio NaN/inválido bloqueado en valuación (se mantiene ${prev_px:.4f})"
+                )
+                mid = prev_px if (math.isfinite(prev_px) and prev_px > 0) else 0.0
+                bid = float(pos.get("bid_usd", mid))
+                ask = float(pos.get("ask_usd", mid))
+                if not (math.isfinite(bid) and bid > 0):
+                    bid = mid
+                if not (math.isfinite(ask) and ask > 0):
+                    ask = mid
+            elif prev_px > 0 and abs((raw_mid / prev_px) - 1.0) > 0.35:
+                blocked_anomalies.append(
+                    f"{iid}: salto anómalo de valuación bloqueado (${prev_px:.4f} -> ${raw_mid:.4f})"
                 )
                 mid = prev_px
                 bid = float(pos.get("bid_usd", prev_px))
                 ask = float(pos.get("ask_usd", prev_px))
             else:
-                mid = cand_mid
-                bid = float(q["bid_usd"]) if q else mid
-                ask = float(q["ask_usd"]) if q else mid
+                mid = raw_mid
+                raw_bid = float(q["bid_usd"]) if q else mid
+                raw_ask = float(q["ask_usd"]) if q else mid
+                bid = raw_bid if (math.isfinite(raw_bid) and raw_bid > 0) else mid
+                ask = raw_ask if (math.isfinite(raw_ask) and raw_ask > 0) else mid
             qty = float(pos["quantity"])
             mkt_val = qty * mid
             cost_val = qty * float(pos["avg_cost_usd"])

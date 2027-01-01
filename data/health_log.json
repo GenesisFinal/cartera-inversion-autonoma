@@ -1,44 +1,44 @@
 {
-  "checked_at": "2026-12-31T22:56:49.068322-03:00",
-  "passed_count": 8,
+  "checked_at": "2027-01-01T09:53:20.967991-03:00",
+  "passed_count": 11,
   "total_checks": 12,
   "all_passed": false,
   "checks": [
     {
       "id": "CHK_01_ACCOUNTING",
       "name": "Conservación Contable (Cash + Posiciones == NAV)",
-      "passed": false,
-      "detail": "Cash=$nan + Pos=$nan vs NAV=$nan (Δ=$nan)"
+      "passed": true,
+      "detail": "Cash=$1,447.12 + Pos=$95,380.54 vs NAV=$96,827.66 (Δ=$0.0001)"
     },
     {
       "id": "CHK_02_BID_ASK",
       "name": "Integridad Microestructura (Compra>=Mid / Venta<=Mid)",
       "passed": true,
-      "detail": "37 transacciones verificadas, 0 anomalías de punta."
+      "detail": "22 transacciones verificadas, 0 anomalías de punta."
     },
     {
       "id": "CHK_03_MARKET_HOURS",
       "name": "Operativa Estricta en Horarios Regulados BYMA (11-17 ART)",
       "passed": true,
-      "detail": "100% de las 37 operaciones ejecutadas dentro de rueda BYMA."
+      "detail": "100% de las 22 operaciones ejecutadas dentro de rueda BYMA."
     },
     {
       "id": "CHK_04_RISK_CAP_25",
       "name": "Límite Duro de Pérdida Anual Máxima (-25.0%)",
-      "passed": false,
-      "detail": "Peor escenario proyectado/histórico: nan% (tope -25.00%)."
+      "passed": true,
+      "detail": "Peor escenario proyectado/histórico: -21.20% (tope -25.00%)."
     },
     {
       "id": "CHK_05_RATIONALE_NOTES",
       "name": "Trazabilidad y Motivo Explícito en Cada Transacción",
       "passed": true,
-      "detail": "37/37 transacciones con nota explicativa completa."
+      "detail": "22/22 transacciones con nota explicativa completa."
     },
     {
       "id": "CHK_06_MOVEMENTS_LEDGER",
       "name": "Conciliación Libro Mayor de Movimientos vs Comisiones",
-      "passed": false,
-      "detail": "Movimientos de costos=$1,001.41 vs Transacciones=$nan (Δ=$nan)."
+      "passed": true,
+      "detail": "Movimientos de costos=$510.14 vs Transacciones=$510.14 (Δ=$0.00)."
     },
     {
       "id": "CHK_07_DATA_SOURCES",
@@ -50,7 +50,7 @@
       "id": "CHK_08_ALPHA_BENCHMARKS",
       "name": "Superación Neta de Costos vs S&P 500, Dow y Nasdaq",
       "passed": true,
-      "detail": "Alpha neto: vs S&P500 +17.81 pp | vs Dow +26.51 pp | vs Nasdaq +11.45 pp."
+      "detail": "Alpha neto: vs S&P500 +17.07 pp | vs Dow +25.78 pp | vs Nasdaq +10.72 pp."
     },
     {
       "id": "CHK_09_PROMPT_INTEGRITY",
@@ -61,20 +61,20 @@
     {
       "id": "CHK_10_PORTFOLIO_ACTIVE",
       "name": "Cartera Activa y Valorizada en USD",
-      "passed": false,
-      "detail": "1 posiciones activas | NAV=$nan USD."
+      "passed": true,
+      "detail": "14 posiciones activas | NAV=$96,827.66 USD."
     },
     {
       "id": "CHK_11_PRICE_SANITY",
       "name": "Sanidad de Escala de Precios (Sin Descalce CEDEAR/FX)",
-      "passed": true,
-      "detail": "Sin anomalías ni saltos de escala entre fuentes USD/BYMA."
+      "passed": false,
+      "detail": "Anomalías bloqueadas: ['YMCHO: salto anómalo de valuación bloqueado ($0.1585 -> $1.0400)']"
     },
     {
       "id": "CHK_12_ANTI_CHURN_WHIPSAW",
       "name": "Control Anti-Sobreoperación (Sin Duplicados ni Compra-Venta Intradiaria)",
       "passed": true,
-      "detail": "37 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
+      "detail": "22 transacciones auditadas: 0 duplicados y 0 operaciones contrarias en el mismo día."
     }
   ]
 }

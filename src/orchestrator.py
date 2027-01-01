@@ -221,6 +221,17 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
         instructions=instructions,
     )
 
+    # Hard abort guard: never persist NaN/non-positive NAV or corrupted cash to GitHub Pages
+    import math
+    if not (
+        math.isfinite(float(portfolio_state.get("nav_usd", float("nan"))))
+        and float(portfolio_state["nav_usd"]) > 0
+        and math.isfinite(float(portfolio_state.get("cash_usd", float("nan"))))
+    ):
+        raise RuntimeError(
+            f"Abortando persistencia: estado contable inválido (nav={portfolio_state.get('nav_usd')}, cash={portfolio_state.get('cash_usd')})"
+        )
+
     # Persist all core artifacts
     save_json(state_path, portfolio_state, indent=2)
     save_json(tx_path, transactions, indent=2)
@@ -267,8 +278,9 @@ def run_pipeline(mode: str = "market_run") -> Dict[str, Any]:
     save_json(DATA_DIR / "dashboard_data.json", dashboard_payload, indent=2)
     js_path = DATA_DIR / "dashboard_data.js"
     import json
+    from src.utils import sanitize_json_value
     js_path.write_text(
-        "window.__DASHBOARD_DATA__ = " + json.dumps(dashboard_payload, ensure_ascii=False, default=str) + ";\n",
+        "window.__DASHBOARD_DATA__ = " + json.dumps(sanitize_json_value(dashboard_payload), ensure_ascii=False, allow_nan=False, default=str) + ";\n",
         encoding="utf-8",
     )
 
