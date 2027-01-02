@@ -1,6 +1,6 @@
 {
-  "run_at": "2027-01-01T19:25:26.380374-03:00",
-  "mode": "market_run",
+  "run_at": "2027-01-01T23:01:43.762893-03:00",
+  "mode": "eod_review",
   "llm_active": true,
   "agents": [
     {
@@ -21,14 +21,14 @@
       "status": "OK",
       "summary": "Régimen NEUTRAL | VIX 17.7 | Riesgo País 801 pb | Postura Arg: CONSTRUCTIVO.",
       "regime": "NEUTRAL",
-      "narrative_es": "El régimen cuantitativo se mantiene neutral con un riesgo país en torno a los 801 puntos y tasas de los US10Y elevadas en 5.2%. El mercado argentino transita un compás de espera enfocado en la sostenibilidad de la deuda en dólares hacia los años electorales y la estrategia de dolarización de carteras.",
+      "narrative_es": "El régimen cuantitativo se mantiene neutral en un contexto global de tasas altas en EE.UU. y volatilidad moderada. Localmente, los bonos soberanos sufren correcciones y el riesgo país repunta hacia los 801 puntos ante la creciente atención sobre los vencimientos en pleno año electoral.",
       "key_risks": [
-        "Alta sensibilidad de los activos locales ante la capacidad de pago de deuda en dólares en año electoral",
-        "Presión internacional por tasas de los Treasuries estadounidenses persistentemente altas (5.2%)"
+        "Riesgo electoral y capacidad de pago de la deuda en dólares para 2027",
+        "Alta tasa de los bonos del Tesoro americano (US10Y en 5.2%) presionando activos emergentes"
       ],
       "opportunity_sectors": [
-        "Deuda soberana y sub soberana argentina en dólares con altas tasas de retorno",
-        "Activos corporativos de LatAm seleccionados con sólidos fundamentos macro"
+        "Bonos soberanos argentinos en dólares con rendimientos atractivos para perfiles de riesgo",
+        "Empresas líderes de América Latina seleccionadas con fundamentales sólidos"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "id": "AGENT_5_CIO_COMMITTEE",
       "role": "Comité de Inversión (CIO)",
       "status": "OK",
-      "summary": "Comité seleccionó 3 modelos activos y generó 13 órdenes ajustadas por deadband (6.5%).",
+      "summary": "Modo eod_review: revisión/evolución sin generar nuevas órdenes fuera de rueda BYMA.",
       "selected_models": [
         {
           "model_id": "M08_SECTOR_RELATIVE_STRENGTH",
@@ -70,8 +70,8 @@
     {
       "id": "AGENT_6_EXECUTION_DESK",
       "role": "Mesa de Ejecución BYMA",
-      "status": "QUEUED_MARKET_CLOSED",
-      "summary": "Mercado BYMA cerrado (11:00-17:00 ART). 13 órdenes encoladas para la próxima apertura (2027-01-04T11:05)."
+      "status": "OK",
+      "summary": "Sin órdenes pendientes ni desvíos superiores al umbral deadband; cartera mantenida sin costos innecesarios."
     },
     {
       "id": "AGENT_7_SELF_HEAL_EVOLUTION",
@@ -85,7 +85,7 @@
       "id": "AGENT_8_ADVERSARIAL_COMMITTEE",
       "role": "Comité Adversarial (4 Mandatos & Anti-Sesgos)",
       "status": "OK",
-      "summary": "Veredicto APROBAR | Tech efectivo 28.6% (tope 45%) | Arg total 17.3% | Rotación 9.6% (tope 80%) | Órdenes aprobadas: 13/13.",
+      "summary": "Veredicto APROBAR | Tech efectivo 28.6% (tope 45%) | Arg total 17.3% | Rotación 9.6% (tope 80%) | Órdenes aprobadas: 0/0.",
       "verdict": "APROBAR"
     }
   ]
